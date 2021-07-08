@@ -29,6 +29,7 @@ ALT : The altitude is out of range.
 VEL : The velocity is out of range.
 
 The RESTART light is not directly connected to a channel, but is lit based on a number of possibilities.  Per R-700, figure 3-14 there are seven possible reasons to light this light.  I have implemented two of the possibilities; a parity failure and going to standby mode.  Here are a list of the possibilities.  All of these would cause a restart.  
+
 Parity Fail – Memory parity upon read is not odd.
 
 Night Watchman – Computer software fails to access address 067 at least every 0.64 seconds.
