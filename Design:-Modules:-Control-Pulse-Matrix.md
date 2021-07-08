@@ -34,28 +34,45 @@ The control pulse matrix is divided into three sections.  Section A implements t
 Section B implements reading and writing of the registers in the lowest address locations; 0 - 27 octal.  Reading and writing of the registers in address 0 - 15 use the RSC and WSC control pulses.  These control pulses are translated into individual control pulses based on the address.  The following is a table of these registers and their octal addresses.  Note that the first seven are considered the “Central Registers” and the next seven are considered the “Special Registers.
 
 00 = A register
+
 01 = L register
+
 02 = Q register
+
 03 = EB register
+
 04 = FB register
+
 05 = Z register
+
 06 = BB register
+
 07 = all zeros
 
 10 = ARUPT (A register)
+
 11 = LRUPT (L register)
+
 12 = QRUPT (Q register)
+
 13 = spare
+
 14 = spare
+
 15 = ZRUPT (Z register)
+
 16 = BBRUPT 
+
 17 = BRUPT  (next instruction)
 
 Addresses 20 - 23 are special shift and rotate locations. Writing to these addresses causes the system to shift or rotate the data right or left.  This shifting is implemented in the MBF module.  They are as follows:
 
 20 = CYR (rotate right)  	Results: 01 15 14 13 12 11 10 09 08 07 06 05 04 03 02
+
 21 = SR (shift right)		Results: 15 15 14 13 12 11 10 09 08 07 06 05 04 03 02
+
 22 = CYL (rotate left)		Results: 14 13 12 11 10 09 08 07 06 05 04 03 02 01 15
+
 23 = EDOP (shift 7 to right)	Results: xx xx xx xx xx xx xx xx 14 13 12 11 10 09 08
 
 The remaining addresses are contained in RAM and have special purposes.  
@@ -63,9 +80,15 @@ The remaining addresses are contained in RAM and have special purposes.
 Section C implements the control pulses to drive the memory cycle.  The memory cycle occurs once every 12 timing pulses and always occurs no matter what instruction is being executed.  The basic memory cycle is key to memory access.  During a single memory cycle, data is read from memory and then new data is written to memory.  
 
 The actions per timing pulse are as follows:
+
 TP1: Load the address into the S register.
+
 TP4: Read from erasable memory (RAM) if address < 03777.  Place data into G reg.
+
 TP6: Read from fixed memory (ROM) if address > 03777.  Place data into G reg.
+
 TP7 - TP9: Data read is available in G register.  If data needs to be written to RAM, place date into G register.
+
 TP10: Write G register to RAM memory.
+
 TP12: Always used to get next instruction.  
