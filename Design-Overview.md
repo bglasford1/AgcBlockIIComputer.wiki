@@ -29,3 +29,8 @@ This is a list of the main modifications from Block I to Block II.
 12) The parity generation and test are now automatic as they always need to occur.
 13) The read bus was removed.
 14) There are significantly more instructions and many more sub-sequences. 
+
+**Buses:**
+In Block I there was a read bus and a write bus.  This was a strange concept that did not survive in Block II.  The newer documentation refers to the single data bus as the write bus.  There are also added buses that move data directly from the A to X register and between the L and G registers.  These two buses facilitate the time reduction of the multiply and divide commands. 
+
+ 
