@@ -39,5 +39,7 @@ TIME1: The low order bits of the AGC clock.  Incremented by the F10 (100 Hz) sig
 TIME2: The high order bits of the AGC clock.  Incremented by the overflow of TIME1.  Represents 168.84 to just over 31 days, plenty of time for an Apollo mission.  
 
 TIME3: The task timer used to manage the waitlist.  When it overflows, the T3RUPT interrupt signal occurs.
+
 TIME4: A special purpose timer used by software to update the DSKY display.  When it overflows, the T4RUPT interrupt signal occurs.
+
 TIME5 and TIME6 are not implemented along with the remainder of the counters.
