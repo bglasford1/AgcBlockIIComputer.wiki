@@ -51,26 +51,46 @@ Only  seven of the channels are implemented; two DSKY output channels  (10 & 11)
 The input channel 15 and 16 contain five bits that can handle up to 32 key press values.  Channel 15 is the Main DSKY and channel 16 is the Navigation DSKY.  Channel 16 for the LM has bits used for other purposes.  The following table lists the key codes, in octal, for key presses along with the purpose for some keys.  
 
 Key Name	Value	Purpose
-No key 	00
+
+No key 	        00
+
 1		01
+
 2		02
+
 3		03
+
 4		04
+
 5		05
+
 6		06
+
 7		07
+
 8		10
+
 9		11
+
 0		20
+
 Verb		21	Used to enter a verb value.
+
 Reset		22	Acknowledge and turn off error lights.
+
 Key Rel	31	If Key Release light is on, computer wants control of DSKY to
 			display important data.  Press this key to give up control.
+
 +		32	
+
 -		33	
+
 Enter		34	Accept entered or supplied Noun/Verb command.
+
 Clear		36	Clear command entered so far if error is made.
+
 Noun		37	Used to enter a noun value.
+
 PRO(STBY)		Enter/return to/from standby mode or to tell the computer to
 			proceed.  See below.
 
@@ -79,13 +99,21 @@ Input channel 32, bit 14 indicates the PRO(STBY) key is pressed.  The logic is i
 Output channel 11 is named DSALMOUT and drives the indicator lamps using the following bits. 
      
 Bit	Purpose
+
 1	Not implemented
+
 2	Computer Activity Lamp
+
 3	Uplink Activity Lamp
+
 4	Temp Caution Lamp
+
 5	Key Release Lamp
+
 6	Flash Verb/Noun Lamps
+
 7	Operator Error Lamp
+
 8- 15	Not implemented
 
 Output channel 13 drives an indicator lamp and performs light and alarm test using the following bits.      
