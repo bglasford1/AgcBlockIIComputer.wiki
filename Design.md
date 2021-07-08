@@ -10,3 +10,22 @@ R-700.pdf → Computer Subsystem
 
 AGC Information Series, ISSUE 32 Block II Machine Instructions
 
+The basic computer runs machine code instructions that are assembled with an assembler called the YUL.  These instruction are 16-bit words that are brought into the computer and converted into one or more sub-sequences.  Each sub-sequence runs within a single Memory Cycle Time (MCT).  Each MCT consists of twelve timing pulses.  Each timing pulse asserts zero or more control pulses.  A control pulse directs the hardware to perform a single function.  An example would be an RA control pulse which stands for Read register A which places the contents of the A register onto the write (data) bus.  A timing pulse may consist of the RA and WB control pulses which would place the contents of the A register onto the write bus and then place the bus contents into register B.  The Timing Pulse Generator is a state machine that cycles through the timing pulses.  During each timing pulse, the Control Pulse Matrix asserts zero to five control pulses read from the matrix plus any additional control pulses required by the computer to perform memory functions.  
+
+The design of the updated Block II version of the AGC is based on the original Block I design.  The modules described below came from the Bock I design described in R-393.  Once the Block I design was understood, the Block II differences described in R-700 were added.  The main differences are in how memory is managed, the concept of channels, the instruction set expansion and other minor capabilities that were added and/or removed.   
+
+This is a list of the main modifications from Block I to Block II.
+1) The LP register was moved to just after the A register and renamed to the L register.  This was to accommodate double precision operations. 
+2) More fixed memory was added and expanded using the super-bank bit, from 24,576 words to 36,864 words.
+3) Erasable memory was doubled from 1,024 words to 2,048 words.
+4) The Bank register was broken out into the EB, FB and BB registers to increase the amount of memory that can be addressed.
+5) The SL editing register was removed and replaced by the EDOP (Edit Opcode) register which shifts data right seven bits. 
+6) The DSKY was modified slightly to include a STBY/PRO key.  
+7) Interrupt options were increased from 5 to 10.
+8) Counters were increased from 20 to 29.
+9) Interface channels were increased from 143 to 227.  The channels have their own address space  instead of being part of the erasable memory address space. 
+10) Control Pulses were modified.
+11) The multiply and divide instructions were modified to reduce execution time.
+12) The parity generation and test are now automatic as they always need to occur.
+13) The read bus was removed.
+14) There are significantly more instructions and many more sub-sequences. 
