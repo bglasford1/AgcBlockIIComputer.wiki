@@ -1,6 +1,7 @@
 The Scaler (SCL) module divides the clock in half 17 times to give progressively slower clock pulses.  This provides hardware driven periodic timers that drive various elements of the system.  First the clock is divided by two to produce a Master Frequency of 512 kHz.  This value is then divided by 5 to produce a 102.4 kHz frequency, then by 2 successively 17 times. The available scaler values are as follows.
 
 **Scalar**	**Seconds**	        **Hertz**
+
 Clock	0.000001	1,024,000
 MFreq	0.000002	512,000
 	0.0000098	102,400
