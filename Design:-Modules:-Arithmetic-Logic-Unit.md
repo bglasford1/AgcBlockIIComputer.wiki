@@ -2,11 +2,17 @@ The Arithmetic Logic Unit (ALU) module consists of the general purpose B registe
 The ALU can set frequently used constants onto the write bus.  The constants include the following control pulses and the resulting octal value that is OR'ed onto the write bus.
 
 R15:   000015 
+
 R1C:   177776 (-1)
+
 R6:    000006 
+
 RB1:   000001 
+
 RB1F:  000001 if BR1=1
+
 RB2:   000002 
+
 RSTRT: 004000 (start program address)
 
 There is a direct connection between the A register and the X register controlled by the A2X control pulse.  There is also a direct connection between the G register and the L register controlled by the L2GD and G2LS control pulses.  These links did not exist in Block I.  
