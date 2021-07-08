@@ -7,8 +7,13 @@ The keyboard and display are described in the document E-1574 - “Keyboard and 
 The keyboard keys and their use are as follows.
 
 STBY : Places the computer in standby.
+
 RESET : Turns off the indicator lamps.
+
 KEY REL : Releases DSKY to computer control so the program can display data.
+
 CLR : Clears the current display.
+
 VERB/NOUN/ENTER : Enter a command.
+
 0-9/+/- : Self explanatory.
