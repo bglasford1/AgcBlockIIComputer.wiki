@@ -33,4 +33,12 @@ This is a list of the main modifications from Block I to Block II.
 **Buses:**
 In Block I there was a read bus and a write bus.  This was a strange concept that did not survive in Block II.  The newer documentation refers to the single data bus as the write bus.  There are also added buses that move data directly from the A to X register and between the L and G registers.  These two buses facilitate the time reduction of the multiply and divide commands. 
 
- 
+**Data Format:** A computer word is 16 bits in length.  The math is primarily 1's compliment arithmetic.  The instruction word consists of a 3 bit opcode, 12 bit operand and 1 parity bit.  The parity bit exists because every word in memory has a single parity bit.  The data word in memory is similar in that it consists of 14 bits of data, a sign bit and a parity bit.  
+When data is moved from memory into a central register, the parity is automatically checked and then replaced by a sign bit, so a central register word consists of the same 14 bits of data and two sign bits.    The sign bits decode as follows.  
+Bit16	Bit15	Meaning
+  0     0       Positive
+  1     1       Negative
+  0     1       + Overflow 
+  1     0       - Overflow 
+Block II introduced the concept of double precision numbers.  This is why the L register was moved next to the A register so the two registers together can make up a double precision number.  With A being the more significant number and L being the lower, the format for a double precision fraction is +/- A * +/- 2 ** B where the sign of A is the overall sign of the number and the sign of B is the sign of the exponent.
+  
