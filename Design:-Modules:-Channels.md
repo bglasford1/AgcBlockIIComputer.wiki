@@ -2,28 +2,49 @@ The channel implementation is implemented in various modules, but discussed here
 
 In the Block I design, the input and output registers were located in the erasable memory address space.  This is a method known as memory mapped I/O.  In Block II the channels were moved to their own address space.  The L and Q registers have addresses in both address spaces.  This is so that they are able to take advantage of the OR and XOR I/O instructions.  The channels have the following octal addresses.  Note that these definitions, especially the bit definitions, are defined for Luminary 099 and Comanche 055.  The bit definitions can be expected to change from version to version.
 
-Address	# bits	Purpose 
-1		16		The L register 
-2		16		The Q register 
-3		14		High order time scaler (not implemented)
-4		14		Low order time scaler (not implemented)
-5		8		OUTPUT: PYJets: pitch and yaw RCS jets (not implemented)
-6		8		OUTPUT: RollJets: roll RCS jets (not implemented)
-7		3		Fixed memory extension bits
-10		15		OUTPUT: OUT0: DSKY display command
-11		15		OUTPUT: DSALMOUT: DSKY status lights
-12		15		OUTPUT: GN&C/LM radar control & LM gimbal (not implemented)
-13		15		OUTPUT: LM radar select, I/F mode control (not implemented)
-14		15		OUTPUT: counters, LM thrust & alt. meter (not implemented)
-15		5		INPUT: Main DSKY keyboard
-16		7		INPUT: CM Nav DSKY keyboard(not implemented)
-30		15		INPUT: GN&C and Spacecraft mode (not implemented)
-31		15		INPUT: Hand controllers & Spacecraft mode (not implemented)
-32		15		INPUT: Contains PRO key press and other unimplemented bits
-33		15		INPUT: CM optics, LM radar & failure mode (not implemented)
-34		16		OUTPUT: downlink first word (not implemented)
-35		16		OUTPUT: downlink second word (not implemented)
-77		9		INPUT: restart monitor bits (not implemented)
+**Address**	**# bits**	**Purpose** 
+
+1	16	The L register 
+
+2	16	The Q register 
+
+3	14	High order time scaler (not implemented)
+
+4	14	Low order time scaler (not implemented)
+
+5	8	OUTPUT: PYJets: pitch and yaw RCS jets (not implemented)
+
+6	8	OUTPUT: RollJets: roll RCS jets (not implemented)
+
+7	3	Fixed memory extension bits
+
+10	15	OUTPUT: OUT0: DSKY display command
+
+11	15	OUTPUT: DSALMOUT: DSKY status lights
+
+12	15	OUTPUT: GN&C/LM radar control & LM gimbal (not implemented)
+
+13	15	OUTPUT: LM radar select, I/F mode control (not implemented)
+
+14	15	OUTPUT: counters, LM thrust & alt. meter (not implemented)
+
+15	5	INPUT: Main DSKY keyboard
+
+16	7	INPUT: CM Nav DSKY keyboard(not implemented)
+
+30	15	INPUT: GN&C and Spacecraft mode (not implemented)
+
+31	15	INPUT: Hand controllers & Spacecraft mode (not implemented)
+
+32	15	INPUT: Contains PRO key press and other unimplemented bits
+
+33	15	INPUT: CM optics, LM radar & failure mode (not implemented)
+
+34	16	OUTPUT: downlink first word (not implemented)
+
+35	16	OUTPUT: downlink second word (not implemented)
+
+77	9	INPUT: restart monitor bits (not implemented)
 
 Only  seven of the channels are implemented; two DSKY output channels  (10 & 11), two DSKY input channels (15 & 32), the extension bit channel (7) and the L & Q registers (1 & 2).  Within the implemented channels, only the bits that are implemented are described.  Channel data is passed over a channel bus that is 15-bits in length.
 
