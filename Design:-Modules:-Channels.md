@@ -2,13 +2,13 @@ The channel implementation is implemented in various modules, but discussed here
 
 In the Block I design, the input and output registers were located in the erasable memory address space.  This is a method known as memory mapped I/O.  In Block II the channels were moved to their own address space.  The L and Q registers have addresses in both address spaces.  This is so that they are able to take advantage of the OR and XOR I/O instructions.  The channels have the following octal addresses.  Note that these definitions, especially the bit definitions, are defined for Luminary 099 and Comanche 055.  The bit definitions can be expected to change from version to version.
 
-**Address**	**# bits**	**Purpose** 
+**Address**       **# bits**       **Purpose** 
 
-1	16	The L register 
+1       16      The L register 
 
-2	16	The Q register 
+2       16        The Q register 
 
-3	14	High order time scaler (not implemented)
+3       14        High order time scaler (not implemented)
 
 4	14	Low order time scaler (not implemented)
 
