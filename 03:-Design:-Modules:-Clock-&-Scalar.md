@@ -1,5 +1,7 @@
 The **Clock (CLK)** module is simply a 2 MHz crystal that provides the heartbeat of the system. This module divides the 2 mHz pulse in half to produce four non-overlapping 1 MHz clock signals. The clock signals are used to trigger various internal operations. The reason for more than one clock signal is that if you simultaneously assert the RA and WB control pulses to move data from the A to B registers you will not get consistent results. The data must be on the write bus before the WB pulse latches the data. Both control pulses are asserted simultaneously, however you must first assert the RA control pulse to place the data onto the write bus, then a short time later assert the WB control pulse. This is accomplished by ANDing the RA pulse with the first control signal and ANDing the WB pulse with a second control signal that follows a short time later.
 
+-----
+
 The **Scaler (SCL)** module divides the clock in half 17 times to give progressively slower clock pulses.  This provides hardware driven periodic timers that drive various elements of the system.  First the clock is divided by two to produce a Master Frequency of 512 kHz.  This value is then divided by 5 to produce a 102.4 kHz frequency, then by 2 successively 17 times. The available scaler values are as follows.
 
 Scalar | Seconds | Hertz
