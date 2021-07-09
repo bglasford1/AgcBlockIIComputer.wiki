@@ -73,3 +73,106 @@ R15 | CTL-CPM-A | PROC-ALU  | Octal 015 to WL's | 18 | Low
 R1C | CTL-CPM-A | PROC-ALU | 1’s compliment of octal 1 to write bus (WL's) | 19 | Low
 R6 | CTL-CPM-A | PROC-ALU | Octal 6 to WL's | 20 | Low
 RA | CTL-CPM-A | PROC-CRG-AREG | Read A1-16 to WL1-16. | 21 | Low
+RAD | CTL-CPM-A | CTL-CPM-B | Read address of next instruction.  Appears at TP8 and normally interpreted as RG.  If next instruction is INHINT, RELINT or EXTEND, it is  interpreted as RZ & ST2 instead. | 22 | Low
+RB | CTL-CPM-A, CTL-CPM-C | PROC-ALU | Read B1-16 to WL1-16 | 23 | Low
+RBBK | CTL-CPM-A | MEM-ADR-BNK | Read BB register onto WL's. FB16 to WL16,15 & FB11-14 to WL11=14 & EB9-11 to WL1-3. | 27 | Low
+RB1 | CTL-CPM-A | PROC-ALU | Octal 1 onto WL's | 24 | Low
+RB1F | CTL-CPM-A | PROC-ALU | Octal 1 onto WL's if BR1=1. | 25 | Low
+RB2 | CTL-CPM-A | PROC-ALU | Octal 2 onto WL's | 26 | Low
+RC | CTL-CPM-A | PROC-ALU | Read C register (B') | 28 | Low
+RCH | CTL-CPM-A | CTL-CPM-B, PROC-CRG-RCHN, MEM-ADR-ATS | Read contents of channel address in S.  Channel bits 1-14 to WL1-14 & bit 16 to WL15,16.  Channels 1 & 2 same as RL and RQ | 29 | Low
+REB | CTL-CPM-B | MEM-ADR-BNK | Read erasable bank reg | n/a | Low
+RELINT | CTL-CPM-B | MEM-INT | Execute RELINT command. | n/a | Low
+RFB
+CTL-CPM-B
+MEM-ADR-BNK
+Read fixed bank reg
+n/a
+Low
+RG
+CTL-CPM-A
+CTL-CPM-B
+MEM-MBF
+Read G1-16 onto WL1-16.
+30
+Low
+RL
+CTL-CPM-A
+PROC-CRG-LREG
+Read L1-14 to WL1-14 and L16 to WL15,16
+31
+Low
+RLC
+CTL-CPM-B
+PROC-CRG-LREG
+Read channel bus into L register 
+n/a
+High
+RL10BB
+CTL-CPM-A
+PROC-ALU 
+Read B1-10 to WL1-10. Replaces c(S) by a 10 bit address.
+32
+Low
+RPT
+CTL-CPM-C
+MEM-INT
+Latch Interrupt Vector
+n/a
+Low
+RQ
+CTL-CPM-A
+PROC-CRG-QREG
+Read Q1-16 to WL1-16
+33
+Low
+RQC
+CTL-CPM-B
+PROC-CRG-QREG
+Read Channel bus into Q register 
+n/a
+High
+RRPA
+CTL-CPM-A
+MEM-INT
+Read address of highest priority interrupt requested.
+34
+Low
+RSB
+CTL-CPM-B
+MEM-ADR-BNK
+Read Channel 7
+n/a
+High
+RSC
+CTL-CPM-A
+CTL-CPM-B
+Read central register defined by address in S reg. Bits 1-16 to WL1-16.
+35
+Low
+RSCT
+CTL-CPM-A
+MEM-CTR-CNT
+Read address of highest priority counter request.
+36
+Low
+RSM3
+CTL-CPM-A
+CTL-CPM-C
+Subsequence RSM3 is active. (output to C only, not outside CPM)
+n/a
+High
+RSTRT
+CTL-CPM-A
+CTL-CPM-C
+PROC-ALU
+Octal 04000 to WL's. Block 2 start address.
+37
+Low
+RSTSTG
+CTL-CPM-A
+CTL-CPM-C
+CTL-SEQ
+Reset the stage counter to zero.
+38
+Low
