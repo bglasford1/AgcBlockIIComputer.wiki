@@ -3,12 +3,12 @@ The control pulses are the heart of the system.  Each instruction has a sequence
 The following table is a combination of design and implementation.  It lists each control pulse, where it originates and terminates on the hardware diagrams and what function is performed.  The hardware diagram names are sub-system followed by module followed by sub-module. The Active State column can have a value of Low or High meaning the control pulse is active low or high, or values of Pulse meaning it is a pulse such as a clock pulse or a value of Bit meaning the value represents a bit value.  Most of the control pulses are active low because many of the TTL chip inputs that are controlled are active low.  That and many more of the TTL chips are active low logic.  The few control pulses that are active high were chosen to be because that resulted in fewer chips required.  
 
 Control Line | Origin | Destination | Purpose | Cntl # | Active State 
--------------|--------|-------------|---------|--------|-------------
+-------------|--------|-------------|---------|:-:|-------------
 A2X | CTL-CPM-A | PROC-CRG-AREG, PROC-ALU | Copy A1-16 into X1-16 by private line (i.e. not through WL). | 1 | Low
 B15X | CTL-CPM-A | PROC-ALU  | Set bit 15 of X to 1 | 2 | Low
 BR1 | CTL-SEQ | CTL-CPM-A | BR1 state  | n/a | High
 BR2 | CTL-SEQ | CTL-CPM-A | BR2 state  | n/a | High
-CI | CTL-CPM-A  | PROC-ALU  | Set carry in bit into CI register. | Adds 1 to adder value. | 3 | Low
+CI | CTL-CPM-A  | PROC-ALU  | Set carry in bit into CI register. Adds 1 to adder value. | 3 | Low
 CLXC | CTL-CPM-A | PROC-ALU  | Clear X register if BR1=0. Used in Divide. | 4 | Low
 DCDSUB | CTL-CPM-C | CTL-SEQ | Decode Sub-sequence  | n/a | High
 DVST | CTL-CPM-A | CTL-SEQ | Cause Divide staging by complimenting the next higher bit position.  Sequence: 0, 1, 3, 7, 6, 4.    | 5 | Low
