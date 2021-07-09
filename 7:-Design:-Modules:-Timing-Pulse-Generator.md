@@ -24,14 +24,15 @@ Value | State
 
 The state machine transitions between the TP states using the F13 clock pulse.  The transition between the non-TP states is governed by the states of the various debug switches.  The switches and states are as follows.
 
-Switch	Purpose				 States
-RUN	Free run or step mode		 0 = Step, 1 = Run
-INST	Step over Instruction or Subseq. 0 = Sub-sequence 1 = Instruction
-STEP	Perform next step 		Momentary switch
-FCLK	Free run or step clock		0 = Step clock, 1 = Free Run clock
-SA	Standby Enabled
-SNI	Select next instruction 	1 = active
-PURST	Power-On reset			1 = active
+Switch | Purpose | States
+-------|---------|-------
+RUN | Free run or step mode | 0 = Step, 1 = Run
+INST | Step over Instruction or Subseq. | 0 = Sub-sequence 1 = Instruction
+STEP | Perform next step | Momentary switch
+FCLK | Free run or step clock | 0 = Step clock, 1 = Free Run clock
+SA | Standby Enabled | 
+SNI | Select next instruction | 1 = active
+PURST | Power-On reset | 1 = active
 
 Upon startup the state is STBY.  To get from STBY to Power-On, the PURST has to occur along with an F17 timing pulse.  From there the 12 TP states transition based on the F13 clock pulses or if not free running, based on the step switch and types of stepping.  At TP12 the next state is TP1 if RUN = 1 and INST = 1 and not SNI, else it goes to the Switch Release state.  From this state it goes directly to the WAIT state after the momentary switch is released.  The wait state stops the process and waits for the next STEP switch press.  Once the switch is pressed, the state machine transitions to the TP1 state and the process cycles. 
  
