@@ -44,6 +44,8 @@ Voltage Failure – The 4, 14 or 28 volt power supplies go outside the limits.
 
 Standby – The computer is commanded to go to standby.  
 
+-------
+
 The **Keyboard (KBD)** module implements the user keyboard of the DSKY. There are 19 keys; the 10 numeric keys, a plus and minus key, a verb and noun key, an enter/execute key, an error reset key, a key release key, a proceed key and a clear key. The proceed key was added for Block II. The key codes are defined in the Channels module below.
 
 It is interesting to note that user interfaces were in their infancy at this time. The DSKY interface feels like a calculator. Most of the astronauts did not like the interface. As test pilots, they wanted gauges and dials like an airplane.
