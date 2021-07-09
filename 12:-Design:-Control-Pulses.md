@@ -42,3 +42,34 @@ G16 | MEM-MBF | PROC-CRG-AREG | G reg bit 16 value | n/a | Bit
 G2LS | CTL-CPM-A | PROC-CRG-LREG, MEM-MBF-GMB | Copy G16,15-4,1 into L16,12-1 and X15 | 7 | Low
 GETBP | CTL-TPG | MEM-ADR-ATS, MEM-ADR-CTL | Get Breakpoint Address  | n/a | High
 GMZ | MEM-MBF-GMB | CTL-SEQ-SEQA | G reg. is all zeros | n/a | High
+GP | MEM-EFM | MEM-PAR  | Generate Parity | n/a | Low
+GTR7 | MEM-ADR-CTL | CTL-CPM-B | Address is > 07 | n/a | High
+GTR1777 | MEM-ADR-CTL | CTL-CPM-B, MEM-EFM | Address is > 01777 | n/a | High
+INDC | CTL-CPM-B | IO-DSP | Write to channel 11 | n/a | High
+INHINT | CTL-CPM-B | MEM-INT | Execute INHINT command | n/a | Low
+INTR | CTL-CPM-C | CTL-SEQ | Perform Interrupt (RUPT) | n/a | Low
+IRQ | MEM-INT | CTL-CPM-C | Interrupt requested | n/a | Low
+ISBP | MEM-ADR-CTL | CTL-TPG | The address = memory switches | n/a | High
+ISRUPT | MEM-INT | CTL-TPG  | Is an interrupt pending? | n/a | High
+KB_STR | IO-KBD | MEM-INT | Key Strobe, data is latched | n/a | Pulse
+KBD1 | CTL-CPM-B | IO-KBD | Read Channel 15 | n/a | High
+KRPT | CTL-CPM-A | MEM-INT | Reset the current RUPT priority (cell). | 8 | Low
+L15 | PROC-CRG-LREG | PROC-ALU | L register bit 15 value | n/a | Bit
+L16 | CTL-CPM-A | PROC-CRG-LREG  | Set bit 16 of L to one. | 9 | Low
+L2GD | CTL-CPM-A | MEM-MBF, PROC-CRG-LREG | Copy L1-14,16 directly (not through WL) into G2-15,16. Also set G1 bit if MCRO pulse is set. | 10 | Low
+MANDATA | MEM-ADR-MDE | MEM-EFM, MEM-MBF-GMB | 0 = AGC (normal ops), 1 = Manual Data | n/a | Low
+MONEX | CTL-CPM-A | PROC-ALU  | Set bits 2-16 of X to ones, clear bit 1. | 11 | Low
+MOUT | Only used by DINC, not implemented. | N/A | Causes generation of one minus drive pulse. | n/a | Low
+NEACOF | CTL-CPM-A | PROC-ALU  | Permit end around carry after end of MP3. | 12 | Low
+NEACON | CTL-CPM-A | PROC-ALU  | Inhibit end around carry until NEACOF. | 13 | Low
+NISQ | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Set SNI bit. Next instruction to be loaded into SQ register.  Permits increments and interrupts. | 14 | Low
+PARALM | MEM-PAR | IO-DSP-IND | Parity Alarm | n/a | High
+PIFL | CTL-CPM-A | PROC-ALU  | Prevents writing into bit 1 of Y reg on a WYD pulse if bit 15 of L reg contains a 1.  Used  for DV instruction. | 15 | Low
+PINC | CTL-CPM-C | CTL-SEQ  | Execute PINC command  | n/a | High
+PONEX | CTL-CPM-A | PROC-ALU  | Clear X register and set bit 1 of X to 1. | 16 | Low
+PSTGZ | CTL-SEQ-SEQA | CTL-CPM-C | PreStage is zero. | n/a | Low
+PTWOX | CTL-CPM-A | PROC-ALU | Clear X register and set bit 2 of X to 1. | 17 | Low
+R15 | CTL-CPM-A | PROC-ALU  | Octal 015 to WL's | 18 | Low
+R1C | CTL-CPM-A | PROC-ALU | 1’s compliment of octal 1 to write bus (WL's) | 19 | Low
+R6 | CTL-CPM-A | PROC-ALU | Octal 6 to WL's | 20 | Low
+RA | CTL-CPM-A | PROC-CRG-AREG | Read A1-16 to WL1-16. | 21 | Low
