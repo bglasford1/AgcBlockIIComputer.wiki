@@ -9,65 +9,55 @@ The following table shows a simplified view of the commands.  The opcode is the 
 ![AGC Commands](AgcCommands.png)
 
 Another way to look at this is how the three types of instructions overlap in the following diagram.  Regular or general instructions are determined by the contents of bits 16 - 13 of SQ with bits 12-10 being irrelevant.  Regular instructions with quarter codes or erasable memory instructions are defined by bits 16 - 11 with bit 10 being irrelevant.  The channel opcodes use bits 16 - 10 of the SQ register.  For the channel instructions, the extend bit is always set.  There are a total of eight channel instructions.  
-   
-16 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1 
-
-  opcode               operand(address) 
-
-|----------|-----------------------------------| Regular
-
-|----------------|-----------------------------| Erasable 
-
-|--------------------|-------------------------| Channel 
 
 The current instruction is kept in the SQ register.  The following table lists each basic instruction, its opcode, SQ register value, usage and description.  'x' means the bit is ignored during instruction decoding.  Note that bit 16 of SQ is the extend bit which replaces the memory parity bit.  The “All” memory designator means that all memory can be addressed using this command.  The “Erasable” memory designator means that only erasable memory can be addressed using this command.  The “Fixed” memory designator means that only fixed memory is addressed using this command.  The “Channel” memory designator uses a special channel number instead of an address.  Bit 10 is only used for the channel command.  Bits 13-15 are the opcode.  Bits 11-12 are the quarter codes.
 
-Code	        SQ Reg		Memory	        Description
-	   16 15 14 13 12 11 10
-TC         0  0  0  0  x  x  x	All		Transfer Control w/ Return Address 
-CCS	   0  0  0  1  0  0  x	Erasable 	Count, Compare and Skip
-TCF	   0  0  0  1  [1-3] x	Fixed 	        Transfer Control to Fixed F
-DAS	   0  0  1  0  0  0  x	Erasable 	Double Add A & L to Storage E,E+1
-LXCH	   0  0  1  0  0  1  x	Erasable 	Exchange L with Storage E
-INCR	   0  0  1  0  1  0  x	Erasable 	Add 1 to Storage E
-ADS	   0  0  1  0  1  1  x	Erasable  	Add A to Storage E
-CA	   0  0  1  1  x  x  x	All		Clear & Add K to A
-CS	   0  1  0  0  x  x  x 	All		Clear & Subtract K to A
-NDX	   0  1  0  1  0  0  x	Erasable 	Index Next Basic Instruction
-DXCH	   0  1  0  1  0  1  x	Erasable 	Double Exchange A & L with Storage E,E+1
-TS	   0  1  0  1  1  0  x	Erasable 	Transfer to Storage E
-XCH	   0  1  0  1  1  1  x	Erasable 	Exchange A with Storage E
-AD	   0  1  1  0  x  x  x	All		Add K to A
-MSK	   0  1  1  1  x  x  x	All		Bitwise AND of A with K
-DV	   1  0  0  1  0  0  x	Erasable 	Divide A & L by Storage E to A
-BZF	   1  0  0  1  [1-3] x	Fixed 	        Branch on Zero to Fixed 
-MSU	   1  0  1  0  0  0  x	Erasable	Modular Subtract from A
-QXCH	   1  0  1  0  0  1  x	Erasable 	Exchange Q with Storage E
-AUG	   1  0  1  0  1  0  x 	Erasable 	Increase Abs Value of Storage E by 1
-DIM	   1  0  1  0  1  1  x	Erasable	Decrease Abs Value of Storage E by 1
-DCA	   1  0  1  1  x  x  x	All		Double Clear & Add K,K+1 to A & L
-DCS  	   1  1  0  0  x  x  x 	All		Double Clear & Subtract K,K+1 from A & L
-NDXX	   1  1  0  1  x  x  x 	All		Index Next Extra-Code Instruction 
-SU	   1  1  1  0  0  0  x	Erasable 	Subtract E from A
-BZMF	   1  1  1  0  [1-3] x	Fixed 	        Branch on Zero or Minus to Fixed 
-MP	   1  1  1  1  x  x  x	All		Multiply K by A, store into A & L
+Code | SQ Reg (16 - 10) | Memory | Description
+-----|---------------------|----------|---------------------
+TC | 0  0  0  0  x  x  x | All | Transfer Control w/ Return Address 
+CCS | 0  0  0  1  0  0  x | Erasable | Count, Compare and Skip
+TCF | 0  0  0  1  [1-3] x | Fixed | Transfer Control to Fixed F
+DAS | 0  0  1  0  0  0  x | Erasable | Double Add A & L to Storage E,E+1
+LXCH | 0  0  1  0  0  1  x | Erasable | Exchange L with Storage E
+INCR | 0  0  1  0  1  0  x | Erasable | Add 1 to Storage E
+ADS | 0  0  1  0  1  1  x | Erasable | Add A to Storage E
+CA | 0  0  1  1  x  x  x | All | Clear & Add K to A
+CS | 0  1  0  0  x  x  x | All | Clear & Subtract K to A
+NDX | 0  1  0  1  0  0  x | Erasable | Index Next Basic Instruction
+DXCH | 0  1  0  1  0  1  x | Erasable | Double Exchange A & L with Storage E,E+1
+TS | 0  1  0  1  1  0  x | Erasable | Transfer to Storage E
+XCH | 0  1  0  1  1  1  x | Erasable | Exchange A with Storage E
+AD | 0  1  1  0  x  x  x | All | Add K to A
+MSK | 0  1  1  1  x  x  x | All | Bitwise AND of A with K
+DV | 1  0  0  1  0  0  x | Erasable | Divide A & L by Storage E to A
+BZF | 1  0  0  1  [1-3] x | Fixed | Branch on Zero to Fixed 
+MSU | 1  0  1  0  0  0  x | Erasable | Modular Subtract from A
+QXCH | 1  0  1  0  0  1  x | Erasable | Exchange Q with Storage E
+AUG | 1  0  1  0  1  0  x | Erasable | Increase Abs Value of Storage E by 1
+DIM | 1  0  1  0  1  1  x | Erasable | Decrease Abs Value of Storage E by 1
+DCA | 1  0  1  1  x  x  x | All | Double Clear & Add K,K+1 to A & L
+DCS | 1  1  0  0  x  x  x | All | Double Clear & Subtract K,K+1 from A & L
+NDXX | 1  1  0  1  x  x  x | All | Index Next Extra-Code Instruction 
+SU | 1  1  1  0  0  0  x | Erasable | Subtract E from A
+BZMF | 1  1  1  0  [1-3] x | Fixed | Branch on Zero or Minus to Fixed 
+MP | 1  1  1  1  x  x  x | All | Multiply K by A, store into A & L
 Channel Instructions:
-READ	   1  0  0  0  0  0  0	Channel	        Read from Channel to A
-WRITE	   1  0  0  0  0  0  1	Channel  	Write A to Channel 
-RAND	   1  0  0  0  0  1  0	Channel	        Read Channel to A (ANDed with A)
-WAND	   1  0  0  0  0  1  1	Channel	        Write to Channel (ANDed with A)
-ROR	   1  0  0  0  1  0  0	Channel	        Read Channel (ORed with A)
-WOR	   1  0  0  0  1  0  1	Channel 	Write to Channel (ORed with A)
-RXOR	   1  0  0  0  1  1  0	Channel 	Read Channel (XORed with A)
-EDRUPT     1  0  0  0  1  1  1	Channel 	Force Interrupt (not implemented)
+READ | 1  0  0  0  0  0  0 | Channel | Read from Channel to A
+WRITE | 1  0  0  0  0  0  1 | Channel | Write A to Channel 
+RAND | 1  0  0  0  0  1  0 | Channel | Read Channel to A (ANDed with A)
+WAND | 1  0  0  0  0  1  1 | Channel | Write to Channel (ANDed with A)
+ROR | 1  0  0  0  1  0  0 | Channel | Read Channel (ORed with A)
+WOR | 1  0  0  0  1  0  1 | Channel | Write to Channel (ORed with A)
+RXOR | 1  0  0  0  1  1  0 | Channel | Read Channel (XORed with A)
+EDRUPT | 1  0  0  0  1  1  1 | Channel | Force Interrupt (not implemented)
 Special Instructions:
-RUPT	   1  0  0  0  1  1  1 	n/a		Interrupt Processing
-EXTEND     0  0  0  0  1  1  0  n/a		Extend instruction (K = 06)
-INHINT     0  0  0  0  1  0  0  n/a		Inhibit interrupts (K = 04)
-RELINT     0  0  0  0  0  1  1  n/a		Release inhibit interrupts (K = 03)
-RSM	   0  1  0  1  0  0  x	n/a		Resume (K = 0017)
-GOJ	   0  0  0  0  x  x  x	n/a		Take next instruction from storage 04000
-TCSAJ	   0  0  0  0  0  0  0	n/a		Transfer Control to Specified Addr K
+RUPT | 1  0  0  0  1  1  1 | n/a | Interrupt Processing
+EXTEND | 0  0  0  0  1  1  0 | n/a | Extend instruction (K = 06)
+INHINT | 0  0  0  0  1  0  0 | n/a | Inhibit interrupts (K = 04)
+RELINT | 0  0  0  0  0  1  1 | n/a | Release inhibit interrupts (K = 03)
+RSM | 0  1  0  1  0  0  x | n/a | Resume (K = 0017)
+GOJ | 0  0  0  0  x  x  x | n/a | Take next instruction from storage 04000
+TCSAJ | 0  0  0  0  0  0  0 | n/a | Transfer Control to Specified Addr K
 
 Instructions are combined with the state register to define instruction sub-sequences.  These are what actually run within the computer.  Some instructions such as TC have only a single instruction sub-sequence whereas others have two or more sub-sequences.  There are 66 total instruction sub-sequences, however I have only implemented 52 of them.  A single sub-sequence is executed during one timing pulse cycle.  The STD2 sub-sequence is used by many instruction sequences as the completion sub-sequence that performs common completion tasks such as loading the next instruction.  The instruction sub-sequences and their values are as follows:
 
