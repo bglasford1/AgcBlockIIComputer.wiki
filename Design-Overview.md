@@ -47,5 +47,19 @@ Block II introduced the concept of double precision numbers.  This is why the L 
 1) Clock
 2) Scalar
 3) Central Registers
+4) Arithmetic Logic Unit
+5) Sequence Generator
+6) Timing Pulse Generator
+7) Control Pulse Matrix
+8) Interrupts
+9) Counters
+10) Memory Address
+11) Memory Buffer
+12) Erasable/Fixed Memory
+13) Parity Generator
+14) Keyboard
+15) Display
+16) Channels
+17) Monitor
 
 
