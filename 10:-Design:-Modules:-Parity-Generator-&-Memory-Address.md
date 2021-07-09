@@ -19,27 +19,29 @@ A CPU address of 02000-03777 represent common fixed memory addresses.  All fixed
 
 The following table maps out the memory.  
 
-CPU Addr. Range	H/W Addr. Range   Designation
-00000–00377		00000-00377      	E0
-00400–00777		00400-00777		E1
-01000–01377		01000-01377		E2
-01400-01777		01400-01777		E3
-01400-01777		02000-02377		E4
-01400-01777		02400-02777		E5
-01400-01777		03000-03377		E6
-01400-01777		03400–03777		E7
-
-02000–03777	 	02000-03777		F4..F43
-04000-05777		04000-05777		F2
-06000-07777		06000-07777		F3
-02000-03777		10000-11777		F4
-02000-03777		12000-13777		F5
-02000-03777		14000-15777		F6
+CPU Addr. Range | H/W Addr. Range | Designation
+----------------|-----------------|-------------
+Erasable Memory:
+00000–00377 | 00000-00377 | E0
+00400–00777 | 00400-00777 | E1
+01000–01377 | 01000-01377 | E2
+01400-01777 | 01400-01777 | E3
+01400-01777 | 02000-02377 | E4
+01400-01777 | 02400-02777 | E5
+01400-01777 | 03000-03377 | E6
+01400-01777 | 03400–03777 | E7
+Fixed Memory:
+02000–03777 | 02000-03777 | F4..F43
+04000-05777 | 04000-05777 | F2
+06000-07777 | 06000-07777 | F3
+02000-03777 | 10000-11777 | F4
+02000-03777 | 12000-13777 | F5
+02000-03777 | 14000-15777 | F6
 . . .
-02000-03777		66000-67777		F33
-02000-03777		70000-71777		F34
+02000-03777 | 66000-67777 | F33
+02000-03777 | 70000-71777 | F34
 . . .
-02000-03777		106000-107777	F43
+02000-03777 | 106000-107777 | F43
 
 The EB register is 3 bits.  The FB register is 5 bits.  The FEB register is one bit.  When the bank number is written into either the EB or FB registers, the values are available in the Both Banks (BB) register such that the BB register contains FFF FF0 000 000 EEE.  Bit 7 of Channel 07 contains the FEB bit.  
 
