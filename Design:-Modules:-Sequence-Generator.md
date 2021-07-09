@@ -6,7 +6,7 @@ Block II introduced the concept of partial codes which consist of instructions t
 
 The following table shows a simplified view of the commands.  The opcode is the opcode field (0 - 7).  The quarter code field designated QC extends the opcode field.  The highest order 2 bits of the address (operand) is the QC field.  The Extracodes are instructions that are preceded by an EXTEND instruction which sets the extend bit (bit 16).  If the extend bit is set and the opcode is zero then this is a channel instruction.  The channel instruction is determined by the highest order 3 bits of the address field (operand) designated as PC.  
 
-![Alt text](images/AgcCommands.png?raw=true)
+![AGC Commands](images/AgcCommands.png)
 
 <img src="https://github.com/bglasford1/AgcBlockIIComputer/tree/main/images/AgcCommands.png" alt="AGC Commands" style="height: 100px; width:100px;"/>
 
