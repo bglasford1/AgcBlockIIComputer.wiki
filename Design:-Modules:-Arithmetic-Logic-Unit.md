@@ -1,4 +1,4 @@
-The Arithmetic Logic Unit (ALU) module consists of the general purpose B register, X and Y registers that are added together and the results placed in the U register.  The ALU also performs a 1’s compliment on the B register (referred to as the C register) or can add the U register to the B register.  The B register has a number of purposes, however its main purpose is to store the next instruction.  
+The **Arithmetic Logic Unit (ALU)** module consists of the general purpose B register, X and Y registers that are added together and the results placed in the U register.  The ALU also performs a 1’s compliment on the B register (referred to as the C register) or can add the U register to the B register.  The B register has a number of purposes, however its main purpose is to store the next instruction.  
 The ALU can set frequently used constants onto the write bus.  The constants include the following control pulses and the resulting octal value that is OR'ed onto the write bus.
 
 R15:   000015 
