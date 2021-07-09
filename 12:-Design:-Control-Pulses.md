@@ -151,3 +151,27 @@ WQ | CTL-CPM-A | PROC-CRG-QREG | Clear and write WL1-16 into Q1-16. | 61 | Low
 WQC | CTL-CPM-B | PROC-CRG-QREG  | Write to Q register to channel bus | n/a | High
 WS | CTL-CPM-A | MEM-ADR-S, CTL-CPM-C | Clear and write WL1-12 into preS1-12. | 62 | Low
 WSB | CTL-CPM-B | MEM-ADR-BNK | Write to Channel 7 | n/a | High
+WSC | CTL-CPM-A | CTL-CPM-B | Clear and write into  central register specified by S register  | 63 | Low
+WST | CTL-CPM-C | MEM-ADR-S | Move preS data to S reg  | n/a | High
+WSQ | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Clear and write WL10-14,16 into SQ10-14,16 and copy extend flop flop into SQ15. | 64 | Low
+WY | CTL-CPM-A | PROC-ALU | Clear X, Y & CI. Write WL1-16 into Y1-16. | 65 | Low
+WY12 | CTL-CPM-A | PROC-ALU | Clear X, Y & CI. Write WL1-12 into Y1-12. | 66 | Low
+WYD | CTL-CPM-A | PROC-ALU  | Clear X, Y & CI.  Write WL1-14 into Y2-15 and WL16 into Y16. Write WL16 into Y1 except 1) when end-around carry is inhibited by NEACON 2) during SHINC sequence or 3) PIFL is active and L15=1. | 67 | Low
+WZ | CTL-CPM-A, CTL-CPM-C | PROC-CRG-ZREG | Clear and write WL1-16 into Z1-16. | 68 | Low
+Z15 | CTL-CPM-A | PROC-CRG-ZREG  | Set bit 15 of Z to 1. | 69 | Low
+Z16 | CTL-CPM-A | PROC-CRG-ZREG | Set bit 16 of Z to 1. | 70 | Low
+ZAP | CTL-CPM-A | CTL-CPM-A | Generate control pulses RU, G2LS & WALS. Used by MP K instruction. | 71 | Low
+ZIP | CTL-CPM-A | CTL-CPM-A | Generate control pulses A2X & L2GD. Also the pulses shown below. | 72 | Low
+
+ZIP also implies if L15,2,1 are:
+
+L15 | L2 | L1 | READ | WRITE | CARRY | REMAINDER
+:-:|:-:|:-:|---|---|---|---
+ 0 | 0 | 0 | – | WY | – | –
+ 0 | 0 | 1 | RB | WY | – | –	
+ 0 | 1 | 0 | RB | WYD | – | –	
+ 0 | 1 | 1 | RC | WY | CI | MCRO
+ 1 | 0 | 0 | RB | WY | – | –	
+ 1 | 0 | 1 | RB | WYD | – | –	
+ 1 | 1 | 0 | RC | WY | CI | MCRO
+ 1 | 1 | 1 | – | WY | – | MCRO
