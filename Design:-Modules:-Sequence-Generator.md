@@ -8,7 +8,7 @@ The following table shows a simplified view of the commands.  The opcode is the 
 
 ![Alt text](images/AgcCommands.png?raw=true)
 
-<img src="/images/AgcCommands.png" alt="AGC Commands" style="height: 100px; width:100px;"/>
+<img src="../images/AgcCommands.png" alt="AGC Commands" style="height: 100px; width:100px;"/>
 
 Another way to look at this is how the three types of instructions overlap in the following diagram.  Regular or general instructions are determined by the contents of bits 16 - 13 of SQ with bits 12-10 being irrelevant.  Regular instructions with quarter codes or erasable memory instructions are defined by bits 16 - 11 with bit 10 being irrelevant.  The channel opcodes use bits 16 - 10 of the SQ register.  For the channel instructions, the extend bit is always set.  There are a total of eight channel instructions.  
    
