@@ -62,71 +62,137 @@ TCSAJ | 0  0  0  0  0  0  0 | n/a | Transfer Control to Specified Addr K
 Instructions are combined with the state register to define instruction sub-sequences.  These are what actually run within the computer.  Some instructions such as TC have only a single instruction sub-sequence whereas others have two or more sub-sequences.  There are 66 total instruction sub-sequences, however I have only implemented 52 of them.  A single sub-sequence is executed during one timing pulse cycle.  The STD2 sub-sequence is used by many instruction sequences as the completion sub-sequence that performs common completion tasks such as loading the next instruction.  The instruction sub-sequences and their values are as follows:
 
  0 = unused
+
  1 = STD2
+
  2 = TC0
+
  3 = CCS0
+
  4 = TCF0
+
  5 = BZF0
+
  6 = BZMF0
+
  7 = CA0
+
  8 = CS0
+
  9 = DCA0
+
 10 = DCA1
+
 11 = DCS0
+
 12 = DCS1
+
 13 = TS0
+
 14 = XCH0
+
 15 = LXCH0
+
 16 = QXCH0
+
 17 = DXCH0
+
 18 = DXCH1
+
 19 = NDX0
+
 20 = NDX1
+
 21 = NDXX0
+
 22 = NDXX1
+
 23 = AD0
+
 24 = SU0
+
 25 = MP0
+
 26 = MP1
+
 27 = MP3
+
 28 = DV0
+
 29 = DV1
+
 30 = DV3
+
 31 = DV7
+
 32 = DV6
+
 33 = DV4
+
 34 = ADS0
+
 35 = DAS0
+
 36 = DAS1
+
 37 = INCR0
+
 38 = AUG0
+
 39 = DIM0
+
 40 = MSU0
+
 41 = MSK0
+
 42 = READ0
+
 43 = WRITE0
+
 44 = RAND0
+
 45 = WAND0
+
 46 = ROR0
+
 47 = WOR0
+
 48 = RXOR0
+
 49 = RSM3 (Resume)
+
 50 = RUPT0
+
 51 = RUPT1
+
 52 = GOJ1 (causes restart)
+
 53 = PINC (Triggered by oscillators, periodic time interrupt)
+
 54 = MINC (not implemented)
+
 55 = DINC (not implemented)
+
 56 = PCDU (not implemented)
+
 57 = MCDU (not implemented)
+
 58 = SHINC (not implemented)
+
 59 = SHANC (not implemented)
+
 60 = TCSAJ3 (not implemented)
+
 61 = FETCH0 (not implemented)
+
 62 = FETCH1 (not implemented)
+
 63 = STORE0 (not implemented)
+
 64 = STORE1 (not implemented)
+
 65 = INOTRD (not implemented)
+
 66 = INOTLD (not implemented)
 
 The numbers at the end of sub-sequences are the stage values.  Notice that STD2 is the only sub-sequence that can occur with a stage value of 2.  This is because most of the sub-sequences are followed by the STD2 sub-sequence.  This sub-sequence reads the next instruction and sets up to execute that instruction.  Other instructions require two or more sub-sequences.  The stage register's value is modified using various control pulses.  The ST1 control pulse sets the stage register to a value of 1.  This is used in the case of instructions such as the INDEX instruction.  The NDX0 sub-sequence asserts the ST1 control pulse to set the stage register to 1.  This causes the NDX1 sub-sequence to execute next.  The NDX2 sub-sequence asserts the ST2 control pulse to set the stage register to 2.  This causes the STD2 sub-sequence to execute next.  The STD2 sub-sequence always sets the stage register to 0.  
@@ -135,19 +201,21 @@ Notice that the multiply instruction requires three sub-instructions named MP0, 
 
 The Block I architecture only has a two bit stage register.  Block II changed things up a bit due to the divide instruction.  The divide instruction is very strange and unlike anything in Block I.  The sequencing involves rotating and inverting the carry bit.  The stage counter sequence is as follows:
 
-Seq	Stage Bits
-DV0	000
-DV1	001 
-DV3	011
-DV7	111
-DV6	110
-DV4	100
+Seq |Stage Bits
+----|-----
+DV0 | 000
+DV1 | 001 
+DV3 | 011
+DV7 | 111
+DV6 | 110
+DV4 | 100
 
 The sub-sequences as they relate to the timing pulses gets even stranger.  They overlap in two chunks; TP1-TP3 followed by TP4-TP12 of the next instruction.  The following table describes what gets executed.  Notice that there is no DV0 TP4-11 or DV4 TP1-3 defined.  This means that six sub-sequences are packed into five MCTs.  The developers did everything possible to reduce execution time and simplify hardware.  
 
-TP1-3	TP4-11
-DV0	DV1
-DV1	DV3 
-DV3	DV7
-DV7	DV6
-DV6	DV4
+TP1-3 | TP4-11
+----|-----
+DV0 | DV1
+DV1 | DV3 
+DV3 | DV7
+DV7 | DV6
+DV6 | DV4
