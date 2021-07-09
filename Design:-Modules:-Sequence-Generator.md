@@ -11,7 +11,7 @@ The following table shows a simplified view of the commands.  The opcode is the 
 Another way to look at this is how the three types of instructions overlap in the following diagram.  Regular or general instructions are determined by the contents of bits 16 - 13 of SQ with bits 12-10 being irrelevant.  Regular instructions with quarter codes or erasable memory instructions are defined by bits 16 - 11 with bit 10 being irrelevant.  The channel opcodes use bits 16 - 10 of the SQ register.  For the channel instructions, the extend bit is always set.  There are a total of eight channel instructions.  
    
 16 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1 
-   opcode               operand(address) 
+  opcode               operand(address) 
 |----------|-----------------------------------| Regular
 |----------------|-----------------------------| Erasable 
 |--------------------|-------------------------| Channel 
