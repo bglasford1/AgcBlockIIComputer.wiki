@@ -3,23 +3,24 @@ The **Timing Pulse Generator (TPG)** module creates the timing pulses.  There ar
 The original AGC has two SR flip flops (R1 and R2) that generated 3 states (STANDBY, POWERON, RUN).  This implementation combines these into one 16-state state machine.  This state machine requires a 4-bit register to hold the current state.  The standby operations consist of Standby and PowerOn.  The remaining two states (Switch Release and Wait) handle the front panel switch inputs for single stepping.
 The states are as follows.
 
-Value	State 
-0	Standby
-1	Power-On
-2	TP1
-3	TP2
-4	TP3
-5	TP4
-6	TP5
-7	TP6
-8	TP7
-9	TP8
-10	TP9
-11	TP10
-12	TP11
-13	TP12
-14	Switch Release
-15	Wait
+Value | State 
+------|------
+0 | Standby
+1 | Power-On
+2 | TP1
+3 | TP2
+4 | TP3
+5 | TP4
+6 | TP5
+7 | TP6
+8 | TP7
+9 | TP8
+10 | TP9
+11 | TP10
+12 | TP11
+13 | TP12
+14 | Switch Release
+15 | Wait
 
 The state machine transitions between the TP states using the F13 clock pulse.  The transition between the non-TP states is governed by the states of the various debug switches.  The switches and states are as follows.
 
