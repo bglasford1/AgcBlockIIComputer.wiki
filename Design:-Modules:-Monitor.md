@@ -1,3 +1,0 @@
-The Monitor (MON) module was added for debugging purposes.  This module contains lots of LEDs that are connected to various registers and buses.  There are also many switches that allow you to debug the system by single stepping through instructions and sub-sequences as well as stepping the clock.  This is not part of the original system and almost doubles the chip count, but makes debugging hardware much easier and who doesn’t like flashing lights.  This debugging functionality is prototyped in the software simulator.  
-
-The switches are heavily based on John's design.  I added the ability to set breakpoints on interrupts, counter overflow and specific addresses.  I also modified and upgraded the LEDs and switches from Block I to a Block II configuration.  
