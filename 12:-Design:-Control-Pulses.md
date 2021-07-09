@@ -98,3 +98,33 @@ RSCT | CTL-CPM-A | MEM-CTR-CNT | Read address of highest priority counter reques
 RSM3 | CTL-CPM-A | CTL-CPM-C | Subsequence RSM3 is active. (output to C only, not outside CPM) | n/a | High
 RSTRT | CTL-CPM-A, CTL-CPM-C | PROC-ALU | Octal 04000 to WL's. Block 2 start address. | 37 | Low
 RSTSTG | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Reset the stage counter to zero. | 38 | Low
+RU | CTL-CPM-A | PROC-ALU | Read U1-16 to WL1-16 | 39 | Low
+runPINC | MEM-CTR-CNT | CTL-CPM-C | Run the PINC sub-seq. | n/a | High
+RUS | CTL-CPM-A | PROC-ALU  | Read U1-14 to WL1-14 & U15 to WL15,16 | 40 | Low
+RZ | CTL-CPM-A, CTL-CPM-B | PROC-CRG-ZREG | Read Z1-16 to WL1-16 | 41 | Low
+SBWG | CTL-CPM-C | MEM-EFM, MEM-MBF-MBL | Write G register to memory shifted. | n/a | Low
+SNI | CTL-SEQ | CTL-CPM-C, CTL-TPG | Set up for next instruction.   | n/a | High
+STBY | CTL-TPG | Various | Put AGC in standby by; disable display,  | n/a | High
+ST1 | CTL-CPM-A | CTL-SEQ  | Set Stage 1 flip flop to 1 at next TP12. | 42 | Low
+ST2 | CTL-CPM-A, CTL-CPM-B | CTL-SEQ  | Set Stage 2 flip flop to 1 at next TP12. | 43 | Low
+STAGE | CTL-CPM-A | CTL-SEQ, CTL-CPM-C, CTL-SEQ | Execute next sub-instruction as defined by stage counter. | 44 | Low
+STG1 | CTL-SEQ | CTL-CPM-A | Stage bit 1 state | n/a | High
+STG2 | CTL-SEQ | CTL-CPM-A | Stage bit 2 state | n/a | High
+STG3 | CTL-SEQ | CTL-CPM-A | Stage bit 3 state | n/a | High
+SQ0 | CTL-SEQ | CTL-CPM-A | Sequence bit 0 state | n/a | High
+SQ1 | CTL-SEQ | CTL-CPM-A | Sequence bit 1 state | n/a | High
+SQ2 | CTL-SEQ | CTL-CPM-A | Sequence bit 2 state | n/a | High
+SQ3 | CTL-SEQ | CTL-CPM-A | Sequence bit 3 state | n/a | High
+SQ4 | CTL-SEQ | CTL-CPM-A | Sequence bit 4 state | n/a | High
+SQ5 | CTL-SEQ | CTL-CPM-A | Sequence bit 5 state | n/a | High
+TL15 | CTL-CPM-A | CTL-SEQ  | Copy L15 into BR1. | 45 | Low
+TM3RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 3 asserted | n/a | Low
+TM4RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 4 asserted | n/a | Low
+TMZ | CTL-CPM-A | CTL-SEQ | Test WL1-16 for all ones. Set BR2=1 if true, else BR2=0. | 46 | Low
+TOV | CTL-CPM-A | CTL-SEQ | Test for overflow (WL16,15).  Set BR1/BR2 to 00 if no overflow, 01 if  positive overflow, 10 if negative overflow. | 47 | Low
+TP | MEM-EFM | MEM-PAR  | Test Parity | n/a | Low
+TPZG | CTL-CPM-A | CTL-SEQ  | Test content of G for +0.  If true, set BR2 to 1, else BR2=0. | 48 | Low
+TRSM | CTL-CPM-A | CTL-SEQ | Test for resume address (0017) during NDX0. If exists, set c(ST)=3 to execute RSM3, else set c(ST)=1. | 49 | Low
+TSGN | CTL-CPM-A | CTL-SEQ | Test Sign.  Copy WL16 to BR1. | 50 | Low
+TSGN2 | CTL-CPM-A | CTL-SEQ | Test Sign 2.  Copy WL16 to BR2. | 51 | Low
+TSGU | CTL-CPM-A | CTL-SEQ  | Test sign of Sum (U16).  Copy U16 into BR1. | 52 | Low
