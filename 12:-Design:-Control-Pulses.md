@@ -128,3 +128,26 @@ TRSM | CTL-CPM-A | CTL-SEQ | Test for resume address (0017) during NDX0. If exis
 TSGN | CTL-CPM-A | CTL-SEQ | Test Sign.  Copy WL16 to BR1. | 50 | Low
 TSGN2 | CTL-CPM-A | CTL-SEQ | Test Sign 2.  Copy WL16 to BR2. | 51 | Low
 TSGU | CTL-CPM-A | CTL-SEQ  | Test sign of Sum (U16).  Copy U16 into BR1. | 52 | Low
+U16 | PROC-ALU | PROC-CRG-AREG | U reg bit 16 value | n/a | Bit
+U2BBK | Only used by FETCH1, not implemented. | N/A | Adder bits U16,14-11 to FB and U1-3 to EB1-3.  May be inhibited by signal MONWBK. | 53 | Low
+W20 | CTL-CPM-B | MEM-MBF-MBL, MEM-MBF-SFT | Perform CYR | n/a | Low
+W21 | CTL-CPM-B | MEM-MBF-MBL, MEM-MBF-SFT | Perform SR | n/a | Low
+W22 | CTL-CPM-B | MEM-MBF-MBL, MEM-MBF-SFT | Perform CYL | n/a | Low
+W23 | CTL-CPM-B | MEM-MBF-MBL, MEM-MBF-SFT | Perform EDOP | n/a | Low
+WA | CTL-CPM-A | PROC-CRG-AREG | Clear and write WL1-16 into A1-16. | 54 | Low
+WALS | CTL-CPM-A | PROC-CRG-AREG, PROC-CRG-LREG | Clear and write into A1-14 from WL3-16.  If G1=0, then G16 to A15,16, else U16 to A15,16.  Clear and write WL1-2 to L13-14. | 55 | Low
+WB | CTL-CPM-A | PROC-ALU | Clear and write from WL1-16 into B1-16. | 56 | Low
+WBB | CTL-CPM-B | MEM-ADR-BNK | Write to both banks | n/a | Low
+WCH | CTL-CPM-A | CTL-CPM-B, PROC-CRG-WCHN | Clear and write W1-14,16,parity into channel bits 1-14,16,parity.  Channel address in S reg.  Channels 1 & 2 same as WL & WQ. | 57 | Low
+WE | CTL-CPM-C | MEM-EFM, MEM-MBF-MBL | Write G register contents into memory based on S address.  | n/a | Low
+WEB | CTL-CPM-B | MEM-ADR-BNK | Write to Erasable Bank | n/a | Low
+WFB | CTL-CPM-B | MEM-ADR-BNK | Write to Fixed Bank | n/a | Low
+WG | CTL-CPM-A | MEM-MBF-SFT, CTL-CPM-B | Clear and write WL1-16 into G1-16 except for addresses 020-023 which causes editing. | 58 | Low
+WL | CTL-CPM-A | PROC-CRG-LREG | Clear and write WL1-16 into L1-16. | 59 | Low
+WLC | CTL-CPM-B | PROC-CRG-LREG | Write L register to channel bus | n/a | High
+WOVR | CTL-CPM-A | MEM-CTR-CTL | Test WL15,16 for positive overflow. If S contains 0025, increment counter 024.  If S contains 026, 027 or 030 then execute RUPT. | 60 | Low
+WPCTR | CTL-CPM-C | MEM-CTR-CNT | Increment counter | n/a | High
+WQ | CTL-CPM-A | PROC-CRG-QREG | Clear and write WL1-16 into Q1-16. | 61 | Low
+WQC | CTL-CPM-B | PROC-CRG-QREG  | Write to Q register to channel bus | n/a | High
+WS | CTL-CPM-A | MEM-ADR-S, CTL-CPM-C | Clear and write WL1-12 into preS1-12. | 62 | Low
+WSB | CTL-CPM-B | MEM-ADR-BNK | Write to Channel 7 | n/a | High
