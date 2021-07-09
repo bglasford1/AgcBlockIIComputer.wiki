@@ -2,15 +2,7 @@ The **Control Pulse Matrix (CPM)** module defines the control pulses that are to
 
 An address needs to be generated to determine what control pulses to assert.  I was unable to determine how the original CPM was structured so I created my own structure.  The address is a 16 bit quantity that is broken up into sub-fields.  Note that the CTR sequence has been taken out and dealt with independently.  The following diagram shows the structure of the address used to define and retrieve the control pulses from the EPROMs.  
 
-Bits: 16 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1
-Ext
-Opcode 
- Stage
-TPG 
-Branch
-Instruction Sub-sequence
-Control Pulses
-
+![CPM Address](CpmAddress.png)
 
 Branch state: Defines branching subsequences.
 			bit 1 = BR2
