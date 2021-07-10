@@ -1,9 +1,8 @@
-The Central Registers (CRG) module consist of the Accumulator (A) register, the Lower Accumulator (L) register, the Program Counter (Z) register and the Return Address (Q) register. These registers are controlled by two control pulses each; a read and a write pulse. The A and L registers have special write control pulses that can shift bits right by one. Block II added a feature where the A register data can be written directly to the X register, bypassing the write bus. The L register data can also be exchanged with the G register directly.
+The **Central Registers (CRG)** module consist of the Accumulator (A) register, the Lower Accumulator (L) register, the Program Counter (Z) register and the Return Address (Q) register. These registers are controlled by two control pulses each; a read and a write pulse. The A and L registers have special write control pulses that can shift bits right by one.  Block II added a feature where the A register data can be written directly to the X register, bypassing the write bus. The L register data can also be exchanged with the G register directly.
 
-This module also contains a portion of the channel implementation since data is read from and written to the A register. The channel portion implemented here is the AND, OR and XOR of the A register with the data.
+This module contains a portion of the channel implementation since channel data is read from and written to the A register. The channel portion implemented here is the AND, OR and XOR of the A register with the channel data.
 
-The central registers are physical registers that have addresses in the erasable memory address range. There are an additional three Special registers that relate to memory management and are discussed below. These are the EB, FB and BB registers. The seventh register is all zeros as many computer functions require a zero constant. Together these seven registers make up the “Central Registers”.
-The following are the registers and their addresses.
+The central registers are physical registers that have addresses in the erasable memory address range. There are three additional Special registers that relate to memory management. These are the EB, FB and BB registers. The seventh register is all zeros as many computer functions require a zero constant. Together these seven registers make up the “Central Registers”.  The following are the registers and their addresses.
 
 00 = A register : Accumulator
 
