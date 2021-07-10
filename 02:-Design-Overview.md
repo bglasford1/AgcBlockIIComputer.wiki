@@ -19,11 +19,11 @@ This is a list of the main modifications from Block I to Block II.
 2) More fixed memory was added and expanded using the super-bank bit, from 24,576 words to 36,864 words.
 3) Erasable memory was doubled from 1,024 words to 2,048 words.
 4) The Bank register was broken out into the EB, FB and BB registers to increase the amount of memory that can be addressed.
-5) The SL editing register was removed and replaced by the EDOP (Edit Opcode) register which shifts data right seven bits. 
+5) The SL editing register was replaced by the EDOP (Edit Opcode) register which shifts data right seven bits. 
 6) The DSKY was modified slightly to include a STBY/PRO key.  
-7) Interrupt options were increased from 5 to 10.
+7) Interrupts were increased from 5 to 10.
 8) Counters were increased from 20 to 29.
-9) Interface channels were increased from 143 to 227.  The channels have their own address space  instead of being part of the erasable memory address space. 
+9) Interface registers were increased from 143 to 227 and moved from erasable memory into a channel mechanism.  The channels have their own address space. 
 10) Control Pulses were modified.
 11) The multiply and divide instructions were modified to reduce execution time.
 12) The parity generation and test are now automatic as they always need to occur.
