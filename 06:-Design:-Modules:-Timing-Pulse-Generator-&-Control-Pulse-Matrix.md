@@ -64,9 +64,10 @@ Control Pulses: Defines a specific set of control pulses for a given timing puls
 
 The counter sub-sequences determine if counters need to be modified.  Only the PINC sub-sequence is implemented.  The PINC sub-sequence is internally generated and is not an instruction that can be externally used in the assembly code.  The concept is called cycle stealing.  The PINC is accessed within the control pulse matrix by setting the instruction sub-sequence to all ones. 
 
-The control pulses are defined in the Control Pulse section below.  Table 32-5 in the AGC Information Series Issue 32, Block II Machine Instructions document defines each control pulse.  Table 32-4 in the same document defines the control pulse matrix for each subsequence by timing pulse, by branch.  There are 72 control pulses defined by this matrix.  
+The control pulses are defined in the Control Pulse Matrix wiki page.  Table 32-5 in the AGC Information Series Issue 32, Block II Machine Instructions document defines each control pulse.  Table 32-4 in the same document defines the control pulse matrix for each subsequence by timing pulse, by branch.  There are 72 control pulses defined by this matrix.  
 
-The control pulse matrix is divided into three sections.  Section A implements the logic described above.  
+The control pulse matrix is divided into three sections.  Section A implements the logic described above. 
+ 
 Section B implements reading and writing of the registers in the lowest address locations; 0 - 27 octal.  Reading and writing of the registers in address 0 - 15 use the RSC and WSC control pulses.  These control pulses are translated into individual control pulses based on the address.  The following is a table of these registers and their octal addresses.  Note that the first seven are considered the “Central Registers” and the next seven are considered the “Special Registers.
 
 00 = A register
@@ -113,7 +114,7 @@ Addresses 20 - 23 are special shift and rotate locations. Writing to these addre
 
 The remaining addresses are contained in RAM and have special purposes.  
 
-Section C implements the control pulses to drive the memory cycle.  The memory cycle occurs once every 12 timing pulses and always occurs no matter what instruction is being executed.  The basic memory cycle is key to memory access.  During a single memory cycle, data is read from memory and then new data is written to memory.  
+Section C implements the control pulses to drive the memory cycle.  The memory cycle occurs within one MCT and contains 12 timing pulses.  This occurs no matter what instruction is being executed.  The basic memory cycle is key to memory access.  During a single memory cycle, data is read from memory and then new data is written to memory.  
 
 The actions per timing pulse are as follows:
 
