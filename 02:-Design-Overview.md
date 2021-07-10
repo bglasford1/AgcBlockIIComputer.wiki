@@ -15,7 +15,7 @@ The basic computer runs machine code instructions that are assembled with an ass
 The design of the updated Block II version of the AGC is based on the original Block I design.  The modules described below came from the Block I design described in R-393.  Once the Block I design was understood, the Block II differences described in R-700 were added.  The main differences are in how memory is managed, the concept of channels, the instruction set expansion and other minor capabilities that were added and/or removed.   
 
 This is a list of the main modifications from Block I to Block II.
-1) The LP register was moved to just after the A register and renamed to the L register.  This was to accommodate double precision operations. 
+1) The LP register was moved to just after the A register and renamed as the L register.  This was to accommodate double precision operations. 
 2) More fixed memory was added and expanded using the super-bank bit, from 24,576 words to 36,864 words.
 3) Erasable memory was doubled from 1,024 words to 2,048 words.
 4) The Bank register was broken out into the EB, FB and BB registers to increase the amount of memory that can be addressed.
