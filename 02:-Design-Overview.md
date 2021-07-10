@@ -45,7 +45,7 @@ Bit16 | Bit15 | Meaning
 
 Block II introduced the concept of double precision numbers.  This is why the L register was moved next to the A register so the two registers together can make up a double precision number.  With A being the more significant number and L being the lower.  The format for a double precision fraction is +/- A * +/- 2 ** B where the sign of A is the overall sign of the number and the sign of B is the sign of the exponent.
   
-**Modules:** In the original R-393 document, Chapter 2 describes blocks of functionality diagramed in Figure 2-1.  I have choose to refer to these blocks as modules.  There are 17 modules described below; 15 from the original documentation and an additional module used to monitor and debug the hardware.  I added a pseudo module to describe the Channels.  In implementation, there is no Channel module as this functionality is parsed out into other modules. The modules are as follows:
+**Modules:** In the original R-393 document, Chapter 2 describes blocks of functionality diagramed in Figure 2-1.  I have choose to refer to these blocks as modules.  There are 17 modules described below; 15 from the original documentation and an additional module used to monitor and debug the hardware plus I added a pseudo module to describe the Channels.  In the implementation, there is no Channel module as this functionality is parsed out into other modules. The modules are as follows:
 
 1) Clock
 2) Scalar
