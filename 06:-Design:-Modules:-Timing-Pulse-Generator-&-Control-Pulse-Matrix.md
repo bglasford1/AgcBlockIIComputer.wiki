@@ -44,7 +44,7 @@ It should be noted that the production machine did not have all these debug swit
 
 The **Control Pulse Matrix (CPM)** module defines the control pulses that are to be asserted for each sub-instruction's timing pulse given the staging and branching states.  The original control pulse matrix was created using a diode matrix.  In other words, this is a fixed read only matrix.  This implementation stores the matrix in a series of EPROMs. 
 
-An address needs to be generated to determine what control pulses to assert.  I was unable to determine how the original CPM was structured so I created my own structure.  The address is a 16 bit quantity that is broken up into sub-fields.  Note that the CTR sequence has been taken out and dealt with independently.  The following diagram shows the structure of the address used to define and retrieve the control pulses from the EPROMs.  
+An address needs to be defined to pull the required control pulses from the EPROMs.  I was unable to determine how the original CPM was structured so I created my own structure.  The address is a 16 bit quantity that is broken up into sub-fields.  Note that the CTR sequence has been taken out and dealt with independently.  The following diagram shows the structure of the address used to define and retrieve the control pulses from the EPROMs.  
 
 ![CPM Address](CpmAddress.png)
 
