@@ -4,11 +4,15 @@ Given an opcode of three bits, only 8 instructions are possible.  This is too li
 
 Block II introduced the concept of quarter code instructions whereby the opcode encroaches on the operand or address field by two bits.  Less than 12 bits are required to define erasable memory and channel addresses, therefore the instructions that do not operate on fixed memory addresses can be combined, each being assigned a quarter code.
 
-The following table shows a simplified view of the commands.  The opcodes can have a value of 0 through 7.  The quarter code field designated QC extends the opcode field.  The highest order 2 bits of the operand is the QC field.  The Extracodes are instructions that are preceded by an EXTEND instruction which sets the extend bit (bit 16).  If the extend bit is set and the opcode is zero then the instruction is a channel instruction.  The channel instruction is determined by the highest order 3 bits of the operand field designated as PC.  
+The following table shows a simplified view of the commands.  The opcodes can have a value of 0 through 7.  The quarter code field designated QC extends the opcode field.  The highest order 2 bits of the operand is the QC field.  The Extracodes are instructions that are preceded by an EXTEND instruction which sets the extend bit (bit 16).  If the extend bit is set and the opcode is zero then the instruction is a channel instruction.  The channel instruction is determined by the highest order 3 bits of the operand field designated as PC.  There are a total of eight channel instructions. 
 
 ![AGC Commands](AgcCommands.png)
 
-Another way to look at this is how the three types of instructions overlap in the following diagram.  Regular or general instructions are determined by the contents of bits 16 - 13 of SQ with bits 12-10 being irrelevant.  Regular instructions with quarter codes or erasable memory instructions are defined by bits 16 - 11 with bit 10 being irrelevant.  The channel opcodes use bits 16 - 10 of the SQ register.  For the channel instructions, the extend bit is always set.  There are a total of eight channel instructions.  
+Another way to look at this is how the three types of instructions overlap.  Regular or general instructions are determined by the contents of bits 16 - 13 of SQ with bits 12-10 being irrelevant.  Regular instructions with quarter codes or erasable memory instructions are defined by bits 16 - 11 with bit 10 being irrelevant.  The channel opcodes use bits 16 - 10 of the SQ register.  For the channel instructions, the extend bit is always set. 
+
+Regular Instruction: Extend bit (16) : Opcode (15-13) : Operand (12-1)
+Quarter Code Instr:  Extend bit (16) : Opcode (15-11) : Operand (10-1)
+Channel Instruction: Extend Bit (16) : Opcode (15-10) : Operand (9-1)
 
 The current instruction is kept in the SQ register.  The following table lists each basic instruction, its opcode, SQ register value, usage and description.  'x' means the bit is ignored during instruction decoding.  Note that bit 16 of SQ is the extend bit which replaces the memory parity bit.  The “All” memory designator means that all memory can be addressed using this command.  The “Erasable” memory designator means that only erasable memory can be addressed using this command.  The “Fixed” memory designator means that only fixed memory is addressed using this command.  The “Channel” memory designator uses a special channel number instead of an address.  Bit 10 is only used for the channel command.  Bits 13-15 are the opcode.  Bits 11-12 are the quarter codes.
 
