@@ -4,7 +4,7 @@ Given an opcode of three bits, only 8 instructions are possible.  This is too li
 
 Block II introduced the concept of quarter code instructions whereby the opcode encroaches on the operand or address field by two bits.  Less than 12 bits are required to define erasable memory and channel addresses, therefore the instructions that do not operate on fixed memory addresses can be combined, each being assigned a quarter code.
 
-The following table shows a simplified view of the commands.  The opcode is the opcode field (0 - 7).  The quarter code field designated QC extends the opcode field.  The highest order 2 bits of the address (operand) is the QC field.  The Extracodes are instructions that are preceded by an EXTEND instruction which sets the extend bit (bit 16).  If the extend bit is set and the opcode is zero then this is a channel instruction.  The channel instruction is determined by the highest order 3 bits of the address field (operand) designated as PC.  
+The following table shows a simplified view of the commands.  The opcodes can have a value of 0 through 7.  The quarter code field designated QC extends the opcode field.  The highest order 2 bits of the operand is the QC field.  The Extracodes are instructions that are preceded by an EXTEND instruction which sets the extend bit (bit 16).  If the extend bit is set and the opcode is zero then the instruction is a channel instruction.  The channel instruction is determined by the highest order 3 bits of the operand field designated as PC.  
 
 ![AGC Commands](AgcCommands.png)
 
