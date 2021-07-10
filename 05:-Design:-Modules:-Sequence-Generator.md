@@ -16,7 +16,7 @@ Quarter Code Instr:  Extend bit (16) : Opcode (15-11) : Operand (10-1)
 
 Channel Instruction: Extend Bit (16) : Opcode (15-10) : Operand (9-1)
 
-The current instruction is kept in the SQ register.  The following table lists each basic instruction, its opcode, SQ register value, usage and description.  'x' means the bit is ignored during instruction decoding.  Note that bit 16 of SQ is the extend bit which replaces the memory parity bit.  The “All” memory designator means that all memory can be addressed using this command.  The “Erasable” memory designator means that only erasable memory can be addressed using this command.  The “Fixed” memory designator means that only fixed memory is addressed using this command.  The “Channel” memory designator uses a special channel number instead of an address.  Bit 10 is only used for the channel command.  Bits 13-15 are the opcode.  Bits 11-12 are the quarter codes.
+The current instruction is kept in the SQ register.  The following table lists each basic instruction, its opcode (theSQ register value), memory usage and description.  'x' means the bit is ignored during instruction decoding.  Note that bit 16 of SQ is the extend bit which replaces the memory parity bit.  The “All” memory designator means that all memory can be addressed using this command.  The “Erasable” memory designator means that only erasable memory can be addressed using this command.  The “Fixed” memory designator means that only fixed memory is addressed using this command.  The “Channel” memory designator uses a special channel number instead of an address.  Bit 10 is only used for the channel command.  Bits 15-13 are the opcode.  Bits 12-11 are the quarter codes.
 
 Code | SQ Reg (16 - 10) | Memory | Description
 -----|---------------------|----------|---------------------
@@ -65,7 +65,7 @@ RSM | 0  1  0  1  0  0  x | n/a | Resume (K = 0017)
 GOJ | 0  0  0  0  x  x  x | n/a | Take next instruction from storage 04000
 TCSAJ | 0  0  0  0  0  0  0 | n/a | Transfer Control to Specified Addr K
 
-Instructions are combined with the state register to define instruction sub-sequences.  These are what actually run within the computer.  Some instructions such as TC have only a single instruction sub-sequence whereas others have two or more sub-sequences.  There are 66 total instruction sub-sequences, however I have only implemented 52 of them.  A single sub-sequence is executed during one timing pulse cycle.  The STD2 sub-sequence is used by many instruction sequences as the completion sub-sequence that performs common completion tasks such as loading the next instruction.  The instruction sub-sequences and their values are as follows:
+Instructions are combined with the state register to define instruction sub-sequences.  These are what actually run within the computer.  Some instructions such as TC have only a single sub-sequence whereas others have two or more sub-sequences.  There are 66 total instruction sub-sequences, however I have only implemented 52 of them.  A single sub-sequence is executed during one MCT.  The STD2 sub-sequence is used by many instructions as the completion sub-sequence that performs common completion tasks such as loading the next instruction.  The instruction sub-sequences and their values are as follows:
 
  0 = unused
 
@@ -201,11 +201,11 @@ Instructions are combined with the state register to define instruction sub-sequ
 
 66 = INOTLD (not implemented)
 
-The numbers at the end of sub-sequences are the stage values.  Notice that STD2 is the only sub-sequence that can occur with a stage value of 2.  This is because most of the sub-sequences are followed by the STD2 sub-sequence.  This sub-sequence reads the next instruction and sets up to execute that instruction.  Other instructions require two or more sub-sequences.  The stage register's value is modified using various control pulses.  The ST1 control pulse sets the stage register to a value of 1.  This is used in the case of instructions such as the INDEX instruction.  The NDX0 sub-sequence asserts the ST1 control pulse to set the stage register to 1.  This causes the NDX1 sub-sequence to execute next.  The NDX2 sub-sequence asserts the ST2 control pulse to set the stage register to 2.  This causes the STD2 sub-sequence to execute next.  The STD2 sub-sequence always sets the stage register to 0.  
+The numbers at the end of sub-sequences are the stage value.  Notice that STD2 is the only sub-sequence that can occur with a stage value of 2.  This is because most of the sub-sequences are followed by the STD2 sub-sequence.  This sub-sequence reads the next instruction and sets up to execute that instruction. The stage register's value is modified using various control pulses.  The ST1 control pulse sets the stage register to a value of 1.  This is used in the case of instructions such as the INDEX instruction.  The NDX0 sub-sequence asserts the ST1 control pulse to set the stage register to 1.  This causes the NDX1 sub-sequence to execute next.  The NDX1 sub-sequence asserts the ST2 control pulse to set the stage register to 2.  This causes the STD2 sub-sequence to execute next.  The STD2 sub-sequence always sets the stage register to 0.  
 
 Notice that the multiply instruction requires three sub-instructions named MP0, MP1 and MP3.  The stage value of 2 was specifically skipped because this can only be used by STD2.  
 
-The Block I architecture only has a two bit stage register.  Block II changed things up a bit due to the divide instruction.  The divide instruction is very strange and unlike anything in Block I.  The sequencing involves rotating and inverting the carry bit.  The stage counter sequence is as follows:
+The Block I architecture only has a two bit stage register.  Block II added a bit due to the divide instruction.  The divide instruction is very strange and unlike anything in Block I.  There are six sub-sequences in the divide instruction.  They are not executed numerically.  The sequencing involves rotating and inverting the carry bit.  The stage counter sequence is as follows:
 
 Seq |Stage Bits
 ----|-----
