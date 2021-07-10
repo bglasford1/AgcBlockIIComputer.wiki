@@ -26,10 +26,6 @@ A reg: SG,SG,SG,US,B14,B13,B12,B11,B10,B9,B8,B7,B6,B5,B4,B3
 
 L reg: D0,D0,B2,B1,D0,D0,D0,D0,D0,D0,D0,D0,D0,D0,D0,D0
 
-The other special control pulse is the WLP control pulse that shifts the bits from the write bus right by one bit and places the results into the L register. D0 means force the bit to a zero value.
-
-L reg: B1,B1,D0,B14,B13,B12,B11,B10,B9,B8,B7,B6,B5,B4,B3,B2
-
 ------
 
 The **Arithmetic Logic Unit (ALU)** module consists of the general purpose B register, X and Y registers that are added together and the results placed in the U register.  The ALU also performs a 1’s compliment on the B register (referred to as the C register) or can add the U register to the B register.  The B register has a number of purposes, however its main purpose is to store the next instruction.  
