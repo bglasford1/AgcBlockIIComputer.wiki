@@ -34,7 +34,6 @@ Erasable Memory:
 01400-01777 | 03000-03377 | E6
 01400-01777 | 03400–03777 | E7
 Fixed Memory:
-02000–03777 | 02000-03777 | F4..F43
 04000-05777 | 04000-05777 | F2
 06000-07777 | 06000-07777 | F3
 02000-03777 | 10000-11777 | F4
@@ -46,6 +45,6 @@ Fixed Memory:
 . . .
 02000-03777 | 106000-107777 | F43
 
-The EB register is 3 bits.  The FB register is 5 bits.  The FEB register is one bit.  When the bank number is written into either the EB or FB registers, the values are available in the Both Banks (BB) register such that the BB register contains FFF FF0 000 000 EEE.  Bit 7 of Channel 07 contains the FEB bit.  
+The EB register consists of 3 bits.  The FB register consists of 5 bits.  The FEB register consists of one bit.  When the bank number is written into either the EB or FB registers, the values are available in the Both Banks (BB) register such that the BB register contains FFF FF0 000 000 EEE.  Bit 7 of Channel 07 contains the FEB bit.  
 
 The erasable memory banks E3 - E7 are identified because bits 12-9 of the address are always “0011”.  The EB register is then used to determine the bank.  The first bank of fixed memory is defined by bit 12 being set.  The remainder of the fixed banks are defined by bits 12-11 having a value of “01”.  The FB register defines the next 32 banks.  Additional banks are defined by setting the fixed extension bit.  These are the superbanks. 
