@@ -1,10 +1,10 @@
-The **Monitor (MON)** module was added for debugging purposes. This module contains lots of LEDs that are connected to various registers and buses. There are also many switches that allow you to debug the system by single stepping through instructions and sub-sequences as well as stepping the clock. This is not part of the original system and almost doubles the chip count, but makes debugging hardware much easier and who doesn’t like flashing lights. This debugging functionality is prototyped in the software simulator.
+The **Monitor (MON)** module is added for debugging purposes. This corresponds to the AGC simulator GUI interface.  This module contains lots of LEDs that are connected to various registers and buses. There are also many switches that allow you to debug the system by single stepping through instructions and sub-sequences as well as stepping the clock. This functionality is not part of the original system and almost doubles the chip count, but makes debugging hardware much easier and who doesn’t like computers with flashing lights? 
 
 The switches are heavily based on John's design. I added the ability to set breakpoints on interrupts, counter overflow and specific addresses. I also modified and upgraded the LEDs and switches from Block I to a Block II configuration.
 
 --------
 
-The **channel** implementation is implemented in various modules, but discussed here as one consistent concept.  The registers are contained within the module most closely related to their functionality.  For example, channel 10 which is used to output data to the display is contained within the Display module.  The common portions of the channel implementation are contained within the CRG module because many of the commands combine the channel data with the A register.  
+The **channel** implementation is implemented in various modules, but discussed here as one consistent concept.  The registers are contained within the module most closely related to their functionality.  For example, channel 10 which is used to output data to the display is contained within the Display module.  The common portions of the channel implementation are contained within the Central Registers module because many of the commands combine the channel data with the A register.  
 
 In the Block I design, the input and output registers were located in the erasable memory address space.  This is a method known as memory mapped I/O.  In Block II the channels were moved to their own address space.  The L and Q registers have addresses in both address spaces.  This is so that they are able to take advantage of the OR and XOR I/O instructions.  The channels have the following octal addresses.  Note that these definitions, especially the bit definitions, are defined for Luminary 099 and Comanche 055.  The bit definitions can be expected to change from version to version.
 
@@ -32,9 +32,9 @@ Address | # bits | Purpose
 35 | 16 | OUTPUT: downlink second word (not implemented)
 77 | 9 | INPUT: restart monitor bits (not implemented)
 
-Only  seven of the channels are implemented; two DSKY output channels  (10 & 11), two DSKY input channels (15 & 32), the extension bit channel (7) and the L & Q registers (1 & 2).  Within the implemented channels, only the bits that are implemented are described.  Channel data is passed over a channel bus that is 15-bits in length.
+Only seven of the channels are implemented; two DSKY output channels (10 & 11), two DSKY input channels (15 & 32), the extension bit channel (7) and the L & Q registers (1 & 2).  Within this document, only the channels and bits that are implemented are described.  The channel bus is 15-bits in length.
 
-The input channel 15 and 16 contain five bits that can handle up to 32 key press values.  Channel 15 is the Main DSKY and channel 16 is the Navigation DSKY.  Channel 16 for the LM has bits used for other purposes.  The following table lists the key codes, in octal, for key presses along with the purpose for some keys.  
+The input channels 15 and 16 contain five bits that can handle up to 32 key press values.  Channel 15 is the Main DSKY and channel 16 is the Navigation DSKY.  Channel 16 for the LM has bits used for other purposes.  The following table lists the key codes, in octal, for key presses along with the purpose for some keys.  
 
 Key Name | Value | Purpose
 ---------|-------|-------
@@ -59,7 +59,7 @@ Clear | 36 | Clear command entered so far if error is made.
 Noun | 37 | Used to enter a noun value.
 PRO(STBY) | | Go into/out of standby mode.
 
-Input channel 32, bit 14 indicates the PRO(STBY) key is pressed.  The logic is inverted.  0 indicates the key is pressed, 1 indicates the key is released.  The other bits are not implemented as they relate to the engines.
+Input channel 32, bit 14 indicates the PRO(STBY) key is pressed.  The logic is inverted.  0 indicates the key is pressed, 1 indicates the key is released.  The other bits are not implemented as they relate to engine control.
 
 Output channel 11 is named DSALMOUT and drives the indicator lamps using the following bits. 
      
