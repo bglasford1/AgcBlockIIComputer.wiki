@@ -1,4 +1,4 @@
-The **Display (DSP)** module is the other part of the DSKY that includes the 7-segment displays along with the thirteen indicator lamps.  The indicators include computer activity, uplink activity, temperature, no attitude, gimbal lock, standby, program alarm, key release, restart, operator error, tracker, altitude and velocity.  The 7-segment displays include three 2-digit numbers for the program, verb and noun.  There are  three 5-digit general purpose numbers named R1, R2 and R3.  These had a leading +/- sign.  Since a 7-segment LED can produce a minus but not a plus and the sign indicated the number being displayed is decimal versus octal, a new indication is required.  For decimal numbers, a leading minus sign will be utilized, however for a positive number, a far left decimal point will be shown.  This means each of the three “register” displays will consist of six 7-segment displays.  The display therefore consists of 24 7-segment displays.  
+The **Display (DSP)** module is part of the DSKY that includes the 7-segment displays along with the thirteen indicator lamps.  The indicators include computer activity, uplink activity, temperature, no attitude, gimbal lock, standby, program alarm, key release, restart, operator error, tracker, altitude and velocity.  The 7-segment displays include three 2-digit numbers for the program, verb and noun.  There are  three 5-digit general purpose numbers named R1, R2 and R3.  These had a leading +/- sign.  Since a 7-segment LED can produce a minus but not a plus and the sign indicated the number being displayed is decimal versus octal, a new indication is required.  For decimal numbers, a leading minus sign will be utilized, however for a positive number, a far left decimal point will be shown.  This means each of the three “register” displays will consist of six 7-segment displays.  The display therefore consists of 24 7-segment displays.  
 The Noun and Verb digits flash to indicate the operator needs to perform some action.  
 The indicator lamps are lit for the following reasons.
 
@@ -43,6 +43,8 @@ OSC Failure – The oscillator stops running.
 Voltage Failure – The 4, 14 or 28 volt power supplies go outside the limits.
 
 Standby – The computer is commanded to go to standby.  
+
+-------
 
 The **Keyboard (KBD)** module implements the user keyboard of the DSKY. There are 19 keys; the 10 numeric keys, a plus and minus key, a verb and noun key, an enter/execute key, an error reset key, a key release key, a proceed key and a clear key. The proceed key was added for Block II. The key codes are defined in the Channels module below.
 
