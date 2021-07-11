@@ -1,6 +1,6 @@
 These modules make up the DSKY, the user interface to the AGC.  Here is a picture of the real device.
 
-
+![DSKY](DSKY.png)
 
 The **Display (DSP)** module is part of the DSKY that includes the 7-segment displays along with the thirteen indicator lamps.  The indicators include computer activity, uplink activity, temperature, no attitude, gimbal lock, standby, program alarm, key release, restart, operator error, tracker, altitude and velocity.  The 7-segment displays include three 2-digit numbers for the program, verb and noun.  There are  three 5-digit general purpose numbers named R1, R2 and R3.  These had a leading +/- sign.  Since a 7-segment LED can produce a minus but not a plus and the sign indicated the number being displayed is decimal versus octal, a new indication is required.  For decimal numbers, a leading minus sign will be utilized, however for a positive number, a far left decimal point will be shown.  This means each of the three “register” displays will consist of six 7-segment displays.  The display therefore consists of 24 7-segment displays.  
 The Noun and Verb digits flash to indicate the operator needs to perform some action.  
