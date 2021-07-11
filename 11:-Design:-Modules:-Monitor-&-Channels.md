@@ -84,6 +84,7 @@ Bit | Purpose
 12-15 | Not implemented
 
 Output channel 10 is used to drive the 7-segment displays as pairs of numbers.  Each output of the OUT0 register can drive two 7-segment numbers.  The format of the register is bits 1-5 hold the right hand digit value (DSPL), bits 6-10 hold the left hand digit value (DSPH), bit 11 indicates the verb and noun digits should be flashing (DSPC)  and bits 12-15 contain the relay word (RLYWD).  
+
 RRRRFHHHHHLLLLL
 
 The relay word tells the system which two digits this is describing.  The following table shows the relay word values and which two digits to update.  For R1-R3 the digits are labeled RxS for sign digit followed by RxD1, RxD2, RxD3, RxD4 and RxD5.
