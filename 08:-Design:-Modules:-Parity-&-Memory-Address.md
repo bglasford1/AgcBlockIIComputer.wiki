@@ -16,7 +16,7 @@ The fixed memory words are addressed by using all 12 bits of the S register and 
  
 The bank's CPU address, the address used by the code, overlap and when they overlap, the bank address must be used.  There are a few banks that can be directly addressed using the full 12 bit address.  The hardware address is the address used to access the code in the EPROM.  To determine the hardware address, you start with the CPU address.  
 
-A CPU address of 0000-0377 represents the first bank of erasable memory named E0.  The first three erasable memory banks represent un-switched erasable memory.  The remaining five erasable memory banks are called switched erasable memory.  These switched erasable banks all have a CPU address of 1400-1777.  
+A CPU address of 0000-0377 represents the first bank of erasable memory named E0.  The first three erasable memory banks represent un-switched erasable memory.  The remaining five erasable memory banks are called switched erasable memory.  These switched erasable banks all have a CPU address of 1400-1777 and must use the erasable bank value.  
 
 A CPU address of 02000-03777 represent common fixed memory addresses.  All fixed memory banks have this CPU address range except the two fixed-fixed memory banks.  These map to F2 and F3 fixed memory banks.  F2 has a CPU address range of 04000-05777 and F3 has a CPU address range of 06000-07777.  Notice that the F0 and F1 banks overlap the addresses of erasable memory.  This is OK because they are only used to access the EPROMs.
 
