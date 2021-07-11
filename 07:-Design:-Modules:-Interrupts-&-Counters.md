@@ -4,33 +4,23 @@ These high priority events are handled when a RUPT signal occurs.  Each RUPT sig
 
 The normal instruction sequence can inhibit interrupts for a brief period of time if it is in a critical section of code that cannot be interrupted.  Interrupt routines themselves cannot be interrupted, therefore the system needs to remember which interrupts have signaled and work off the list of interrupts until all are satisfied.  The INHINT and RELINT statements inhibit and restore interrupts in normal code execution.  
 
-Four of the original eleven interrupts are implemented in this implementation.  They are T3RUPT which is an internal interrupt triggered by the counter module when the TIME3 counter overflows.  T4RUPT is triggered when the TIME4 counter overflows.  KEYRUPT1 is triggered when the user presses a key on the keyboard.  GOPROG is triggered by various hardware that causes a hardware reset. 
+Four of the original eleven interrupts are implemented in this implementation.  They are T3RUPT, T4RUPT, KEYRUPT1 and GOPROG.  T3RUPT is an internal interrupt triggered by the counter module when the TIME3 counter overflows.  T4RUPT is triggered when the TIME4 counter overflows.  KEYRUPT1 is triggered when the user presses a key on the keyboard.  GOPROG is triggered by various hardware that causes a hardware reset. 
  
-At address 04000, the start of fixed memory, is a vector interrupt table containing 11 interrupts.  The  Block II computer defines the following interrupts.  
+Address 04000, the start of fixed memory, contains a vector interrupt table consisting of 11 interrupts.  The  Block II computer defines the following interrupts.  
 
-Address	Interrupt		Purpose
-
-04000		GOPROG 		Hardware Reset
-
-04004		T6RUPT		Overflow of TIME6 (DAP Autopilot – not implemented)
-
-04010		T5RUPT		Overflow of TIME5 (Autopilot – not implemented)
-
-04014		T3RUPT		Overflow of TIME3 (WAITLIST)
-
-04020		T4RUPT		Overflow of TIME4 (Update Display)
-
-04024		KEYRUPT1	DSKY1 key press
-
-04030		KEYRUPT2	DSKY2 key press (not implemented)
-
-04034		UPRUPT		Uplink data received (not implemented)
-
-04040		DLKRPT		Downlink Data (not implemented)
-
-04044		RADAR		Radar Data (not implemented)
-
-04050		HAND CONTROL	LEM hand control (not implemented)
+Address | Interrupt | Purpose
+--------|-----------|---------
+04000 | GOPROG | Hardware Reset
+04004 | T6RUPT | Overflow of TIME6 (DAP Autopilot – not implemented)
+04010 | T5RUPT | Overflow of TIME5 (Autopilot – not implemented)
+04014 | T3RUPT | Overflow of TIME3 (WAITLIST)
+04020 | T4RUPT | Overflow of TIME4 (Update Display)
+04024 | KEYRUPT1 | DSKY1 key press
+04030 | KEYRUPT2 | DSKY2 key press (not implemented)
+04034 | UPRUPT | Uplink data received (not implemented)
+04040 | DLKRPT | Downlink Data (not implemented)
+04044 | RADAR | Radar Data (not implemented)
+04050 | HAND CONTROL | LEM hand control (not implemented)
 
 -------
 
