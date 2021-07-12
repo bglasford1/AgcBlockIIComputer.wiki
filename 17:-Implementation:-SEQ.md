@@ -52,12 +52,18 @@ Value | A B C D
 > Result = (!A !C D) + (!B !C D) + (!B C !D) + (A C !D)  =  (!C !D) || (C D) || (!A B !D) || (A B !C)
 
 Sheet CTL_SEQ_CTL has logic that implements the “if” statements of CPM-C.  The naming convention is based on the timing pulse the “if” statement is associated with, such as DOTP1 is the “if” construct for timing pulse 1.  The “if” statements are shown below.
-TP1 = if (EXTEND == 1 & STG != 2 & !NDX0 & !NDX1 & !NDXX0 & !NDXX1 &
+
+> TP1 = if (EXTEND == 1 & STG != 2 & !NDX0 & !NDX1 & !NDXX0 & !NDXX1 &
                 !DCA0 & !DCS0 & !DV0 & !DV1 & !DV3 & !DV7 & !MP0 & !MP1 & !RUPT0)
-TP4 = if (GTR_7 & !GTR_1777 & !DV3 & !DV7 & !DV6 & !DV4)
-TP6 = if (GTR_1777 & !DV3 & !DV7 & !DV6 & !DV4)
-TP7 = if (WG & GTR_7 & !GTR_1777 & !TCF0 & !WE)
-TP10 = if (GTR_7 & !GTR_1777 & !TCF0 & !TC0 & STG != 2 & !BZF0 & !NDX1 & !MP1 &
+
+> TP4 = if (GTR_7 & !GTR_1777 & !DV3 & !DV7 & !DV6 & !DV4)
+
+> TP6 = if (GTR_1777 & !DV3 & !DV7 & !DV6 & !DV4)
+
+> TP7 = if (WG & GTR_7 & !GTR_1777 & !TCF0 & !WE)
+
+> TP10 = if (GTR_7 & !GTR_1777 & !TCF0 & !TC0 & STG != 2 & !BZF0 & !NDX1 & !MP1 &
                   !MP3 & !RSM3 & !DV0 & !DV1 & !DV3 & !DV4 & !DV6 & !DV7 & !READ0 & !WRITE0 &
                   !RAND0 & !WAND0 & !ROR0 & !WOR0 & !RXOR0 & !DXCH0 & !DXCH1 & !NDXX1)
-TP12 = if (!DV0 & !DV1 & !DV3 & !DV7 & !DV6)
+
+> TP12 = if (!DV0 & !DV1 & !DV3 & !DV7 & !DV6)
