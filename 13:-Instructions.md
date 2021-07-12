@@ -232,3 +232,35 @@ This instruction moves the negated values of K and K + 1 to A and L.
 > c(K) ← b(K), editing if K is 0020 – 0023
 
 > c(K + 1) ← b(K + 1), editing if K is 0020 – 0023
+
+33.  **INDEX K: Index Extracode**
+
+This instruction is the same as the non-extracode version except the extracode switch is not reset. 
+
+34.  **SU K: Subtract**
+
+This instruction subtracts the contents of K from A.  If an overflow occurs, either +1 or -1 is placed into A depending on the type of overflow.
+
+> c(A) ← b(A) – b(K)
+
+> c(K) ← b(K), editing if K is 0020 – 0022
+
+35.  **BZMF K: Branch Zero or Minus to Fixed**
+
+This instruction branches to the instruction at K if register A is zero or negative, otherwise it continues with the next instruction.
+
+> if c(A) <= +0, branch to instruction at K,
+
+> else execute next instruction
+
+36.  **MP K: Multiply**
+
+This instruction multiplies the contents of  with the contents of K. The results are placed into the A and L registers.  
+
+> c(A, L) ← b(A) * c(K)
+
+37.  **PINC: Positive Increment**
+
+This involuntary instruction is used to increment a counter by one.
+
+> c(CTR) = b(CTR) + 1
