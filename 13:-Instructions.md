@@ -3,6 +3,7 @@ The instructions that are executed by the AGC are integral to the understanding 
 There are both “voluntary” and “involuntary” instructions.  The voluntary instructions are the ones that can be coded, compiled and placed in fixed memory to execute.  The involuntary instructions are triggered as part of counter interrupts and cannot be coded into a fixed memory program.  The only involuntary instruction implemented here is the PINC instruction due to the limited counters implemented.  
 
 1.  TC K: Transfer Control
+
 This instruction transfers control to address K after placing the return address into Q.  The special cases are K = 3, 4 & 6. 
    
 > c(Q) ← L + 1
