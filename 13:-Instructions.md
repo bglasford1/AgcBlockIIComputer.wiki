@@ -5,6 +5,6 @@ There are both “voluntary” and “involuntary” instructions.  The voluntar
 1.  TC K: Transfer Control
 This instruction transfers control to address K after placing the return address into Q.  The special cases are K = 3, 4 & 6. 
    
-c(Q) ← L + 1
+> c(Q) ← L + 1
 
 2. 
