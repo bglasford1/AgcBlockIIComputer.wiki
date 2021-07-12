@@ -129,3 +129,52 @@ This instruction ORs the contents of K with the contents of A.
 This instruction reads the KC channel into register A.
 
 > c(A) ← c(KC)
+
+19.  **WRITE KC: Write Channel KC**
+
+This instruction writes the contents of register A onto the KC channel.
+
+> c(KC) ← c(A)
+
+20.  **RAND KC: Read and Mask**
+
+This instruction reads the KC channel and ANDs it with the contents of register A.
+
+> c(A) ← b(A) & c(KC)
+
+21.  **WAND KC: Write and Mask**
+
+This instruction writes the contents of register A masked with the contents of KC channel into A and KC.
+
+> c(KC) and c(A) ← b(A) & b(KC)
+
+22.  **ROR KC: Read and Superimpose**
+
+This instruction reads the KC channel and ORes it with the contents of register A.
+
+> c(A) ← b(A) || c(KC)
+
+23.  **WOR KC: Write and Superimpose**
+
+This instruction writes the contents of register A ORed with the contents of KC channel into A and KC.
+
+> c(KC) and c(A) ← b(A) || b(KC)
+
+24.  **RXOR KC: Read and Invert**
+
+This instruction reads the KC channel and XORes it with the contents of register A.
+
+> c(A) ← b(A) xor c(KC)
+
+25.  **DV K: Divide**
+
+This instruction divides the contents of A by the contents of K.  The quotient is placed in A and the remainder is places in Q.
+
+> c(A) ← b(A, L) / c(K)
+
+> c(L) ← remainder
+
+26.  **BZF K: Branch Zero to Fixed **
+This instruction branches to instruction in K if  the contents of A is zero else it simply executes the next instruction.
+
+> If c(A) = 0 then branch to K.
