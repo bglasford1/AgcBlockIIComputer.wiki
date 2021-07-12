@@ -49,3 +49,40 @@ The equations that need to be implemented to drive the NPE and CET pins is as fo
 > NPE = (WAIT * TPG_8) + (TP12 * TPG_3) + (TP12 * TPG_2 * (TPG_4 + TPG_5 + TPG_6))
 
 > CET = (STBY * TPG_0) + (PWON * TPG_1) + (SRLSE * TPG_7) + (WAIT * TPG_8)
+
+**Control Pulse Matrix:** This module is divided into three sections; CPM-A, CPM-B and CPM-C.  CPM-A uses  nine EPROMs to house 72 of the original control pulses defined in the original NASA documentation.  I created a 16-bit address to define each of the sub-sequence timing pulse control pulses.  There can be up to five control pulses defined for each timing pulse.  It should be noted that there were minor mistakes in the CPM definition in the original documentation. 
+ 
+The address for the EPROMs are as follows: 
+
+Bit | Purpose
+----|----
+1 | BR2
+2 | BR1
+3-6 | Timing Pulse
+7-9 | Stage
+10 | Channel Bit
+11-12 | Quarter Code
+13-15 | Op Code
+16 | Extend Bit
+
+Bits 10-16 are identical to what is defined above except for one sub-sequence, PINC.  Instead of extending the address, PINC uses an unused code where bits 10-16 are all 1's.   The bits are stored and passed around the system as negative logic, i.e. 0 = asserted.  
+
+The EPROMs are laid out as a matrix of individual bits, 72 bits per unique address.  These bits are inverted, i.e. 1’s complement negative logic.  Eight control pulses are defined per EPROM.  The first EPROM defines control pulses 1 through 8, the second defines 9-16 and so on until the last EPROM which defines 65-72 control pulses.  
+
+Bits | EPROM Name
+-----|-----
+1-8 | CPM1_8.hex
+9-16 | CPM9_16.hex
+17-24 | CPM17_24.hex
+25-32 | CPM25_32.hex
+33-40 | CPM33_40.hex
+41-48 | CPM41_48.hex
+49-56 | CPM49_56.hex
+57-64 | CPM57_64.hex
+65-72 | CPM65_72.hex
+
+It should be noted that the DINC sub-instruction is not implemented.  The MOUT, POUT and ZOUT control pulses are only used by DINC, therefore these have been removed from the list and the control pulses have been re-numbered.  This gets the count down to 72, which takes the EPROM chip count down by one.  
+
+CPM-B takes a few of the control pulses and asserts other, mostly internal control pulses based on the instruction address.  These include RSC, WSC, WG, RCH, WCH and RAD.
+
+CPM-C asserts control pulses based on the timing pulse of the memory cycle.  This drives such things as reading and writing memory values.  
