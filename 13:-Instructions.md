@@ -2,10 +2,62 @@ The instructions that are executed by the AGC are integral to the understanding 
 
 There are both “voluntary” and “involuntary” instructions.  The voluntary instructions are the ones that can be coded, compiled and placed in fixed memory to execute.  The involuntary instructions are triggered as part of counter interrupts and cannot be coded into a fixed memory program.  The only involuntary instruction implemented here is the PINC instruction due to the limited counters implemented.  
 
-1.  TC K: Transfer Control
+1.  **TC K: Transfer Control**
 
 This instruction transfers control to address K after placing the return address into Q.  The special cases are K = 3, 4 & 6. 
    
 > c(Q) ← L + 1
 
-2. 
+2.  **TC 3: RELINT: Allow Interrupts**
+
+This instruction allows the resumption of interrupts after the INHINT instruction.
+
+3.  **TC 4: INHINT: Inhibit Interrupts**
+
+This instruction inhibits interrupts from occurring.
+
+4.  **TC 6: EXTEND: Extracode Bit**
+
+This instruction sets the extracode bit which sets the high order, bit 16 of the opcode.  This is used to double the number of available instructions and is used for less frequently used instructions as it requires this extra instruction to execute the extracode instructions.
+
+5.  **CCS K: Count, Compare & Skip**
+
+This instruction is a four way branching instruction.  The following describes the four branching conditions.  The value assigned to K is called the Diminished Absolute Value (DABS) which replaces A with one less than the its previous value.  This allows for a looping count down construct.  
+
+> c(A) ← DABS[(K)] where DABS(x) = |x| - 1 if |x| > 1 or +0 if |x| <= 1
+
+> c(K) ← b(K), editing if K is 0020 - 0023
+
+> if b(K) > +0 then no skip
+
+> if b(K) = +0 then skip to L + 2
+
+> if b(K) < -0 then skip to L + 3
+
+> if b(K) = -0 then skip to L + 4
+
+6.  **DAS K: Double Add to Storage**
+
+This instruction adds the contents of K and K + 1 to the A and L registers.  If K or K + 1 is 0020 through 0023 then the shifts/rotates occur.
+
+> c(K, K + 1) ← b(A, L) + b(K, K + 1)
+
+7.  **LXCH K: Exchange L and K**
+
+This instruction exchanges L with K.  The prime tick indicates overflow correction. 
+ 
+> c(L) ← b'(K)
+
+> c(K) ← b(L), editing if K is 0020 - 0023
+
+8.  **INCR K: Increment** 
+
+This instruction increments K.  
+
+> c(K) ← b(K) + 1, editing if K is 0020 - 0023
+
+9.  **ADS K: Add to Storage**
+
+This instruction adds A to K and the results are both placed into A and K. 
+
+> c(A) & c(K) ← b(K) + b(A), editing if K is 0020 - 0023
