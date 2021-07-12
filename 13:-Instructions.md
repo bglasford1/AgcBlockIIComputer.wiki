@@ -178,3 +178,57 @@ This instruction divides the contents of A by the contents of K.  The quotient i
 This instruction branches to instruction in K if  the contents of A is zero else it simply executes the next instruction.
 
 > If c(A) = 0 then branch to K.
+
+27.  **MSU K: Modular Subtract**
+
+This instruction performs a 1's compliment subtraction of K from A.   A modular subtraction is the difference between two unsigned 2's compliment inputs.   
+
+> c(A) ← b(A) 0 b(K) where 0 is a modular subtract
+
+> c(K) ← b(K), editing if K is 0020 – 0023
+
+28.  **QXCH K: Exchange Q and K**
+
+This instruction exchanges the contents of the Q register and the contents of K.
+
+> c(Q) ← b(K)
+
+> c(K) ← b(Q), editing if K is 0020 – 0023
+
+29.  **AUG K: Augment**
+
+This instruction augments K which means the value is incremented if positive or decremented if negative.
+
+> If b(K) >= +0, c(K) ← b(K) + 1, editing if K is 0020 – 0023
+
+> If b(K) <= -0, c(K) ← b(K) - 1, editing if K is 0020 – 0023
+
+30.  **DIM K: Diminish** 
+
+This instruction diminishes K which means the value is decremented if positive or incremented if negative. 
+ 
+> If b(K) > +0, c(K) ← b(K) - 1, editing if K is 0020 – 0023
+
+> if b(K) = 0, c(K) ← b(K), editing if K is 0020 - 0023
+
+> If b(K) < -0, c(K) ← b(K) +1, editing if K is 0020 – 0023
+
+31.  **DCA K: Double Clear and Add**
+
+This instruction moves K and K + 1 to A and L.
+
+> c(A, L) ← b(K, K + 1)
+
+> c(K) ← b(K), editing if K is 0020 – 0023
+
+> c(K + 1) ← b(K + 1), editing if K is 0020 – 0023
+
+32.  **DCS K: Double Clear and Subtract** 
+
+This instruction moves the negated values of K and K + 1 to A and L.
+
+> c(A, L) ← -b(K, K + 1)
+
+> c(K) ← b(K), editing if K is 0020 – 0023
+
+> c(K + 1) ← b(K + 1), editing if K is 0020 – 0023
