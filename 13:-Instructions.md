@@ -61,3 +61,71 @@ This instruction increments K.
 This instruction adds A to K and the results are both placed into A and K. 
 
 > c(A) & c(K) ← b(K) + b(A), editing if K is 0020 - 0023
+
+10.  **CA K: Clear and Add**
+
+This instruction places the value of K into A.
+
+> c(A) ← b(K)
+
+> c(K) ← b(K), editing if K is 0020 – 0023
+
+11.  **CS K: Clear and Subtract**
+
+This instruction places the negated value of K into register A.
+
+> c(A) ← -b(K)
+
+> c(K) ← b(K), editing if K is 0020 - 0023
+
+12.  **INDEX K: Index Next Instruction** 
+
+This instruction modifies the next instruction by adding the operand to the next instruction.  
+
+> c(K) ← b(K), editing if K is 0020 – 0023
+
+> Use [b(K) + c(I + 1)] as next instruction 
+
+13.  **INDEX 0017: Resume Interrupted Program**
+
+This is a special instruction that resumes from an interrupted program.  c(0017) contains the next instruction.
+
+> c(Z) = c(0015)
+
+14.  **DXCH K: Double Exchange**
+
+This instruction exchanges the contents of A and L with K and K + 1.
+
+> c(A, L) ← b(K, K + 1)
+
+> c(K, K + 1) ← b(A, L), editing if K or K + 1 is 0020 - 0023
+
+15.  **TS K: Transfer to Storage**
+
+This instruction transfers the contents of K to storage. 
+ 
+> c(K) ← b(A), editing if K is 0020 - 0023
+
+> if (A) has positive overflow, A ← +1, skip to L + 2
+
+> if (A) has negative overflow, A ← -1, skip to L + 2
+
+16.  **XCH K: Exchange**
+
+This instruction exchanges the data in K with the data in register A.
+
+> c(A) ← b(K)
+
+> c(K) ← b(A), editing if K is 0020 - 0023
+
+17.  **MASK K: Mask**
+
+This instruction ORs the contents of K with the contents of A.
+
+> c(A) ← b(A) || c(K)
+
+18.  **READ KC: Read Channel KC**
+
+This instruction reads the KC channel into register A.
+
+> c(A) ← c(KC)
