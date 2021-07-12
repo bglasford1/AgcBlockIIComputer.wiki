@@ -2,4 +2,4 @@ The implementation is based on the 74LS series of chips.  The Transistor-Transis
 
 Most of the logic utilizes negative logic given the greater variety of NOR and NAND gates.  The Control Pulse Matrix signals are all negative true logic as are some of the switches.  I chose to implement the other internal control pulses as positive logic.  
 
-There are various equations in the implementation sections.  The equation notation of “NOT” is usually a bar over the value.  Given the limitations of the display text, this is represented as an underline.  The OR function is represented with a '+' operator and the AND function is represented without an operator.  The NOR function is represented as A + B and the NAND function is represented as A B.
+There are various equations in the implementation sections.  The equation notation of “NOT” is usually a bar over the value.  Given the limitations of the markdown text, this is represented as a ! symbol.  The OR function is represented with a '+' operator and the AND function is represented without an operator.  The NOR function is represented as !(A + B) and the NAND function is represented as !(A B).
