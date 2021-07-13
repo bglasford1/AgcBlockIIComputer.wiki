@@ -85,103 +85,134 @@ VD2 | L | 10 | X |  |  | 6
 ND1 | H | 9 |  | X |  | 7
 ND2 | L | 9 | X |  |  | 7
 
-The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  
+The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  Then address is shown as a "CBA" value with the equations for each bit shown below the table.  
 
 Chip #1 address conversion:
 
-			Addr
-LED	RWD	R#	CBA
-+R1S	0111	7	000
--R1S	0110	6	000
-R1D1	1000	8	001
-+R2S	0101	5	010
--R2S	0100	4	010
-R2D5	0100	3	011
-+R3S	0010	2	100
--R3S	0001	1	100
-R3D4	1011	1	101
-VD2	1010	10	110
-ND2	1001	9	111
+LED | RWD | R# | CBA
+----|----|----|----
++R1S | 0111 | 7 | 000
+-R1S | 0110 | 6 | 000
+R1D1 | 1000 | 8 | 001
++R2S | 0101 | 5 | 010
+-R2S | 0100 | 4 | 010
+R2D5 | 0100 | 3 | 011
++R3S | 0010 | 2 | 100
+-R3S | 0001 | 1 | 100
+R3D4 | 1011 | 1 | 101
+VD2 | 1010 | 10 | 110
+ND2 | 1001 | 9 | 111
 
 Decimal Point (+):
-A = 0
-B = 5
-C = 2
+
+> A = 0
+
+> B = 5
+
+> C = 2
 
 Minus Sign (-):
-A = 0
-B = 4
-C = 1
+
+> A = 0
+
+> B = 4
+
+> C = 1
 
 Blank:
-A = 1 + 3 + 8 + 9
-B = 3 + 4 + 5 + (9 + 10)
-C = 1 + 2 + (9 + 10)
+
+> A = 1 + 3 + 8 + 9
+
+> B = 3 + 4 + 5 + (9 + 10)
+
+> C = 1 + 2 + (9 + 10)
 
 Low Digit:
-A = 8 + 9
-B = (9 + 10)
-C = (9 + 10)
+
+> A = 8 + 9
+
+> B = (9 + 10)
+
+> C = (9 + 10)
 
 High Digit:
-A = 1 + 3
-B = 3
-C = 1
+
+> A = 1 + 3
+
+> B = 3
+
+> C = 1
 
 Chip #2 address conversion (high addresses):
-			Addr
-LED	RWD	R#	CBA
-R1D2	0111	7	000
-R1D4	0110	6	001
-R2D1	0101	5	010
-R2D3	0100	4	011
-R3D2	0010	2	100
-MD1	1011	11	101
-VD1	1010	10	110
-ND1	1001	9	111
+
+LED | RWD | R# | CBA
+----|----|----|----
+R1D2 | 0111 | 7 | 000
+R1D4 | 0110 | 6 | 001
+R2D1 | 0101 | 5 | 010
+R2D3 | 0100 | 4 | 011
+R3D2 | 0010 | 2 | 100
+MD1 | 1011 | 11 | 101
+VD1 | 1010 | 10 | 110
+ND1 | 1001 | 9 | 111
 
 High Digit:
-A = 4 + 6 + 9 + 11
-B = 4 + 5 + 10 + 11
-C = 2 + 9 + 10 + 11
+
+> A = 4 + 6 + 9 + 11
+
+> B = 4 + 5 + 10 + 11
+
+> C = 2 + 9 + 10 + 11
 
 Blank:
-A = 4 + 6 + 9 + 11
-B = 4 + 5 + 9 + 10
-C = 2 + 9 + 10 + 11
+
+> A = 4 + 6 + 9 + 11
+
+> B = 4 + 5 + 9 + 10
+
+> C = 2 + 9 + 10 + 11
 
 Chip #3 address conversion (low addresses):
-			Addr
-LED	RWD	R#	CBA
-R1D3	0111	7	000
-R1D5	0110	6	001
-R2D2	0101	5	010
-R2D4	0100	4	011
-R3D1	0011	3	100
-R3D3	0010	2	101
-R3D5	0001	1	110
-MD2	1011	11	111
+
+LED | RWD | R# | CBA
+----|----|----|----
+R1D3 | 0111 | 7 | 000
+R1D5 | 0110 | 6 | 001
+R2D2 | 0101 | 5 | 010
+R2D4 | 0100 | 4 | 011
+R3D1 | 0011 | 3 | 100
+R3D3 | 0010 | 2 | 101
+R3D5 | 0001 | 1 | 110
+MD2 | 1011 | 11 | 111
 
 Low Digit:
-A = 2 + 4 + 6 + 11
-B = 1 + 4 + 5 + 11
-C = 1 + 2 + 3 + 11
+
+> A = 2 + 4 + 6 + 11
+
+> B = 1 + 4 + 5 + 11
+
+> C = 1 + 2 + 3 + 11
 
 Blank:
-A = 2 + 4 + 6
-B = 1 + 5
-C = 1 + 2 + 3
+
+> A = 2 + 4 + 6
+
+> B = 1 + 5
+
+> C = 1 + 2 + 3
 
 A decoder is required to convert from the 5-bit AGC code to a 4-bit hexadecimal number.  The following table shows the two formats side-by-side.
-#	AGC	Hex 
-0	10101	0000 
-1	00011	0001
-2	11001	0010
-3	11011	0011
-4	01111	0100 
-5	11110	0101
-6	11100	0110
-7	10011	0111
-8	11101	1000
-9	11111 	1001
-' '	00000 	1111 
+
+# | AGC | Hex 
+--|-----|----
+0 | 10101 | 0000 
+1 | 00011 | 0001
+2 | 11001 | 0010
+3 | 11011 | 0011
+4 | 01111 | 0100 
+5 | 11110 | 0101
+6 | 11100 | 0110
+7 | 10011 | 0111
+8 | 11101 | 1000
+9 | 11111 | 1001
+' ' | 00000 | 1111 
