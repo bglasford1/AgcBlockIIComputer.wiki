@@ -203,7 +203,7 @@ Blank:
 
 A decoder is required to convert from the 5-bit AGC code to a 4-bit hexadecimal number.  The following table shows the two formats side-by-side.
 
-# | AGC | Hex 
+Num | AGC | Hex 
 --|-----|----
 0 | 10101 | 0000 
 1 | 00011 | 0001
