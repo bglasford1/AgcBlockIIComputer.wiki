@@ -109,3 +109,8 @@ Pin # | Purpose
 163-165 | MEM-CNT: Plus In Sync (2-4)
 166-168 | MEM-CNT: Selected Counter (3)
 169 | MEM-INT: INH (1)
+
+The backplane has enough room in case another chip board is required.  No reason to "cut" myself or the ribbon cables short.  Here are pictures of the front and back of the board.
+
+
+
