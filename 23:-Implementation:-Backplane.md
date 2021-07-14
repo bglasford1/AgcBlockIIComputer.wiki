@@ -112,5 +112,6 @@ Pin # | Purpose
 
 The backplane has enough room in case another chip board is required.  No reason to "cut" myself or the ribbon cables short.  Here are pictures of the front and back of the board.
 
+![Backplane Front](BackplaneFront.jpg)
 
-
+![Backplane Rear](BackplaneRear.jpg)
