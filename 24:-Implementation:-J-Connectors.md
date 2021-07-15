@@ -144,4 +144,88 @@ Pin | Signal | Full Name
 18 | L2 | L reg bit 2 value
 19-20 | Spare
 
+J105: (20 pins) MEM, PROC  
+     
+Pin | Signal | Full Name
+:-:|----|----		
+1 | LG1 | L to G Bus bit 1
+2 | LG2 | L to G Bus bit 2
+3 | LG3 | L to G Bus bit 3
+4 | LG4 | L to G Bus bit 4
+5 | LG5 | L to G Bus bit 5
+6 | LG6 | L to G Bus bit 6
+7 | LG7 | L to G Bus bit 7
+8 | LG8 | L to G Bus bit 8
+9 | LG9 | L to G Bus bit 9
+10 | LG10 | L to G Bus bit 10
+11 | LG11 | L to G Bus bit 11
+12 | LG12 | L to G Bus bit 12
+13 | LG13 | L to G Bus bit 13
+14 | LG14 | L to G Bus bit 14
+15 | LG15 | L to G Bus bit 15
+16 | LG16 | L to G Bus bit 16
+17 | G1 | G Reg bit 1
+18 | G16 | G Reg bit 16
+19-20 | Spare
 
+J106: (40 pins) CTL, MEM   
+
+Pin | Signal | Full Name
+:-:|----|----		
+1 | WE | Write to Memory 
+2 | SBWG | Write Memory to G Reg.
+3 | GENRST | General Reset
+4 | W23 | Write to SL 
+5 | W22 | Write to CYL
+6 | W21 | Write to SR
+7 | W20 | Write to CYR
+8 | RSB | Read Super-bit
+9 | RRPA | Read RUPT Address		
+10 | WS | Write to S Reg.
+11 | REB | Read Erasable Bank 
+12 | RFB | Read Fixed Bank
+13 | WG | Write to G Reg, no reset
+14 | RG | Read G Reg.
+15 | CLK1 | Clock 1 Pulse
+16 | MCRO | Special Multiply pulse
+17 | Spare
+18 | RPT | Read RUPT Opcode		
+19 | KRPT | Knockdown RUPT Priority		
+20 | CLK2 | Clock 2 Pulse
+21 | RBBK | Read Both Banks
+22 | WEB | Write to Erasable Bank
+23 | WFB | Write to Fixed Bank
+24 | WBB | Write to Both Banks
+25 | WTS | Move data from pre-S to S registers.
+26 | WSB | Write the Super-bank bit
+27 | CLRP | Clear RPCell		
+28 | IRQ | Interrupt Request		
+29 | INHINT | Set INHINT	
+30 | RELINT | Clear INHINT		
+31 | WPCTR | Write Priority Counter Sequence		
+32 | RSCT | Read Counter Address		
+33 | WOVR | Write Overflow 		
+34 | EQU3 | Address is Octal 3
+35 | EQU4 | Address is Octal 4
+36 | EQU6 | Address is Octal 6
+37 | GMZ | G Reg is all zeros25-31	Spare
+38 | GTR1777 | Address > 01777M
+39 | GTR7 | Address > 07
+40 | EQU17 | Address = 017 
+
+J107: (16 pins) MEM, CTL
+
+Pin | Signal | Full Name
+:-:|----|----		
+1 | AD1 | Address bit 1
+2 | AD2 | Address bit 2
+3 | AD3 | Address bit 3
+4 | AD4 | Address bit 4
+5 | AD5 | Address bit 5
+6 | AD6 | Address bit 6
+7 | AD7 | Address bit 7
+8-12 | Spare (5)
+13 | ISBP | The breakpoint address been reached
+14 | GETBP | Determine if breakpoint has been reached
+15 | ISRUPT | Is an interrupt pending?
+16 | runPINC | Run the PINC sub-sequence
