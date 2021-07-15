@@ -62,3 +62,47 @@ Pin | Signal | Full Name
 
 J101: (16 pins) Write Bus  
 
+Pin | Signal | Full Name
+:-:|----|----		
+1 | W1 | Write Bus bit 1
+2 | W2 | Write Bus bit 2
+3 | W3 | Write Bus bit 3
+4 | W4 | Write Bus bit 4
+5 | W5 | Write Bus bit 5
+6 | W6 | Write Bus bit 6
+7 | W7 | Write Bus bit 7
+8 | W8 | Write Bus bit 8
+9 | W9 | Write Bus bit 9
+10 | W10 | Write Bus bit 10
+11 | W11 | Write Bus bit 11
+12 | W12 | Write Bus bit 12
+13 | W13 | Write Bus bit 13
+14 | W14 | Write Bus bit 14
+15 | W15 | Write Bus bit 15
+16 | W16 | Write Bus bit 16
+
+J102: (20 pins) CTL, PROC
+
+Pin | Signal | Full Name
+:-:|----|----		
+1 | RUS | Read U reg with sign bit
+2 | PONEX | Clear X reg and set bit 0 to one
+3 | PTWOX | Clear X reg and set bit 1 to two
+4 | MONEX | Set X reg to minus 1
+5 | PIFL | Prevent end-around carry on X reg if L bit 1 is set
+6 | NEACOF | Clear prohibit end-around carry
+7 | READ0 | Read channel bus
+8 | RAND0 | Read channel bus, AND with A reg 
+9 | ROR0 | Read channel bus, OR with A reg 
+10 | RXOR0 | Read channel bus, XOR with A reg 
+11 | WRITE0 | Write to channel bus
+12 | WAND0 | Write to channel bus, AND with A reg 
+13 | WOR0 | Write to channel bus, OR with A reg 
+14 | RL10BB | Read ten bits of L
+15 | U16 | U reg bit 16 value
+16 | L15 | L reg bit 15 value
+17 | CLK1 | Clock 1 (normally low)
+18 | CLK2 | Clock 2 (normally low)
+19 | L1 | L reg bit 1 value
+20 | runPINC | The PINC sub-sequence should run
+
