@@ -106,3 +106,42 @@ Pin | Signal | Full Name
 19 | L1 | L reg bit 1 value
 20 | runPINC | The PINC sub-sequence should run
 
+J103: (16 pins) CTL, I/O     
+ 
+Pin | Signal | Full Name
+:-:|----|----		
+1 | CLK1 | Clock 1 Pulse
+2 | CLK2 | Clock 2 Pulse
+3 | GENRST | General Reset
+4 | STBY | Standby (0 = AGC in STBY state)
+5 | KBD1 | Read from Channel 15 (Keyboard)
+6 | DISP | Write to Channel 10 (Display)
+7 | INDC | Write to Channel 11 (Indicators)
+8 | PROG | Standby Allowed (PRO Key)
+9-16 | Spare
+
+J104: (20 pins) PROC, I/O, MEM, DISP, CTL  
+  
+Pin | Signal | Full Name
+:-:|----|----		
+1 | CH1 | Channel Bus bit 1
+2 | CH2 | Channel Bus bit 2
+3 | CH3 | Channel Bus bit 3
+4 | CH4 | Channel Bus bit 4
+5 | CH5 | Channel Bus bit 5
+6 | CH6 | Channel Bus bit 6
+7 | CH7 | Channel Bus bit 7
+8 | CH8 | Channel Bus bit 8
+9 | CH9 | Channel Bus bit 9
+10 | CH10 | Channel Bus bit 10
+11 | CH11 | Channel Bus bit 11
+12 | CH12 | Channel Bus bit 12
+13 | CH13 | Channel Bus bit 13
+14 | CH14 | Channel Bus bit 14
+15 | CH15 | Channel Bus bit 15
+16 | KB_STR | Keyboard Strobe (Key pressed) (to KEYRUPT)
+17 | PARALM | Parity Alarm	Routed from MEM via J105
+18 | L2 | L reg bit 2 value
+19-20 | Spare
+
+
