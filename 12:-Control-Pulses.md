@@ -17,7 +17,7 @@ CLISQ | CTL-CPM-C | CTL-SEQ | Clear the SNI bit | n/a | High
 CLK1 | CTL-CLK | All | 1 MHz Clock  | n/a | Pulse
 CLK2 | CTL-CLK | All | 1 MHz Clock | n/a | Pulse
 CLRP | CTL-CPM-C | MEM-INT | Clear RpCell register | n/a | Low
-DISP | CTL-CPM-B | IO-DSP  | Write to Channel 10  | n/a | High
+DISP | CTL-CPM-B | DSKY-DSP  | Write to Channel 10  | n/a | High
 DOTP1 | CTL-SEQ | CTL-CPM-C | Do TP1 commands | n/a | High
 DOTP4 | CTL-SEQ | CTL-CPM-C | Do TP4 commands | n/a | High
 DOTP6 | CTL-SEQ | CTL-CPM-C | Do TP6 commands | n/a | High
@@ -45,14 +45,14 @@ GMZ | MEM-MBF-GMB | CTL-SEQ-SEQA | G reg. is all zeros | n/a | High
 GP | MEM-EFM | MEM-PAR  | Generate Parity | n/a | Low
 GTR7 | MEM-ADR-CTL | CTL-CPM-B | Address is > 07 | n/a | High
 GTR1777 | MEM-ADR-CTL | CTL-CPM-B, MEM-EFM | Address is > 01777 | n/a | High
-INDC | CTL-CPM-B | IO-DSP | Write to channel 11 | n/a | High
+INDC | CTL-CPM-B | DSKY-DSP | Write to channel 11 | n/a | High
 INHINT | CTL-CPM-B | MEM-INT | Execute INHINT command | n/a | Low
 INTR | CTL-CPM-C | CTL-SEQ | Perform Interrupt (RUPT) | n/a | Low
 IRQ | MEM-INT | CTL-CPM-C | Interrupt requested | n/a | Low
 ISBP | MEM-ADR-CTL | CTL-TPG | The address = memory switches | n/a | High
 ISRUPT | MEM-INT | CTL-TPG  | Is an interrupt pending? | n/a | High
-KB_STR | IO-KBD | MEM-INT | Key Strobe, data is latched | n/a | Pulse
-KBD1 | CTL-CPM-B | IO-KBD | Read Channel 15 | n/a | High
+KB_STR | DSKY-KBD | MEM-INT | Key Strobe, data is latched | n/a | Pulse
+KBD1 | CTL-CPM-B | DSKY-KBD | Read Channel 15 | n/a | High
 KRPT | CTL-CPM-A | MEM-INT | Reset the current RUPT priority (cell). | 8 | Low
 L15 | PROC-CRG-LREG | PROC-ALU | L register bit 15 value | n/a | Bit
 L16 | CTL-CPM-A | PROC-CRG-LREG  | Set bit 16 of L to one. | 9 | Low
@@ -63,7 +63,7 @@ MOUT | Only used by DINC, not implemented. | N/A | Causes generation of one minu
 NEACOF | CTL-CPM-A | PROC-ALU  | Permit end around carry after end of MP3. | 12 | Low
 NEACON | CTL-CPM-A | PROC-ALU  | Inhibit end around carry until NEACOF. | 13 | Low
 NISQ | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Set SNI bit. Next instruction to be loaded into SQ register.  Permits increments and interrupts. | 14 | Low
-PARALM | MEM-PAR | IO-DSP-IND | Parity Alarm | n/a | High
+PARALM | MEM-PAR | DSKY-DSP-IND | Parity Alarm | n/a | High
 PIFL | CTL-CPM-A | PROC-ALU  | Prevents writing into bit 1 of Y reg on a WYD pulse if bit 15 of L reg contains a 1.  Used  for DV instruction. | 15 | Low
 PINC | CTL-CPM-C | CTL-SEQ  | Execute PINC command  | n/a | High
 PONEX | CTL-CPM-A | PROC-ALU  | Clear X register and set bit 1 of X to 1. | 16 | Low
