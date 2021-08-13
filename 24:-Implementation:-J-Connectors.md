@@ -7,8 +7,8 @@ Label | Pins | Purpose | Boards | Spare Pins
 J100 | 40 | Control Pulses | CTL, PROC, MEM  | 0
 J101 | 16 | Write Bus | CTL, PROC, MEM, DISP  | 0
 J102 | 20 | Control Pulses | CTL, PROC  | 0
-J103 | 16 | Control Pulses | I/O, CTL  | 8
-J104 | 20 | Channel Bus, Control Pulses | I/O, PROC, MEM, DISP, CTL  | 2
+J103 | 16 | Control Pulses | DSKY, CTL  | 8
+J104 | 20 | Channel Bus, Control Pulses | DSKY, PROC, MEM, DISP, CTL  | 2
 J105 | 20 | LG Bus, Control Pulses | PROC, MEM  | 2
 J106 | 40 | Control Pulses | CTL, MEM  | 1
 J107 | 16 | Address, Control Pulses | CTL, MEM  | 5
@@ -106,7 +106,7 @@ Pin | Signal | Full Name
 19 | L1 | L reg bit 1 value
 20 | runPINC | The PINC sub-sequence should run
 
-J103: (16 pins) CTL, I/O     
+J103: (16 pins) CTL, DSKY     
  
 Pin | Signal | Full Name
 :-:|----|----		
@@ -120,7 +120,7 @@ Pin | Signal | Full Name
 8 | PROG | Standby Allowed (PRO Key)
 9-16 | Spare
 
-J104: (20 pins) PROC, I/O, MEM, DISP, CTL  
+J104: (20 pins) PROC, DSKY, MEM, DISP, CTL  
   
 Pin | Signal | Full Name
 :-:|----|----		
