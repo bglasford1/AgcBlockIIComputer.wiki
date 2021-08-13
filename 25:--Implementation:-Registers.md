@@ -34,8 +34,8 @@ BR1 | 1 | CTL:SEQ | Holds the branch one bit value.
 BR2 | 1 | CTL:SEQ | Holds the branch two bit value.
 SEQ | 6 | CTL:SEQ | Holds the sub-sequence value.
 SNI | 1 | CTL:SEQ | Indicates a new instruction is to be loaded.
-KBD | 5 | I/O:KBD | Holds the keyboard code for the last key pressed.
-CHN32 | 1 | I/O:KBD | Holds the Proceed Key pressed value.
-CHN15 | 5 | I/O:KBD | Used to pass the keyboard code via the channel bus. 
-CHN10 | 15 | I/O:DSP | Used to pass a display update via the channel bus.
-CHN11 | 7 | I/O:DSP | Used to pass an indicator update via the channel bus.
+KBD | 5 | DSKY:KBD | Holds the keyboard code for the last key pressed.
+CHN32 | 1 | DSKY:KBD | Holds the Proceed Key pressed value.
+CHN15 | 5 | DSKY:KBD | Used to pass the keyboard code via the channel bus. 
+CHN10 | 15 | DSKY:DSP | Used to pass a display update via the channel bus.
+CHN11 | 7 | DSKY:DSP | Used to pass an indicator update via the channel bus.
