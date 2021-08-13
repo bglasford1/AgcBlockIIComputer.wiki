@@ -8,7 +8,6 @@ The following diagram shows how the various modules that make up the Arithmetic 
 
 ![ALU DFD](ALU-Overview.jpg)
 
-
 The following diagram shows how the various modules that make up the Arithmetic Logic Unit interact and how the control pulses manage the logic.
 
 ![SEQ DFD](SEQ-Overview.jpg)
