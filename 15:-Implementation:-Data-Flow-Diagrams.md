@@ -6,6 +6,11 @@ The following diagram shows the memory logic and how various memory modules inte
 
 The following diagram shows how the various modules that make up the Arithmetic Logic Unit interact and how the control pulses manage the logic.
 
+![ALU DFD](ALU-Overview.jpg)
+
+
+The following diagram shows how the various modules that make up the Arithmetic Logic Unit interact and how the control pulses manage the logic.
+
 ![SEQ DFD](SEQ-Overview.jpg)
 
 The following diagram shows how the pieces of the Sub-sequence module interact and how the control pulses manage the logic.
