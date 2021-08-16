@@ -11,3 +11,6 @@ Processor | Not Started
 
 The Display sub-system is about 2/3 complete.  This is a solder board due to the LEDs and switches.  The front of the board still needs a styrene covering over the LEDs.  This allows for identification labels to be written.  The following are pictures of the front and back of the board.  
 
+
+The Memory sub-system is about 1/2 complete.  This is a wire wrap board.  This effort was put on hold until the Display board is complete.  The following are pictures of the front and back of the board.
+
