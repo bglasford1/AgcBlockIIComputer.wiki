@@ -11,7 +11,7 @@ Processor | Not Started
 
 The Display sub-system is about 2/3 complete.  This is a solder board due to the LEDs and switches.  The front of the board still needs a styrene covering over the LEDs.  This allows for identification labels to be written.  The following are pictures of the front and back of the board.  
 
-![Display Front](DisplayFront2.jpg)
+![Display Front](DisplayFront3.jpg)
 
 ![Display Back](DisplayBack2.jpg)
 
