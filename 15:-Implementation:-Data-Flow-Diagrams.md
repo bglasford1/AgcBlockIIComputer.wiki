@@ -15,3 +15,7 @@ The following diagram shows how the various modules that make up the Arithmetic 
 The following diagram shows how the pieces of the Sub-sequence module interact and how the control pulses manage the logic.
 
 ![Switch DFD](Switch-Overview.jpg)
+
+The following diagram shows how the DSKY inputs and outputs data via the Channel Bus.
+
+![DSKY DFD](DSKY-Overview.jpg)
