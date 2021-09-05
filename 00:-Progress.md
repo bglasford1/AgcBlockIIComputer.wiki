@@ -1,5 +1,3 @@
-I have completed the first two main phases; building a software simulator and creating the schematic drawings.  I am currently building the physical computer.  The progress of the physical build is listed by sub-system.  
-
 The Display sub-system is about 2/3 complete.  This is a solder board due to the LEDs and switches.  The front of the board still needs a styrene covering over the LEDs.  This allows for identification labels to be written.  The following are pictures of the front and back of the board.  
 
 ![Display Front](DisplayFront4.jpg)
