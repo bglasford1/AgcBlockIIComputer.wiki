@@ -89,8 +89,9 @@ ND2 | L | 9 | X |  |  | 7
 
 The 7-segment LEDs and their names are laid out as follows on the DSKY.
 
+. | . | . | . | . | .
 ----|----|----|----|----|----
- |  |  | | MD1 | MD2
+ | | | | | MD1  | MD2
 VD1 | VD2 | | | ND1 | ND2
 R1S | R1D1 | R1D2 | R1D3 | R1D4 | R1D5
 R2S | R2D1 | R2D2 | R2D3 | R2D4 | R2D5
