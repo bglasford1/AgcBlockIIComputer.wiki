@@ -89,11 +89,12 @@ ND2 | L | 9 | X |  |  | 7
 
 The 7-segment LEDs and their names are laid out as follows on the DSKY.
 
-				MD1	MD2
-VD1	VD2			ND1	ND2
-R1S	R1D1	R1D2	R1D3	R1D4	R1D5
-R2S	R2D1	R2D2	R2D3	R2D4	R2D5
-R3S	R3D1	R3D2	R3D3	R3D4	R3D5
+----|----|----|----|----|----
+ |  |  | | MD1 | MD2
+VD1 | VD2 | | | ND1 | ND2
+R1S | R1D1 | R1D2 | R1D3 | R1D4 | R1D5
+R2S | R2D1 | R2D2 | R2D3 | R2D4 | R2D5
+R3S | R3D1 | R3D2 | R3D3 | R3D4 | R3D5
 
 The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  Then address is shown as a "CBA" value with the equations for each bit shown below the table.  
 
