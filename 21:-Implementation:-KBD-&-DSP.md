@@ -97,6 +97,22 @@ R1S | R1D1 | R1D2 | R1D3 | R1D4 | R1D5
 R2S | R2D1 | R2D2 | R2D3 | R2D4 | R2D5
 R3S | R3D1 | R3D2 | R3D3 | R3D4 | R3D5
 
+The 5 digit AGC value needs to be converted to a three digit address, a three digit value and whether or not the plus/minus sign should be lit.  Note that a plus sign cannot be displayed so the decimal point is used.  The following table lists the 5 digit values contained within the Channel 10 register, defining what value is to be displayed.
+
+Digit | MSB – LSB
+----|----
+Blank | 00000	
+0 | 10101	
+1 | 00011	
+2 | 11001	
+3 | 11011	
+4 | 01111	
+5 | 11110	
+6 | 11100	
+7 | 10011	
+8 | 11101	
+9 | 11111	 
+
 The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  Then address is shown as a "CBA" value with the equations for each bit shown below the table.  
 
 Chip #1 address conversion:
