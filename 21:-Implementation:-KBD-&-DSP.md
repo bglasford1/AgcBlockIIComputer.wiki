@@ -222,7 +222,7 @@ The two AGC values need to be decoded side by side, therefore the same logic is 
 The two high order bits of the AGC value designate the chip number (1-4).  The three low order bits are fed in as the value to decode.  Each output line is given a designation based on the expected output hex value (L1-L15).  These values are then fed into one of two encoder chips.  One chip generates the values with the high order bit of zero and the other with a value of one.  The logic of both chips is negative logic.  The “active low” output line from the 74138 chips (Y0-Y7) are fed into the “active low” input lines of the 74148 chips (I0-I7).  The resulting hex value is a combination of which chip is being used followed by the 3 digit value.
 
 Num | AGC | 138 Chip# | 138 Output | Bus# | 148 Chip# | 148 Input | Hex 
----|---|:-:|---|---|:-:|---|---
+---|---|:-:|:-:|---|:-:|:-:|---
 ' ' | 00000 | 0 | Y0 | L15 | 1 | I7 | 1111 
 1 | 00011 | 0 | Y3 | L1 | 0 | I1 | 0001
 4 | 01111 | 1 | Y7 | L4 | 0 | I4 | 0100 
