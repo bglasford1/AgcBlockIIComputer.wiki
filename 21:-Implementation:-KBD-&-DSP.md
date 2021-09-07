@@ -113,25 +113,25 @@ Blank | 00000
 8 | 11101	
 9 | 11111	 
 
-The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  Then address is shown as a "CBA" value with the equations for each bit shown below the table.  
+The following table shows the conversion required between the relay word and the decode chip address.  Chip 2 and 3 are straight forward.  Chip 1 is complicated.  The address is shown as a "CBA" value with the equations for each bit shown below the table.  
 
 Chip #1 address conversion:
 
-LED | RWD | R# | CBA
-----|----|----|----
-+R1S | 0111 | 7 | 000
--R1S | 0110 | 6 | 000
-R1D1 | 1000 | 8 | 001
-+R2S | 0101 | 5 | 010
--R2S | 0100 | 4 | 010
-R2D5 | 0100 | 3 | 011
-+R3S | 0010 | 2 | 100
--R3S | 0001 | 1 | 100
-R3D4 | 1011 | 1 | 101
-VD2 | 1010 | 10 | 110
-ND2 | 1001 | 9 | 111
+LED | RWD | R# | CBA | Word
+----|----|----|----|----
++R1S | 0111 | 7 | 000 | 
+-R1S | 0110 | 6 | 000 | 
+R1D1 | 1000 | 8 | 001 | L
++R2S | 0101 | 5 | 010 | 
+-R2S | 0100 | 4 | 010 | 
+R2D5 | 0100 | 3 | 011 | H
++R3S | 0010 | 2 | 100 | 
+-R3S | 0001 | 1 | 100 | 
+R3D4 | 1011 | 1 | 101 | H
+VD2 | 1010 | 10 | 110 | L
+ND2 | 1001 | 9 | 111 | L
 
-Decimal Point (+):
+Plus Sign (DP):
 
 > A = 0
 
@@ -139,21 +139,13 @@ Decimal Point (+):
 
 > C = 2
 
-Minus Sign (-):
+Minus Sign:
 
 > A = 0
 
 > B = 4
 
 > C = 1
-
-Blank:
-
-> A = 1 + 3 + 8 + 9
-
-> B = 3 + 4 + 5 + (9 + 10)
-
-> C = 1 + 2 + (9 + 10)
 
 Low Digit:
 
@@ -165,11 +157,11 @@ Low Digit:
 
 High Digit:
 
-> A = 1 + 3
+> A = 11 + 3
 
 > B = 3
 
-> C = 1
+> C = 11
 
 Chip #2 address conversion (high addresses):
 
@@ -184,21 +176,11 @@ MD1 | 1011 | 11 | 101
 VD1 | 1010 | 10 | 110
 ND1 | 1001 | 9 | 111
 
-High Digit:
-
-> A = 4 + 6 + 9 + 11
-
-> B = 4 + 5 + 10 + 11
-
-> C = 2 + 9 + 10 + 11
-
-Blank:
-
-> A = 4 + 6 + 9 + 11
+> A = 1 + 4 + 6 + 9
 
 > B = 4 + 5 + 9 + 10
 
-> C = 2 + 9 + 10 + 11
+> C = 1 + 2 + 9 + 10
 
 Chip #3 address conversion (low addresses):
 
@@ -213,21 +195,11 @@ R3D3 | 0010 | 2 | 101
 R3D5 | 0001 | 1 | 110
 MD2 | 1011 | 11 | 111
 
-Low Digit:
-
 > A = 2 + 4 + 6 + 11
 
 > B = 1 + 4 + 5 + 11
 
 > C = 1 + 2 + 3 + 11
-
-Blank:
-
-> A = 2 + 4 + 6
-
-> B = 1 + 5
-
-> C = 1 + 2 + 3
 
 A decoder is required to convert from the 5-bit AGC code to a 4-bit hexadecimal number.  The following table shows the two formats side-by-side.
 
@@ -244,3 +216,21 @@ Num | AGC | Hex
 8 | 11101 | 1000
 9 | 11111 | 1001
 ' ' | 00000 | 1111 
+
+The two AGC values need to be decoded side by side, therefore the same logic is repeated twice.  This logic uses four 3-8 bit decoder chips with values grouped based on the two high order bits.  The outputs are individual lines that represent a numeric value in the table.  These are then used as inputs to a pair of 8-3 bit encoder chips to get the required values in hex.  The following table shows the table reordered based on the AGC bit values.  
+
+The two high order bits of the AGC value designate the chip number (1-4).  The three low order bits are fed in as the value to decode.  Each output line is given a designation based on the expected output hex value (L1-L15).  These values are then fed into one of two encoder chips.  One chip generates the values with the high order bit of zero and the other with a value of one.  The logic of both chips is negative logic.  The “active low” output line from the 74138 chips (Y0-Y7) are fed into the “active low” input lines of the 74148 chips (I0-I7).  The resulting hex value is a combination of which chip is being used followed by the 3 digit value.
+
+Num | AGC | Chip# | Output | Bus# | Chip# | Input | Hex 
+---|---|---|---|---|---|---|---
+' ' | 00000 | 0 | Y0 | L15 | 1 | I7 | 1111 
+1 | 00011 | 0 | Y3 | L1 | 0 | I1 | 0001
+4 | 01111 | 1 | Y7 | L4 | 0 | I4 | 0100 
+7 | 10011 | 2 | Y3 | L7 | 0 | I7 | 0111
+0 | 10101 | 2 | Y5 | L0 | 0 | I0 | 0000 
+2 | 11001 | 3 | Y1 | L2 | 0 | I2 | 0010
+3 | 11011 | 3 | Y3 | L3 | 0 | I3 | 0011
+6 | 11100 | 3 | Y4 | L6 | 0 | I6 | 0110
+8 | 11101 | 3 | Y5 | L8 | 1 | I0 | 1000
+5 | 11110 | 3 | Y6 | L5 | 0 | I5 | 0101
+9 | 11111 | 3 | Y7 | L9 | 1 | I1 | 1001
