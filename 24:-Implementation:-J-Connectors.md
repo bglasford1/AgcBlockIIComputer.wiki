@@ -229,3 +229,5 @@ Pin | Signal | Full Name
 14 | GETBP | Determine if breakpoint has been reached
 15 | ISRUPT | Is an interrupt pending?
 16 | runPINC | Run the PINC sub-sequence
+
+The two DSKY boards have the following interconnects.  Given the number of pins required, this interface requires two 40-pin connectors.  The rows are 47 pins wide so there is plenty of room for these connectors on the top.  The first connector contains pins 1-33.  The second connector contains pins 41-80.  Multiple pins are ganged together so as not to overload the power and ground wires on the connecting ribbon cable.
