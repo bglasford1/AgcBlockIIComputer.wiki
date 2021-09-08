@@ -231,3 +231,74 @@ Pin | Signal | Full Name
 16 | runPINC | Run the PINC sub-sequence
 
 The two DSKY boards have the following interconnects.  Given the number of pins required, this interface requires two 40-pin connectors.  The rows are 47 pins wide so there is plenty of room for these connectors on the top.  The first connector contains pins 1-33.  The second connector contains pins 41-80.  Multiple pins are ganged together so as not to overload the power and ground wires on the connecting ribbon cable.
+
+Pin | Group | Signal
+:-:|----|----		
+1 | Keyboard | 0 Key
+2 | Keyboard | 1 Key
+3 | Keyboard | 2 Key
+4 | Keyboard | 3 Key
+5 | Keyboard | 4 Key
+6 | Keyboard | 5 Key 
+7 | Keyboard | 6 Key 
+8 | Keyboard | 7 Key 
+9 | Keyboard | 8 Key 
+10 | Keyboard | 9 Key 
+11 | Keyboard | VERB Key 
+12 | Keyboard | ERR RST Key 
+13 | Keyboard | KEY RLSE Key 
+14 | Keyboard | PLUS Key 
+15 | Keyboard | MINUS Key 
+16 | Keyboard | ENTER Key 
+17 | Keyboard | CLEAR Key 
+18 | Keyboard | NOUN Key 
+19 | Keyboard | PROC Key 
+20 | Spare | 
+21 | Indicators | Restart   
+22 | Indicators | Computer Activity
+23 | Indicators | KEY REL 
+24 | Indicators | OPR ERR
+25 | Indicators | STBY
+26 | Indicators | Uplink Activity
+27 | Indicators | TEMP 
+28 | Indicators | Flash N/V
+29 | Indicators | VEL
+30 | Indicators | NO ATT
+31 | Indicators | ALT
+32 | Indicators | Gimbal Lock
+33 | Indicators | Tracker
+34 | Indicators | Prog 
+35-40 | Spare | 
+41 | LED Decode Data | ID10
+42 | LED Decode Data | ID11
+43 | LED Decode Data | ID12
+44 | LED Decode Data | ID13
+45 | LED Decode Data | ID14
+46 | LED Decode Data | ID20
+47 | LED Decode Data | ID21
+48 | LED Decode Data | ID22
+49 | LED Decode Data | ID23
+50 | LED Decode Data | ID24
+51 | LED Decode Data | ID30
+52 | LED Decode Data | ID31
+53 | LED Decode Data | ID32
+54 | LED Decode Data | ID33
+55 | LED Decode Data | ID34
+56 | Spare |
+57-58 | Power | +5V
+59-62 | Power | Ground
+63-64 | Power | +5V
+65-68 | Spare |
+69 | LED Decode Addr | DA11
+70 | LED Decode Addr | DA12
+71 | LED Decode Addr | DA13
+72 | LED Decode Addr | DA21
+73 | LED Decode Addr | DA22
+74 | LED Decode Addr | DA23
+75 | LED Decode Addr | DA31
+76 | LED Decode Addr | DA32
+77 | LED Decode Addr | DA33
+78 | LED Control | Write1
+79 | LED Control | Write2
+80 | LED Control | Write3
+	
