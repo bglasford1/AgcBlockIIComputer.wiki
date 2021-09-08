@@ -15,3 +15,9 @@ The DSKY sub-system is just getting started.  This is a solder board.  The follo
 ![DSKY Front](DskyFront2.jpg)
 
 ![DSKY Back](DskyBack1.jpg)
+
+And this is the DSKY chip board.  This is a wire wrap board.  All the soldering is complete, ready for wire wrap to start.
+
+![DSKY Front](DskyChipFront1.jpg)
+
+![DSKY Back](DskyChipBack1.jpg)
