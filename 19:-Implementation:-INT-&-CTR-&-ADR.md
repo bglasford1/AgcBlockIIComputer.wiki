@@ -6,6 +6,8 @@
 
 > 4024 = RUPT5 (KBD)
 
+-----
+
 **Counters:** This module implements four of the counters.  The implemented counters and their octal addresses are as follows.
 
 > TIME2 = 24
@@ -17,6 +19,8 @@
 > TIME4 = 27
 
 When counters TIME3 and TIME4 overflow, they generate an interrupt.  When counter TIME1 overflows, it increments the TIME2 counter.  The TIME2 counter should never overflow.
+
+-----
 
 **Memory Address:** This module contains the S register, the bank registers, Channel 7, address decoding logic and a bank of address switches.  The design defines three bank registers; the erasable bank, the fixed bank and a both banks register that combines both.  I chose to implement only the both banks register.  If a portion of the computer requires one of the other registers, they can be derived from the single register. 
 This module contains the bank of manual data entry switches along with the Examine and Memory Authority switches.  This is for debugging purposes.  There are four 4-bit up/down counters used when you want to simply increment the switch addresses to the next value without having to manipulate switches.  
