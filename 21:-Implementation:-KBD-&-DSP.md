@@ -35,6 +35,8 @@ The keys are pushbuttons that are normally high.  A keypress presents a zero to 
 
 Notice that some of the portions of the equations are the same.  For instance, A, B and C both have the (f * g * h) portion. 
 
+---------
+
 **Display:** This module implements the Channel 10 and 11 registers.  Channel 10 is used to write data to the 7-segment LEDs two LEDs at a time.  Channel 11 is used to light various indicators.  Eight indicator are controlled using Channel 11.  Another eight are controlled using Channel 10 with a specific relay word.  Most of the display logic decodes the Channel 10 value which is defined in the design section above.
   
 RLYWD | DSPC | DSPH | DSPL
