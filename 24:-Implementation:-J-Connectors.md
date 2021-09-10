@@ -15,7 +15,7 @@ J107 | 16 | Address, Control Pulses | CTL, MEM  | 5
 
 The following lists each ribbon cable and its pin assignments.    
 
-J100: (40 pins) CTL, PROC, MEM 
+**J100:** (40 pins) CTL, PROC, MEM 
 
 Pin | Signal | Full Name
 :-:|----|----	
@@ -60,7 +60,7 @@ Pin | Signal | Full Name
 39 | RSTRT | Octal 4000 to Write Bus
 40 | CI | Set Carry In 
 
-J101: (16 pins) Write Bus  
+**J101:** (16 pins) Write Bus  
 
 Pin | Signal | Full Name
 :-:|----|----		
@@ -81,7 +81,7 @@ Pin | Signal | Full Name
 15 | W15 | Write Bus bit 15
 16 | W16 | Write Bus bit 16
 
-J102: (20 pins) CTL, PROC
+**J102:** (20 pins) CTL, PROC
 
 Pin | Signal | Full Name
 :-:|----|----		
@@ -106,7 +106,7 @@ Pin | Signal | Full Name
 19 | L1 | L reg bit 1 value
 20 | runPINC | The PINC sub-sequence should run
 
-J103: (16 pins) CTL, DSKY     
+**J103:** (16 pins) CTL, DSKY     
  
 Pin | Signal | Full Name
 :-:|----|----		
@@ -120,7 +120,7 @@ Pin | Signal | Full Name
 8 | PROG | Standby Allowed (PRO Key)
 9-16 | Spare
 
-J104: (20 pins) PROC, DSKY, MEM, DISP, CTL  
+**J104:** (20 pins) PROC, DSKY, MEM, DISP, CTL  
   
 Pin | Signal | Full Name
 :-:|----|----		
@@ -144,7 +144,7 @@ Pin | Signal | Full Name
 18 | L2 | L reg bit 2 value
 19-20 | Spare
 
-J105: (20 pins) MEM, PROC  
+**J105:** (20 pins) MEM, PROC  
      
 Pin | Signal | Full Name
 :-:|----|----		
@@ -168,7 +168,7 @@ Pin | Signal | Full Name
 18 | G16 | G Reg bit 16
 19-20 | Spare
 
-J106: (40 pins) CTL, MEM   
+**J106:** (40 pins) CTL, MEM   
 
 Pin | Signal | Full Name
 :-:|----|----		
@@ -213,7 +213,7 @@ Pin | Signal | Full Name
 39 | GTR7 | Address > 07
 40 | EQU17 | Address = 017 
 
-J107: (16 pins) MEM, CTL
+**J107:** (16 pins) MEM, CTL
 
 Pin | Signal | Full Name
 :-:|----|----		
