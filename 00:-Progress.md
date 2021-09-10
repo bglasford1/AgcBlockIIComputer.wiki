@@ -1,4 +1,4 @@
-The Display sub-system is about 2/3 complete.  This is a solder board due to the LEDs and switches.  The front of the board still needs a styrene covering over the LEDs.  This allows for identification labels to be written.  The following are pictures of the front and back of the board.  
+The Display sub-system complete except for the switch connections.  This is a solder board due to the LEDs and switches.  The following are pictures of the front and back of the board.  
 
 ![Display Front](DisplayFront4.jpg)
 
@@ -10,13 +10,13 @@ The Memory sub-system is about 1/2 complete.  This is a wire wrap board.  This e
 
 ![Memory Back](MemoryBack6.jpg)
 
-The DSKY sub-system is just getting started.  This is a solder board.  The following are pictures of the front and back of the board.
+The DSKY sub-system is currently being worked.  The front board is a solder board.  The following are pictures of the front and back of the board.
 
 ![DSKY Front](DskyFront2.jpg)
 
 ![DSKY Back](DskyBack1.jpg)
 
-And this is the DSKY chip board.  This is a wire wrap board.  All the soldering is complete, ready for wire wrap to start.
+And this is the DSKY chip board.  This is a wire wrap board.  All the soldering is complete, ready for wire wrap to begin.
 
 ![DSKY Front](DskyChipFront1.jpg)
 
