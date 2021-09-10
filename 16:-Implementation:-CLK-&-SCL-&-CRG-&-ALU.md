@@ -1,13 +1,18 @@
 **Clock:**
 At the heart of the Clock module is a 2 MHz crystal.  It was determined that only two clock phases are required; CLK1 and CLK2.  The CLK2 signal follows slightly after the CLK1 signal and triggers the register writes.  This allows the read data to be placed on the bus before the write signals latch the data into the registers.  The clock signal can be replaced by a 555 monostable multi-vibrator chip with a variable resistor to provide a slower, variable clock for debugging purposes.  The output of these two sources are used to create the two clock pulses. 
   
+------
+
 **Scalar:**
 The Scalar module successively divides the first clock pulse in half using six 4-bit counters.  Three clock pulses are pulled out of the scalar.  The F10 output is a 100 Hz clock pulse used to drive the time counters.  The F13 output is a 12.5 Hz clock pulse used in the TPG module.  The F17 output is a 0.78125 Hz clock pulse used in the TPG module.  These can also be manually generated for debug purposes.  Note that a 2.048 mHz crystal is not available, so a 2.0 mHz crystal will be used.  This means the real time clock will not be exactly accurate, but close enough.  
-
+  
+------
 **Central Registers:**
 The Central Registers module implement the A, L, Q and Z registers along with implementing the ANDing, ORing and XORing of the A register with the Channel bus.  The four central registers have numerous sources of data and various control pulses that perform specific functions.  This is all straight forward logic.
 
 The Z register has logic to perform the Z15 and Z16 command pulses.  These pulses set the Z register to 040000 and 0100000 respectively.  
+  
+------
 
 **Arithmetic Logic Unit:**
 This module is the most complex of the modules requiring the most design effort.  The X, Y, U and B registers are implement in this module.  There is also a pseudo C register which is simply the 1's compliment of the B register.  The X and Y registers have numerous control pulses to load them with various values.  The X and Y registers feed four 4-bit adder chips used to add their values.  The output of the adders is contained in the U register.  
