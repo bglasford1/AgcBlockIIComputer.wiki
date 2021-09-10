@@ -30,8 +30,12 @@ This is a list of the main modifications from Block I to Block II.
 13) The read bus was removed.
 14) There are significantly more instructions and many more sub-sequences. 
 
+-------
+
 **Buses:**
 In Block I there was a read bus and a write bus.  This was a strange concept that did not survive in Block II.  The newer documentation refers to the single data bus as the write bus.  There are also added buses that move data directly from the A to X register and between the L and G registers.  These two buses facilitate some of the time reduction of the multiply and divide commands. 
+
+-------
 
 **Data Format:** A computer word is 16 bits in length.  The math is primarily 1's compliment arithmetic.  The instruction word consists of a 3 bit opcode, 12 bit operand and 1 parity bit.  The single parity bit exists to detect single bit memory errors.  The data word is similar in that it consists of 14 bits of data, and two sign bits.  
 
@@ -45,6 +49,8 @@ Bit16 | Bit15 | Meaning
 
 Block II introduced the concept of double precision numbers.  This is why the L register was moved next to the A register so the two registers together can make up a double precision number.  With A being the more significant number and L being the lower.  The format for a double precision fraction is +/- A * +/- 2 ** B where the sign of A is the overall sign of the number and the sign of B is the sign of the exponent.
   
+-------
+
 **Modules:** In the original R-393 document, Chapter 2 describes blocks of functionality diagramed in Figure 2-1.  I have choose to refer to these blocks as modules.  There are 17 modules described below; 15 from the original documentation and an additional module used to monitor and debug the hardware plus I added a pseudo module to describe the Channels.  In the implementation, there is no Channel module as this functionality is parsed out into other modules. The modules are as follows:
 
 1) Clock
