@@ -2,6 +2,8 @@ There is no specific channel module.  Channel logic is spread throughout the des
 
 The channels can be ANDed, ORed and XORed when being read and written.  Part of this is to perform those functions on the L and Q registers since they map to channels.  This functionality uses the capabilities of the 74LS181 ALU chip to reduce chip count.
 
+-----
+
 **Monitor:** This module contains various switches that control the debugging functionality.  This implementation would be far simpler if the debugging logic were to be removed, however since this a one-off build, the debugging logic is critical to getting the computer working.  All of the LEDs and switches are brought out to a front facing board.  Most of these signals are sent from the other boards through a double row backplane.  The switches are debounced using simple J-K flip-flops.
 
 The internal items that are displayed via LEDs are as follows.
