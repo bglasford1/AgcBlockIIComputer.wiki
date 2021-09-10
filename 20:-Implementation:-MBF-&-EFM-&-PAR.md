@@ -8,6 +8,8 @@ Bit | W20 | W21 | Equation
 15 | 1 | 0 | W21
 16 | 0 | B16 | (W21 * B16)
 
+-----
+
 **Erasable/Fixed Memory:** This module contains a single EPROM chip that contain the code which was generated using the modified assembler.  This is a 16-bit data by 16-bit address chip that can handle all the code in the Luminary 099 program.  There are also two RAM chips that implement the erasable memory.  
 
 The single 16-bit EPROM brings some simplification from a chip count, however it is more complicated from an implementation standpoint.  The data lines are a bit reversed from what you might expect.  The bytes are reversed and I did not attempt to change this as it is easier to read and verify in this configuration.  From a hardware perspective, it is a simple matter to switch the byte's data lines.  If the address is 0 then the first data word is 1687 hex.  Given this, the data lines are as follows.
