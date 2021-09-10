@@ -50,6 +50,8 @@ The equations that need to be implemented to drive the NPE and CET pins is as fo
 
 > CET = (STBY * TPG_0) + (PWON * TPG_1) + (SRLSE * TPG_7) + (WAIT * TPG_8)
 
+------
+
 **Control Pulse Matrix:** This module is divided into three sections; CPM-A, CPM-B and CPM-C.  CPM-A uses  nine EPROMs to house 72 of the original control pulses defined in the original NASA documentation.  I created a 16-bit address to define each of the sub-sequence timing pulse control pulses.  There can be up to five control pulses defined for each timing pulse.  It should be noted that there were minor mistakes in the CPM definition in the original documentation. 
  
 The address for the EPROMs are as follows: 
