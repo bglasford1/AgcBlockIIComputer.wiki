@@ -24,6 +24,8 @@ The single 16-bit EPROM brings some simplification from a chip count, however it
 
 The address lines are as you would expect when dealing with the EPROM.  For instance, address 4000 octal equals 800 hex which will give a data value of 0004 hex.  The S-Record format is what is a bit strange.  The data is defined a byte at a time.  To see this data value in the S-Record file, double the address value.  In the case of 4000, double 800 hex gives a value of 1000 hex.  Looking at the S-Record values at this location you will see 00 04 38 2c.  
 
+-----
+
 **Parity:** This module in Block I was driven by control pulses within the Control Pulse Matrix.  In Block II they realized you always generate parity when writing to memory and test parity when reading from memory.  I kept the control pulses as internal pulses to drive this functionality.  I chose to implement parity for the erasable ROM memory, but not for the fixed memory.  It would be easy enough to implement this if you wanted to.  
 
 This functionality is implemented using two parity generator chips.  This module contains the P register  and PALM (parity alarm) single bit register.  
