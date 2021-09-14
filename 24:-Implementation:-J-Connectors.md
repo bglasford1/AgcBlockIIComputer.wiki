@@ -278,17 +278,19 @@ Pin | Group | Signal
 47 | LED Decode Data | ID21
 48 | LED Decode Data | ID22
 49 | LED Decode Data | ID23
-50 | LED Decode Data | ID24
+50 | Spare | 
 51 | LED Decode Data | ID30
 52 | LED Decode Data | ID31
 53 | LED Decode Data | ID32
 54 | LED Decode Data | ID33
-55 | LED Decode Data | ID34
-56 | Spare |
+55-56 | Spare | 
 57-58 | Power | +5V
 59-62 | Power | Ground
 63-64 | Power | +5V
-65-68 | Spare |
+65 | Spare |
+66 | LED Decoder Mode | Mode1
+67 | LED Decoder Mode | Mode2
+68 | LED Decoder Mode | Mode3
 69 | LED Decode Addr | DA11
 70 | LED Decode Addr | DA12
 71 | LED Decode Addr | DA13
