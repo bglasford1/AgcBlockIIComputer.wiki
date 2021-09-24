@@ -2,7 +2,7 @@ The data flow diagrams depict how the buses and registers interact with the cont
 
 The following data flow diagram shows the overview of the control sub-system which includes the Timing Pulse Generation, Sub-sequence and Control Pulse Matrix modules as well as the Clock and Scalar modules.  The Clock and Scalar modules simply create various clock pulses.  The Timing Pulse Generation module uses a slightly delayed CLK1 pulse to transition between 12 timing pulse states as well as a few other debug states.  The Sub-sequence module maintains the parts that make up the next instruction, to include the stage, sequence and branch values.  These along with the timing pulse state are fed into the Control Pulse Matrix module which uses these values to look up the control signals from the control pulse matrix EPROMs.  These control signals along with other internally generated signals cause the other modules to perform actions.  These control pulses are generated during the rising edge of the CLK1 pulse.  The other modules act on the read control signals immediately and delay the write signals until the start of the CLK2 pulse. 
 
-![MCTLM DFD](CTL-Overview.jpg)
+![CTL DFD](CTL-Overview.jpg)
 
 -------
 
