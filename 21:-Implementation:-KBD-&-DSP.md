@@ -37,7 +37,15 @@ Notice that some of the portions of the equations are the same.  For instance, A
 
 ---------
 
-**Display:** This module implements the Channel 10 and 11 registers.  Channel 10 is used to write data to the 7-segment LEDs two LEDs at a time.  Channel 11 is used to light various indicators.  Eight indicator are controlled using Channel 11.  Another eight are controlled using Channel 10 with a specific relay word.  Most of the display logic decodes the Channel 10 value which is defined in the design section above.
+**Display:** The Display module implements the Channel 10 and 11 registers.  Channel 10 is used to write data to the 7-segment LEDs two LEDs at a time.  Channel 11 is used to light various indicators.  Eight indicator are controlled using Channel 11.  Another eight are controlled using Channel 10 with a specific relay word.  
+
+Most of the display logic decodes the Channel 10 value which is used to drive the 7-segment displays as pairs of numbers.  Each output to this register drives two 7-segment numbers along with the plus/minus signs and a few other indicators.  The format of the register is bits 1-5 hold a low digit value (DSPL), bits 6-10 hold a high digit value (DSPH), bit 11 indicates the plus/minus sign (DSPC)  and bits 12-15 contain the relay word (RLYWD).  
+
+RRRRSHHHHHLLLLL
+
+According to Ron's website, it is unclear how to blank the sign LEDs.  There is one that says light the “+” sign and one that says light the “-” sign.  Ron chose to display a blank if both values are zero.  
+
+The relay words and the digits each one drives is listed below.  
   
 RLYWD | DSPC | DSPH | DSPL
 -----|-----|-----|-----
