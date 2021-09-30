@@ -43,7 +43,14 @@ Most of the display logic decodes the Channel 10 value which is used to drive th
 
 RRRRSHHHHHLLLLL
 
-According to Ron's website, it is unclear how to blank the sign LEDs.  There is one that says light the “+” sign and one that says light the “-” sign.  Ron chose to display a blank if both values are zero.  
+According to Ron's website, it is unclear how to blank the sign LEDs.  There is one that says light the “+” sign and one that says light the “-” sign.  Ron chose to display a blank if both values are zero.  There is also the case where both may be set.  I am not sure if this is avoided in code, but I have decided to handle this as a blank the sign case.  The following table shows the possible states (Plus and Minus) and the results (Blank, Plus, Minus).  Notice that to display a plus (the decimal point), the character needs to be blanked as well as the decimal point being set.  The blank is handled by an XOR gate and a NOR gate.  To avoid having to add a NOT gate, notice that the XOR pulls the + sign value as Q-NOT and the – sign value as Q.  This effectively reverses the sign of the XOR output so that if both are the same value, the output is a 1.  
+		
+(+) State | (-) State | Blank | Plus | Minus
+-----|-----|-----|-----|-----
+  0 | 0 | 1 | 0 | 0
+  0 | 1 | 0 | 0 | 1
+  1 | 0 | 1 | 1 | 0
+  1 | 1 | 1 | 0 | 0
 
 The relay words and the digits each one drives is listed below.  
   
