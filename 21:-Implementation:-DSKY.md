@@ -1,3 +1,7 @@
+The **DSKY** (Display/Keyboard) contains the Display and Keyboard modules.
+
+------
+
 **Keyboard:** This module implements 19 switches.  These switches are converted into a keyboard code using gate logic that is stored in the Channel 15 register.  The keyboard codes, their meaning are defined in the following table.
 
 Key | A | B | C | D | E | ID
