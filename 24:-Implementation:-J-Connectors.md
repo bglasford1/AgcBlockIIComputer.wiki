@@ -118,7 +118,9 @@ Pin | Signal | Full Name
 6 | DISP | Write to Channel 10 (Display)
 7 | INDC | Write to Channel 11 (Indicators)
 8 | PROG | Standby Allowed (PRO Key)
-9-16 | Spare
+9 | RPRO | Read PRO Key
+10 | CLK3 | Clock 3 Pulse
+11-16 | Spare
 
 **J104:** (20 pins) PROC, DSKY, MEM, DISP, CTL  
   
