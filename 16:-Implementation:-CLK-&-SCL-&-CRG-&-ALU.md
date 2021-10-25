@@ -1,5 +1,5 @@
 **Clock:**
-At the heart of the Clock module is a 2 MHz crystal.  It was determined that only two clock phases are required; CLK1 and CLK2.  The CLK2 signal follows slightly after the CLK1 signal and triggers the register writes.  This allows the read data to be placed on the bus before the write signals latch the data into the registers.  The clock signal can be replaced by a 555 monostable multi-vibrator chip with a variable resistor to provide a slower, variable clock for debugging purposes.  The output of these two sources are used to create the two clock pulses. 
+At the heart of the Clock module is a 2 MHz crystal.  It was determined that only three clock phases are required; CLK1, CLK2 and CLK3.  The CLK2 signal follows slightly after the CLK1 signal and triggers the register writes.  This allows the read data to be placed on the bus before the write signals latch the data into the registers.  CLK 3 follows slightly after CLK2 and was added for the DSKY.  The clock signal can be replaced by a 555 monostable multi-vibrator chip with a variable resistor to provide a slower, variable clock for debugging purposes.  The output of these sources are used to create the two clock pulses. 
   
 ------
 
