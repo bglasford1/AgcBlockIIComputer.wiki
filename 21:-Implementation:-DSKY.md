@@ -260,7 +260,7 @@ The DSKY sub-system consists of two boards; the front board that is user facing 
 
 ![DSKY Front](DSKYFront4.jpg)
 
-![DSKY Back](DskyBack3.jpg)
+![DSKY Back](DskyBack3.HEIC)
 
 And this is the DSKY chip board.  This is a wire wrap board.
 
