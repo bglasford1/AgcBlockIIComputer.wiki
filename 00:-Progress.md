@@ -9,15 +9,3 @@ The Memory sub-system is about 1/2 complete.  This is a wire wrap board.  This e
 ![Memory Front](MemoryFront4.jpg)
 
 ![Memory Back](MemoryBack6.jpg)
-
-The DSKY sub-system is currently being worked.  The front board is a solder board.  The following are pictures of the front and back of the board.
-
-![DSKY Front](DskyFront3.jpg)
-
-![DSKY Back](DskyBack2.jpg)
-
-And this is the DSKY chip board.  This is a wire wrap board.  All the soldering is complete, ready for wire wrap to begin.
-
-![DSKY Front](DskyChipFront2.jpg)
-
-![DSKY Back](DskyChipBack2.jpg)
