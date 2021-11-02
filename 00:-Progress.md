@@ -14,10 +14,10 @@ The DSKY sub-system is currently being worked.  The front board is a solder boar
 
 ![DSKY Front](DskyFront3.jpg)
 
-![DSKY Back](DskyBack3.jpg)
+![DSKY Back](DskyBack2.jpg)
 
 And this is the DSKY chip board.  This is a wire wrap board.  All the soldering is complete, ready for wire wrap to begin.
 
-![DSKY Front](DskyChipFront3.jpg)
+![DSKY Front](DskyChipFront2.jpg)
 
-![DSKY Back](DskyChipBack3.jpg)
+![DSKY Back](DskyChipBack2.jpg)
