@@ -255,3 +255,15 @@ Num | AGC | 138 Chip# | 138 Output | Bus# | 148 Chip# | 148 Input | Hex
 8 | 11101 | 3 | Y5 | L8 | 1 | I0 | 1000
 5 | 11110 | 3 | Y6 | L5 | 0 | I5 | 0101
 9 | 11111 | 3 | Y7 | L9 | 1 | I1 | 1001
+
+The DSKY sub-system consists of two boards; the front board that is user facing and the back, chip board.  The front board is a solder board.  The following are pictures of the front and back of this board.
+
+![DSKY Front](DskyFront4.jpg)
+
+![DSKY Back](DskyBack3.jpg)
+
+And this is the DSKY chip board.  This is a wire wrap board.
+
+![DSKY Front](DskyChipFront3.jpg)
+
+![DSKY Back](DskyChipBack3.jpg)
