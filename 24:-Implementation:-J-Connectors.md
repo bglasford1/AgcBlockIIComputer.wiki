@@ -317,22 +317,49 @@ Pin | Group | Signal
 66 | LED Bank Digits | BBL5
 67 | LED Bank Digits | BBL6
 68 | LED Bank Digits | BBL7
-
-65 | Spare |
-66 | LED Decoder Mode | Mode1
-67 | LED Decoder Mode | Mode2
-68 | LED Decoder Mode | Mode3
-69 | LED Decode Addr | DA11
-70 | LED Decode Addr | DA12
-71 | LED Decode Addr | DA13
-72 | LED Decode Addr | DA21
-73 | LED Decode Addr | DA22
-74 | LED Decode Addr | DA23
-75 | LED Decode Addr | DA31
-76 | LED Decode Addr | DA32
-77 | LED Decode Addr | DA33
-78 | LED Control | Write1
-79 | LED Control | Write2
-80 | LED Control | Write3
-	
-
+69 | LED Digit Activate | DDA1
+70 | LED Digit Activate | DDA11
+71 | LED Digit Activate | DDA2
+72 | LED Digit Activate | DDA12
+73 | LED Digit Activate | DDA3
+74 | LED Digit Activate | DDA13
+75 | LED Digit Activate | DDA14
+76 | LED Digit Activate | DDA5
+77 | LED Digit Activate | DDA15
+78 | LED Digit Activate | DDA6
+79 | LED Digit Activate | DDA16
+80 | LED Digit Activate | DDB1
+81 | LED Digit Activate | DDB11
+82 | LED Digit Activate | DDB2
+83 | LED Digit Activate | DDB12
+84 | LED Digit Activate | DDB3
+85 | LED Digit Activate | DDB13
+86 | LED Digit Activate | DDB4
+87 | LED Digit Activate | DDB14
+88 | LED Digit Activate | DDB5
+89 | LED Digit Activate | DDB15
+90-96 | Spare
+100 | Transistor Driver | OUTA1
+101 | Transistor Driver | OUTA2
+102 | Transistor Driver | OUTA3
+103 | Transistor Driver | OUTA4
+104 | Transistor Driver | OUTA5
+105 | Transistor Driver | OUTA6
+106 | Transistor Driver | OUTA7
+107 | Transistor Driver | OUTA8
+108 | Transistor Driver | OUTB1
+109 | Transistor Driver | OUTB2
+110 | Transistor Driver | OUTB3
+111 | Transistor Driver | OUTB4
+112 | Transistor Driver | OUTB5
+113 | Transistor Driver | OUTB6
+114 | Transistor Driver | OUTB7
+115 | Transistor Driver | OUTB8
+116 | Digital Enable | DE1
+117 | Digital Enable | DE2
+118 | Digital Enable | DE3
+119 | Digital Enable | DE4
+120 | Digital Enable | DE5
+121 | Digital Enable | DE6
+122 | Digital Enable | FLASH
+123-125 | Spare
