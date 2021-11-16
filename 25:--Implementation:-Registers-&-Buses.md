@@ -103,5 +103,5 @@ Bank A Low Bus | BAL | DSKY-DSP | Routes bank A low signals to selected LED.
 Bank B High Bus | BBH | DSKY-DSP | Routes bank B high signals to selected LED.
 Bank B Low Bus | BBL | DSKY-DSP | Routes bank B low signals to selected LED.
 Sign Bus | SGN | DSKY-DSP | Routes sign values to appropriate LEDs.
-Digit Driver A Bus | DDA | DSKY-DSP | Routes digit driver A signals to enabled LED.
-Digit Driver B Bus | DDB | DSKY-DSP | Routes digit driver B signals to enabled LED.
+Digit Driver A Bus | DDA | DSKY-DSP | Enables A LED.
+Digit Driver B Bus | DDB | DSKY-DSP | Enables B LED.
