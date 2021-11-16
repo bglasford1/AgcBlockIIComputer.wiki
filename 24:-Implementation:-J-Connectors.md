@@ -1,4 +1,4 @@
-The J connectors contain the computer connections related to bus data and control pulses.  They are designed in such a way that the three rear sub-system boards are interchangeable.  This is due to the fact that the “board under test” is in the rear and is easily accessible.  This is accomplished by having a connector for each of the slot's ribbon cables on the backplane even though they may not be used by that specific board.  These connectors are located on the top of the boards.  Only two of the ribbon cables extend to the DISP board.  These are located on the side of the boards.  
+**CPU Connectors:** The J connectors contain the computer connections related to bus data and control pulses.  They are designed in such a way that the three rear sub-system boards are interchangeable.  This is due to the fact that the “board under test” is in the rear and is easily accessible.  This is accomplished by having a connector for each of the slot's ribbon cables on the backplane even though they may not be used by that specific board.  These connectors are located on the top of the boards.  Only two of the ribbon cables extend to the DISP board.  These are located on the side of the boards.  
 
 The following table is as summary of the connectors, how many pins, the purpose, the boards requiring the connection and the spares.
 
@@ -232,7 +232,20 @@ Pin | Signal | Full Name
 15 | ISRUPT | Is an interrupt pending?
 16 | runPINC | Run the PINC sub-sequence
 
-The two DSKY boards have the following interconnects.  Given the number of pins required, this interface requires two 40-pin connectors.  The rows are 47 pins wide so there is plenty of room for these connectors on the top.  The first connector contains pins 1-33.  The second connector contains pins 41-80.  Multiple pins are ganged together so as not to overload the power and ground wires on the connecting ribbon cable.
+**DSKY Connectors:** The three DSKY boards require interconnections.  Given the number of pins required, this board set requires two 40-pin connectors, two 16-pin connectors and one 10-pin connector.  The board rows are 47 pins wide so there is plenty of room for the two 40-pin connectors edge mounted across the top.  The first connector (J300) contains pins 1-40.  The second connector (J301) contains pins 41-80.  The third connector (J302) contains pins 81-96.  The fourth connector (J303) contains pins 100-115.  The fifth connector (J304) contains pins 116-125. There is also a need for power connectors between the boards so they can be separated.  
+
+The boards are numbered to ease the decoding.  Board #1 is the front board with the keys and display.  Board #2 is the middle board with all the display transistors.  Board #3 is the main chip board.  To better understand this, the first table is a summary of what connectors go between which boards.  This is followed by the detailed pin assignments.
+
+Connector | From | To | Pins | Purpose
+-----|----|----|-----|-----
+J300 | Board #1 | Board #3 | 19 | Keyboard
+J300 | Board #1 | Board #3 | 13 | Indicators
+J300 | Board #1 | Board #3 | 6 | Sign Drivers 
+J301 | Board #1 | Board #2 | 28 | LED Bank Digits
+J301/J302 | Board #1 | Board #2 | 21 | LED Digit Activate
+J303 | Board #2 | Board #3 | 16 | Transistor Drivers 
+J304 | Board #2 | Board #3 | 7 | Digit Enables
+
 
 Pin | Group | Signal
 :-:|----|----		
@@ -255,40 +268,56 @@ Pin | Group | Signal
 17 | Keyboard | CLEAR Key 
 18 | Keyboard | NOUN Key 
 19 | Keyboard | PROC Key 
-20 | Spare | 
-21 | Indicators | Restart   
-22 | Indicators | Computer Activity
-23 | Indicators | KEY REL 
-24 | Indicators | OPR ERR
-25 | Indicators | STBY
-26 | Indicators | Uplink Activity
-27 | Indicators | TEMP 
-28 | Indicators | Flash N/V
-29 | Indicators | VEL
-30 | Indicators | NO ATT
-31 | Indicators | ALT
-32 | Indicators | Gimbal Lock
-33 | Indicators | Tracker
-34 | Indicators | Prog 
-35-40 | Spare | 
-41 | LED Decode Data | ID10
-42 | LED Decode Data | ID11
-43 | LED Decode Data | ID12
-44 | LED Decode Data | ID13
-45 | LED Decode Data | ID14
-46 | LED Decode Data | ID20
-47 | LED Decode Data | ID21
-48 | LED Decode Data | ID22
-49 | LED Decode Data | ID23
-50 | Spare | 
-51 | LED Decode Data | ID30
-52 | LED Decode Data | ID31
-53 | LED Decode Data | ID32
-54 | LED Decode Data | ID33
-55-56 | Spare | 
-57-58 | Power | +5V
-59-62 | Power | Ground
-63-64 | Power | +5V
+20 | Indicators | Restart   
+21 | Indicators | Computer Activity
+22 | Indicators | KEY REL 
+23 | Indicators | OPR ERR
+24 | Indicators | STBY
+25 | Indicators | Uplink Activity
+26 | Indicators | TEMP 
+27 | Indicators | VEL
+28 | Indicators | NO ATT
+29 | Indicators | ALT
+30 | Indicators | Gimbal Lock
+31 | Indicators | Tracker
+32 | Indicators | Prog 
+33 | Sign Signals | +R3S
+34 | Sign Signals | -R3S
+35 | Sign Signals | +R2S
+36 | Sign Signals | -R2S
+37 | Sign Signals | +R1S
+38 | Sign Signals | -R1S
+39 | Spare | 
+40 | Spare | 
+41 | LED Bank Digits | BAH1
+42 | LED Bank Digits | BAH2
+43 | LED Bank Digits | BAH3
+44 | LED Bank Digits | BAH4
+45 | LED Bank Digits | BAH5
+46 | LED Bank Digits | BAH6
+47 | LED Bank Digits | BAH7
+48 | LED Bank Digits | BAL1
+49 | LED Bank Digits | BAL2
+50 | LED Bank Digits | BAL3
+51 | LED Bank Digits | BAL4
+52 | LED Bank Digits | BAL5
+53 | LED Bank Digits | BAL6
+54 | LED Bank Digits | BAL7
+55 | LED Bank Digits | BBH1
+56 | LED Bank Digits | BBH2
+57 | LED Bank Digits | BBH3
+58 | LED Bank Digits | BBH4
+59 | LED Bank Digits | BBH5
+60 | LED Bank Digits | BBH6
+61 | LED Bank Digits | BBH7
+62 | LED Bank Digits | BBL1
+63 | LED Bank Digits | BBL2
+64 | LED Bank Digits | BBL3
+65 | LED Bank Digits | BBL4
+66 | LED Bank Digits | BBL5
+67 | LED Bank Digits | BBL6
+68 | LED Bank Digits | BBL7
+
 65 | Spare |
 66 | LED Decoder Mode | Mode1
 67 | LED Decoder Mode | Mode2
@@ -306,3 +335,4 @@ Pin | Group | Signal
 79 | LED Control | Write2
 80 | LED Control | Write3
 	
+
