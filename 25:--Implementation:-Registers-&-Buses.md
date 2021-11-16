@@ -93,9 +93,15 @@ Keyboard Mux. Bus | KMUX | DSKY-KBD | Routes the encoded keyboard keypress code.
 Output Write Bus | OW | DSKY-DSP  | Routes data from the Channel 10 register.
 Out Internal Write Bus | OIW | DSKY-OUT | Routes data to the Channel 10 register. 
 Indicator Bus | IND  | DSKY-DSP  | Routes data from the Channel 11 register.
-High Word Decode Bus | H | DSKY-DSP-DCC | Routes high word interim decode data.
-Low Word Decode Bus | L | DSKY-DSP-DCC | Routes low word interim decode data.
-BCD Input Bus | BI | DSKY-DSP  | Routes output data converted to BCD values.
-Relay Word Bus | RWD | DSKY-DSP | Routes the relay word control lines
-Internal LED Data | ID | DSKY-DSP | Routes the data to the LED Display Drivers
-Data Address | DA | DSKY-DSP | Routes the data address to the LED Display Drivers
+Binary Coded Decimal Bus | BCD | DSKY-DSP | Routes converted BCD data.
+Digital Enable Bus | DE | DSKY-DSP  | Routes digit enable signals.
+Relay Word Bus | RWD | DSKY-DSP | Routes the relay word control lines.
+Output A Bus | OUTA | DSKY-DSP | Routes data from first of two selected display registers.
+Output B Bus | OUTB | DSKY-DSP | Routes data from second of two selected display registers.
+Bank A High Bus | BAH | DSKY-DSP | Routes bank A high signals to selected LED.
+Bank A Low Bus | BAL | DSKY-DSP | Routes bank A low signals to selected LED.
+Bank B High Bus | BBH | DSKY-DSP | Routes bank B high signals to selected LED.
+Bank B Low Bus | BBL | DSKY-DSP | Routes bank B low signals to selected LED.
+Sign Bus | SGN | DSKY-DSP | Routes sign values to appropriate LEDs.
+Digit Driver A Bus | DDA | DSKY-DSP | Routes digit driver A signals to enabled LED.
+Digit Driver B Bus | DDB | DSKY-DSP | Routes digit driver B signals to enabled LED.
