@@ -47,14 +47,14 @@ Most of the display logic decodes the Channel 10 value which is used to drive th
 
 RRRRSHHHHHLLLLL
 
-According to Ron's website, it is unclear how to blank the sign LEDs.  There is one that says light the “+” sign and one that says light the “-” sign.  Ron chose to display a blank if both values are zero.  There is also the case where both may be set.  I am not sure if this is avoided in code, but I have decided to handle this as a blank the sign case.  The following table shows the possible states (Plus and Minus) and the results (Blank, Plus, Minus).  Notice that to display a plus (the decimal point), the character needs to be blanked as well as the decimal point being set.  The blank is handled by an XOR gate and a NOR gate.  To avoid having to add a NOT gate, notice that the XOR pulls the + sign value as Q-NOT and the – sign value as Q.  This effectively reverses the sign of the XOR output so that if both are the same value, the output is a 1.  
+According to Ron's website, it is unclear how to blank the sign LEDs.  There is one that says light the “+” sign and one that says light the “-” sign.  Ron chose to display a blank if both values are zero.  There is also the case where both may be set.  I am not sure if this is avoided in code, but I have decided to handle this as a blank the sign case.  The following table shows the possible states and the results.  
 		
-(+) State | (-) State | Blank | Plus | Minus
------|-----|-----|-----|-----
-  0 | 0 | 1 | 0 | 0
-  0 | 1 | 0 | 0 | 1
-  1 | 0 | 1 | 1 | 0
-  1 | 1 | 1 | 0 | 0
+(+) State | (-) State | Plus | Minus
+-----|-----|-----|-----
+  0 | 0 | 0 | 0
+  0 | 1 | 0 | 1
+  1 | 0 | 1 | 0
+  1 | 1 | 0 | 0
 
 The relay words and the digits each one drives is listed below.  
   
@@ -98,7 +98,6 @@ Num | AGC | Hex
 7 | 10011 | 0111
 8 | 11101 | 1000
 9 | 11111 | 1001
-' ' | 00000 | 1111 
 
 The two AGC values need to be decoded side by side, therefore the same logic is repeated twice.  This logic uses four 3-8 bit decoder chips with values grouped based on the two high order bits.  The outputs are individual lines that represent a numeric value in the table.  These are then used as inputs to a pair of 8-3 bit encoder chips to get the required values in hex.  The following table shows the table reordered based on the AGC bit values.  
 
@@ -117,6 +116,17 @@ Num | AGC | 138 Chip# | 138 Output | Bus# | 148 Chip# | 148 Input | Hex
 8 | 11101 | 3 | Y5 | L8 | 1 | I0 | 1000
 5 | 11110 | 3 | Y6 | L5 | 0 | I5 | 0101
 9 | 11111 | 3 | Y7 | L9 | 1 | I1 | 1001
+
+Now that the data is decoded, each value pairs are stored in an 8-bit register.  There are 11 registers to store the 21 values.  To display the values, a timing pulse is generated that loops through the registers two at a time decoding the high and low value to 7-segment LED values that are presented to the actual LEDs on buses via transistors.  The address value of each register is used to power the common anode of the appropriate LEDs.  The digit enable numbers and their register activation are shown in the table below.
+
+DE # | A Digit | B Digit 
+-----|-----|-----
+1 | MD1/MD2 | R2D1/R2D2
+2 | VD1/VD2 | R2D3/R2D4
+3 | ND1/ND2 | R2D5/R3D1
+4 | R1D1 | R3D2/R3D3
+5 | R1D2/R1D3 | R3D4/R3D5
+6 | R1D4/R1D5	
 
 The DSKY sub-system consists of two boards; the front board that is user facing and the back, chip board.  The front board is a solder board.  The following are pictures of the front and back of this board.
 
