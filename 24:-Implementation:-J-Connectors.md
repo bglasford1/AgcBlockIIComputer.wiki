@@ -236,13 +236,13 @@ Pin | Signal | Full Name
 
 The boards are numbered to ease the decoding.  Board #1 is the front board with the keys and display.  Board #2 is the middle board with all the display transistors.  Board #3 is the main chip board.  To better understand this, the first table is a summary of what connectors go between which boards.  This is followed by the detailed pin assignments.
 
-Connector | From | To | Pins | Spares | Purpose
------|----|----|-----|-----|-----
-J300 | Board #1 | Board #3 | 40 | 2 | Keyboard/Indicators/Sign Drivers
-J301 | Board #1 | Board #2 | 40 | 0 | LED Bank Digits/LED Digit Activate
-J302 | Board #1 | Board #2 | 10 | 1 | LED Digit Activate
-J303 | Board #2 | Board #3 | 16 | 0 | Transistor Drivers 
-J304 | Board #2 | Board #3 | 10 | 3 | Digit Enables
+Connector | From | To | Pins | Spares | Pin Range | Purpose
+-----|----|----|-----|-----|-----|-----
+J300 | Board #1 | Board #3 | 40 | 2 | 0-40 | Keyboard/Indicators/Sign Drivers
+J301 | Board #1 | Board #2 | 40 | 0 | 41-80 | LED Bank Digits/LED Digit Activate
+J302 | Board #1 | Board #2 | 10 | 1 | 81-90 | LED Digit Activate
+J303 | Board #2 | Board #3 | 16 | 0 | 100-115 | Transistor Drivers 
+J304 | Board #2 | Board #3 | 10 | 3 | 116-125 | Digit Enables
 
 
 Pin | Group | Signal
@@ -266,27 +266,27 @@ Pin | Group | Signal
 17 | Keyboard | CLEAR Key 
 18 | Keyboard | NOUN Key 
 19 | Keyboard | PROC Key 
-20 | Indicators | Restart   
-21 | Indicators | Computer Activity
-22 | Indicators | KEY REL 
-23 | Indicators | OPR ERR
-24 | Indicators | STBY
-25 | Indicators | Uplink Activity
-26 | Indicators | TEMP 
-27 | Indicators | VEL
-28 | Indicators | NO ATT
-29 | Indicators | ALT
-30 | Indicators | Gimbal Lock
-31 | Indicators | Tracker
-32 | Indicators | Prog 
-33 | Sign Signals | +R3S
-34 | Sign Signals | -R3S
-35 | Sign Signals | +R2S
-36 | Sign Signals | -R2S
-37 | Sign Signals | +R1S
-38 | Sign Signals | -R1S
-39 | Spare | 
-40 | Spare | 
+20 | Spare
+21 | Indicators | Restart   
+22 | Indicators | Computer Activity
+23 | Indicators | KEY REL 
+24 | Indicators | OPR ERR
+25 | Indicators | STBY
+26 | Indicators | Uplink Activity
+27 | Indicators | TEMP 
+28 | Indicators | VEL
+29 | Indicators | NO ATT
+30 | Indicators | ALT
+31 | Indicators | Gimbal Lock
+32 | Indicators | Tracker
+33 | Indicators | Prog
+34 | Spare
+35 | Sign Signals | +R3S
+36 | Sign Signals | -R3S
+37 | Sign Signals | +R2S
+38 | Sign Signals | -R2S
+39 | Sign Signals | +R1S
+40 | Sign Signals | -R1S
 41 | LED Bank Digits | BAH1
 42 | LED Bank Digits | BAH2
 43 | LED Bank Digits | BAH3
@@ -336,7 +336,7 @@ Pin | Group | Signal
 87 | LED Digit Activate | DDB14
 88 | LED Digit Activate | DDB5
 89 | LED Digit Activate | DDB15
-90-96 | Spare
+90 | Spare
 100 | Transistor Driver | OUTA1
 101 | Transistor Driver | OUTA2
 102 | Transistor Driver | OUTA3
