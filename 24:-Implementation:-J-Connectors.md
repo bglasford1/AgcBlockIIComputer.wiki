@@ -237,7 +237,7 @@ Pin | Signal | Full Name
 The boards are numbered to ease the decoding.  Board #1 is the front board with the keys and display.  Board #2 is the middle board with all the display transistors.  Board #3 is the main chip board.  To better understand this, the first table is a summary of what connectors go between which boards.  This is followed by the detailed pin assignments.
 
 Connector | From | To | Pins | Spares | Purpose
------|----|----|-----|-----
+-----|----|----|-----|-----|-----
 J300 | Board #1 | Board #3 | 40 | 2 | Keyboard/Indicators/Sign Drivers
 J301 | Board #1 | Board #2 | 40 | 0 | LED Bank Digits/LED Digit Activate
 J302 | Board #1 | Board #2 | 10 | 1 | LED Digit Activate
