@@ -6,6 +6,12 @@ The following data flow diagram shows the overview of the control sub-system whi
 
 -------
 
+The Timing Pulse Generator is a state machine that controls the states a sub-sequence goes through.  This includes the start up states and states that allow one to debug the system.  Many of the states loop back on themselves, waiting for a specific input to transition them to the next state.  Once in the TP1 state, the state machine transitions through to TP12 each clock pulse.  The intermediate states are not shown for clarity.  At TP12 the state can transition to a wait state if a breakpoint is set or to standby if the standby switch is set or loop back to TP1 if free running.  Notice that if none of these states is set it simply transitions to the wait state.  The wait state is preceded by the Switch Release state.  Under each state name is a number that is the internal numeric depiction of the state.  
+
+![TPG DFD](TPG-Overview.jpg)
+
+-------
+
 The following data flow diagram shows the memory logic and how various memory modules interact and how they are controlled by control pulses.  The data written to certain values (020, 021, 022 & 023) go through shift registers before being written to the G register.  All data moving onto and out of memory goes through the G register. 
 
 ![MEM DFD](MEM-Overview.jpg)
