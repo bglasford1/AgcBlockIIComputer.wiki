@@ -36,6 +36,17 @@ The following data flow diagram shows how the manual switches are used to read d
 
 -------
 
+The following data flow diagram shows the counter logic.  When appropriate, a runPINC control pulse is generated.  This signal causes the PINC sub-sequence to run which increments the actual counter.  Counters 1, 3 & 4 are incremented every 10 milliseconds when the F10X control pulse is asserted.  Counter 2 is incremented when counter 1 overflows.  The counter address is generated when the RSCT control pulse is asserted.  This address is the address of the counter to increment.  
+
+![Counter DFD](CTR-Overview.jpg)
+
+-------
+
+The following data flow diagram shows the interrupt logic.  There are three interrupts that can occur; RUPT3, RUPT4 and RUPT5 (keyboard data).  The waiting interrupts are saved in the RPCell.  When a RRPA control pulse is asserted, the current interrupt address is generated.  This is the address of the jump table within the code.  Interrupts can be inhibited.  
+
+![Interrupt DFD](INT-Overview.jpg)
+
+-------
 The following data flow diagram shows how the DSKY is used to read data from the keyboard and write data to the 7-segment LEDs and the indicator lights.
 
 ![DSKY DFD](DSKY-Overview.jpg)
