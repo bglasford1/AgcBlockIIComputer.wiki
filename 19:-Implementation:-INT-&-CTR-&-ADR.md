@@ -20,6 +20,8 @@
 
 When counters TIME3 and TIME4 overflow, they generate an interrupt.  When counter TIME1 overflows, it increments the TIME2 counter.  The TIME2 counter should never overflow.
 
+A counter address is generated when asked for by the RSCT control pulse.  This is the address of the counter to increment (shown above). 
+
 -----
 
 **Memory Address:** This module contains the S register, the bank registers, Channel 7, address decoding logic and a bank of address switches.  The design defines three bank registers; the erasable bank, the fixed bank and a both banks register that combines both.  I chose to implement only the both banks register.  If a portion of the computer requires one of the other registers, they can be derived from the single register. 
