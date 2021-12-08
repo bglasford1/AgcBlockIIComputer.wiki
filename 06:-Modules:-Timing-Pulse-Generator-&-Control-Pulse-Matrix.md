@@ -34,9 +34,7 @@ SA | Standby Enabled |
 SNI | Select next instruction | 1 = active
 PURST | Power-On reset | 1 = active
 
-Upon startup the state is STBY.  To get from STBY to Power-On, the PURST has to occur along with an F17 timing pulse.  From there the 12 TP states transition based on the F13 clock pulses or if not free running, based on the step switch and types of stepping.  At TP12 the next state is TP1 if RUN = 1 and INST = 1 and not SNI, else it goes to the Switch Release state.  From this state it goes directly to the WAIT state after the momentary switch is released.  The wait state stops the process and waits for the next STEP switch press.  Once the switch is pressed, the state machine transitions to the TP1 state and the process cycles. 
- 
-In the transition out of TP12, the breakpoint address, if enabled, is checked against the current instruction address and if equal, the free running simulation is stoped by setting the clock mode to manual.  
+Upon startup the state is STBY.  To get from STBY to Power-On, the PURST has to occur along with an F17 timing pulse.  From there the 12 TP states transition based on the F13 clock pulses or if not free running, based on the step switch and types of stepping.  At TP12 the next state is TP1 if RUN = 1 and INST = 1 and not SNI, else it goes to the Switch Release state.  From this state it goes directly to the WAIT state after the momentary switch is released.  The wait state stops the process and waits for the next STEP switch press.  Once the switch is pressed, the state machine transitions to the TP1 state and the process cycles.  In the transition out of TP12, the breakpoint address, if enabled, is checked against the current instruction address and if equal, the free running simulation is stoped by setting the clock mode to manual.  A state transition diagram is provided in the Data Flow Diagram section.
 
 It should be noted that the production machine did not have all these debug switches.  There was however a test prototype that had this type of capability within a lab at MIT.  
 
