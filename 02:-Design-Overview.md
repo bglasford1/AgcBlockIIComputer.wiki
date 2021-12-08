@@ -30,6 +30,8 @@ This is a list of the main modifications from Block I to Block II.
 13) The read bus was removed.
 14) There are significantly more instructions and many more sub-sequences. 
 
+My take on this computer is that it is a real-time computer that was specifically designed for a given purpose, optimized for the task at hand.  The Block I version was very primitive, whereas the Block II version became much more capable without increasing the chip count very much.  The user interface is very primitive, yet functional.  This DSKY did not need to be more robust as the astronauts were test pilots and preferred gauges and dials.  Bottom line, this computer performed flawlessly, executing the most dangerous mission imaginable.  
+
 -------
 
 **Buses:**
