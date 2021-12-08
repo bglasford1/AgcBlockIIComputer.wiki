@@ -1,4 +1,4 @@
-The Display sub-system complete except for the switch connections.  This is a solder board due to the LEDs and switches.  The following are pictures of the front and back of the board.  
+The Display sub-system is complete except for the switch connections.  This is a solder board due to the LEDs and switches.  The following are pictures of the front and back of the board.  
 
 ![Display Front](DisplayFront4.jpg)
 
