@@ -6,29 +6,29 @@ Control Line | Origin | Destination | Purpose | Cntl # | Active State
 -------------|--------|-------------|---------|:-:|-------------
 A2X | CTL-CPM-A | PROC-CRG-AREG, PROC-ALU | Copy A1-16 into X1-16 by private line (i.e. not through WL). | 1 | Low
 B15X | CTL-CPM-A | PROC-ALU  | Set bit 15 of X to 1 | 2 | Low
-BR1 | CTL-SEQ | CTL-CPM-A | BR1 state  | n/a | High
-BR2 | CTL-SEQ | CTL-CPM-A | BR2 state  | n/a | High
-CI | CTL-CPM-A  | PROC-ALU  | Set carry in bit into CI register. Adds 1 to adder value. | 3 | Low
+BR1 | CTL-SEQ | CTL-CPM-A | BR1 state  | n/a | Low
+BR2 | CTL-SEQ | CTL-CPM-A | BR2 state  | n/a | Low
 CLXC | CTL-CPM-A | PROC-ALU  | Clear X register if BR1=0. Used in Divide. | 4 | Low
-DCDSUB | CTL-CPM-C | CTL-SEQ | Decode Sub-sequence  | n/a | High
-DVST | CTL-CPM-A | CTL-SEQ | Cause Divide staging by complimenting the next higher bit position.  Sequence: 0, 1, 3, 7, 6, 4.    | 5 | Low
-CI | CTL-CPM-A | PROC-ALU | Set the carry bit | n/a | High
-CLISQ | CTL-CPM-C | CTL-SEQ | Clear the SNI bit | n/a | High
+CI | CTL-CPM-A  | PROC-ALU  | Set carry in bit into CI register. Adds 1 to adder value. | 3 | Low
+CLISQ | CTL-CPM-C | CTL-SEQ | Clear the SNI bit | n/a | Low
 CLK1 | CTL-CLK | All | 1 MHz Clock  | n/a | Pulse
 CLK2 | CTL-CLK | All | 1 MHz Clock | n/a | Pulse
+CLK3 | CTL-CLK | All | 1 MHz Clock | n/a | Pulse
+CLK4 | CTL-CLK | All | 1 MHz Clock | n/a | Pulse
 CLRP | CTL-CPM-C | MEM-INT | Clear RpCell register | n/a | Low
-DISP | CTL-CPM-B | DSKY-DSP  | Write to Channel 10  | n/a | High
-DOTP1 | CTL-SEQ | CTL-CPM-C | Do TP1 commands | n/a | High
-DOTP4 | CTL-SEQ | CTL-CPM-C | Do TP4 commands | n/a | High
-DOTP6 | CTL-SEQ | CTL-CPM-C | Do TP6 commands | n/a | High
-DOTP7 | CTL-SEQ | CTL-CPM-C | Do TP7 commands | n/a | High
-DOTP10 | CTL-SEQ | CTL-CPM-C | Do TP10 commands | n/a | High
-DOTP12 | CTL-SEQ | CTL-CPM-C | Do TP12 commands | n/a | High
-DVST | CTL-CPM-A | CTL-SEQ | Divide goto next Stage | n/a | High
-EQU3 | MEM-MBF | CTL-CPM-B | Instruction address = 3 | n/a | High
-EQU4 | MEM-MBF | CTL-CPM-B | Instruction address = 4 | n/a | High
-EQU6 | MEM-MBF | CTL-CPM-B | Instruction address = 6 | n/a | High
-EQU17 | MEM-ADR | CTL-SEQ | Inst. address = 17 | n/a | High
+DCDSUB | CTL-CPM-C | CTL-SEQ | Decode Sub-sequence  | n/a | Low
+DISP | CTL-CPM-B | DSKY-DSP  | Write to Channel 10  | n/a | Low
+DVST | CTL-CPM-A | CTL-SEQ | Cause Divide staging by complimenting the next higher bit position.  Sequence: 0, 1, 3, 7, 6, 4.    | 5 | Low
+DOTP1 | CTL-SEQ | CTL-CPM-C | Do TP1 commands | n/a | Low
+DOTP4 | CTL-SEQ | CTL-CPM-C | Do TP4 commands | n/a | Low
+DOTP6 | CTL-SEQ | CTL-CPM-C | Do TP6 commands | n/a | Low
+DOTP7 | CTL-SEQ | CTL-CPM-C | Do TP7 commands | n/a | Low
+DOTP10 | CTL-SEQ | CTL-CPM-C | Do TP10 commands | n/a | Low
+DOTP12 | CTL-SEQ | CTL-CPM-C | Do TP12 commands | n/a | Low
+EQU3 | MEM-MBF | CTL-CPM-B | Instruction address = 3 | n/a | Low
+EQU4 | MEM-MBF | CTL-CPM-B | Instruction address = 4 | n/a | Low
+EQU6 | MEM-MBF | CTL-CPM-B | Instruction address = 6 | n/a | Low
+EQU17 | MEM-ADR | CTL-SEQ | Inst. address = 17 | n/a | Low
 EXAMNXT | MEM-ADR_S | MEM-ADR-MDE | Examine next key pressed | n/a | Low
 EXT | CTL-CPM-A, CTL-CPM-B | CTL-SEQ-SEQB | Set the extend bit. | 6 | Low
 EXTEND | CTL-SEQ-SEQB | CTL-CPM-C, CTL-CPM-A, CTL-SEQ | The state of the EXT bit. | n/a | Bit
@@ -40,24 +40,27 @@ GENRST | CTL-MON | All | General Reset | n/a | Low
 G1 | MEM-MBF | PROC-CRG-AREG | G reg bit 1 value | n/a | Bit
 G16 | MEM-MBF | PROC-CRG-AREG | G reg bit 16 value | n/a | Bit
 G2LS | CTL-CPM-A | PROC-CRG-LREG, MEM-MBF-GMB | Copy G16,15-4,1 into L16,12-1 and X15 | 7 | Low
-GETBP | CTL-TPG | MEM-ADR-ATS, MEM-ADR-CTL | Get Breakpoint Address  | n/a | High
-GMZ | MEM-MBF-GMB | CTL-SEQ-SEQA | G reg. is all zeros | n/a | High
+GETBP | CTL-TPG | MEM-ADR-ATS, MEM-ADR-CTL | Get Breakpoint Address  | n/a | Low
+GMZ | MEM-MBF-GMB | CTL-SEQ-SEQA | G reg. is all zeros | n/a | Low
 GP | MEM-EFM | MEM-PAR  | Generate Parity | n/a | Low
-GTR7 | MEM-ADR-CTL | CTL-CPM-B | Address is > 07 | n/a | High
-GTR1777 | MEM-ADR-CTL | CTL-CPM-B, MEM-EFM | Address is > 01777 | n/a | High
-INDC | CTL-CPM-B | DSKY-DSP | Write to channel 11 | n/a | High
+GTR7 | MEM-ADR-CTL | CTL-CPM-B | Address is > 07 | n/a | Low
+GTR1777 | MEM-ADR-CTL | CTL-CPM-B, MEM-EFM | Address is > 01777 | n/a | Low
+INDC | CTL-CPM-B | DSKY-DSP | Write to channel 11 | n/a | Low
 INHINT | CTL-CPM-B | MEM-INT | Execute INHINT command | n/a | Low
 INTR | CTL-CPM-C | CTL-SEQ | Perform Interrupt (RUPT) | n/a | Low
 IRQ | MEM-INT | CTL-CPM-C | Interrupt requested | n/a | Low
-ISBP | MEM-ADR-CTL | CTL-TPG | The address = memory switches | n/a | High
-ISRUPT | MEM-INT | CTL-TPG  | Is an interrupt pending? | n/a | High
-KB_STR | DSKY-KBD | MEM-INT | Key Strobe, data is latched | n/a | Pulse
-KBD1 | CTL-CPM-B | DSKY-KBD | Read Channel 15 | n/a | High
+ISBP | MEM-ADR-CTL | CTL-TPG | The address = memory switches | n/a | Low
+ISRUPT | MEM-INT | CTL-TPG  | Is an interrupt pending? | n/a | Low
+KB_STR | DSKY-KBD | MEM-INT | Key Strobe, data is latched | n/a | Low
+KBD1 | CTL-CPM-B | DSKY-KBD | Read Channel 15 | n/a | Low
 KRPT | CTL-CPM-A | MEM-INT | Reset the current RUPT priority (cell). | 8 | Low
+L1 | PROC-CRG-LREG | CTL-CPM-B | L register bit 1 value | n/a | Bit
+L2 | PROC-CRG-LREG | CTL-CPM-B | L register bit 2 value | n/a | Bit
 L15 | PROC-CRG-LREG | PROC-ALU | L register bit 15 value | n/a | Bit
 L16 | CTL-CPM-A | PROC-CRG-LREG  | Set bit 16 of L to one. | 9 | Low
 L2GD | CTL-CPM-A | MEM-MBF, PROC-CRG-LREG | Copy L1-14,16 directly (not through WL) into G2-15,16. Also set G1 bit if MCRO pulse is set. | 10 | Low
 MANDATA | MEM-ADR-MDE | MEM-EFM, MEM-MBF-GMB | 0 = AGC (normal ops), 1 = Manual Data | n/a | Low
+MCRO | CTL-CPM-B | MEM-MBF-MBL  | Part of the ZIP command. | n/a | Low
 MONEX | CTL-CPM-A | PROC-ALU  | Set bits 2-16 of X to ones, clear bit 1. | 11 | Low
 MOUT | Only used by DINC, not implemented. | N/A | Causes generation of one minus drive pulse. | n/a | Low
 NEACOF | CTL-CPM-A | PROC-ALU  | Permit end around carry after end of MP3. | 12 | Low
@@ -65,7 +68,7 @@ NEACON | CTL-CPM-A | PROC-ALU  | Inhibit end around carry until NEACOF. | 13 | L
 NISQ | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Set SNI bit. Next instruction to be loaded into SQ register.  Permits increments and interrupts. | 14 | Low
 PARALM | MEM-PAR | DSKY-DSP-IND | Parity Alarm | n/a | High
 PIFL | CTL-CPM-A | PROC-ALU  | Prevents writing into bit 1 of Y reg on a WYD pulse if bit 15 of L reg contains a 1.  Used  for DV instruction. | 15 | Low
-PINC | CTL-CPM-C | CTL-SEQ  | Execute PINC command  | n/a | High
+PINC | CTL-CPM-C | CTL-SEQ  | Execute PINC command  | n/a | Low
 PONEX | CTL-CPM-A | PROC-ALU  | Clear X register and set bit 1 of X to 1. | 16 | Low
 PSTGZ | CTL-SEQ-SEQA | CTL-CPM-C | PreStage is zero. | n/a | Low
 PTWOX | CTL-CPM-A | PROC-ALU | Clear X register and set bit 2 of X to 1. | 17 | Low
@@ -88,35 +91,36 @@ RG | CTL-CPM-A, CTL-CPM-B | MEM-MBF | Read G1-16 onto WL1-16. | 30 | Low
 RL | CTL-CPM-A | PROC-CRG-LREG | Read L1-14 to WL1-14 and L16 to WL15,16 | 31 | Low
 RLC | CTL-CPM-B | PROC-CRG-LREG | Read channel bus into L register  | n/a | High
 RL10BB | CTL-CPM-A | PROC-ALU  | Read B1-10 to WL1-10. Replaces c(S) by a 10 bit address. | 32 | Low
+RPRO | CTL-CPM-A | DSKY-KBD  | Read the PRO key from DSKY. | n/a | Low
 RPT | CTL-CPM-C | MEM-INT | Latch Interrupt Vector | n/a | Low
 RQ | CTL-CPM-A | PROC-CRG-QREG | Read Q1-16 to WL1-16 | 33 | Low
-RQC | CTL-CPM-B | PROC-CRG-QREG | Read Channel bus into Q register  | n/a | High
+RQC | CTL-CPM-B | PROC-CRG-QREG | Read Channel bus into Q register  | n/a | Low
 RRPA | CTL-CPM-A | MEM-INT | Read address of highest priority interrupt requested. | 34 | Low
-RSB | CTL-CPM-B | MEM-ADR-BNK | Read Channel 7 | n/a | High
+RSB | CTL-CPM-B | MEM-ADR-BNK | Read Channel 7 | n/a | Low
 RSC | CTL-CPM-A | CTL-CPM-B | Read central register defined by address in S reg. Bits 1-16 to WL1-16. | 35 | Low
 RSCT | CTL-CPM-A | MEM-CTR-CNT | Read address of highest priority counter request. | 36 | Low
-RSM3 | CTL-CPM-A | CTL-CPM-C | Subsequence RSM3 is active. (output to C only, not outside CPM) | n/a | High
+RSM3 | CTL-CPM-A | CTL-CPM-C | Subsequence RSM3 is active. (output to C only, not outside CPM) | n/a | Low
 RSTRT | CTL-CPM-A, CTL-CPM-C | PROC-ALU | Octal 04000 to WL's. Block 2 start address. | 37 | Low
 RSTSTG | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Reset the stage counter to zero. | 38 | Low
 RU | CTL-CPM-A | PROC-ALU | Read U1-16 to WL1-16 | 39 | Low
-runPINC | MEM-CTR-CNT | CTL-CPM-C | Run the PINC sub-seq. | n/a | High
+runPINC | MEM-CTR-CNT | CTL-CPM-C | Run the PINC sub-seq. | n/a | Low
 RUS | CTL-CPM-A | PROC-ALU  | Read U1-14 to WL1-14 & U15 to WL15,16 | 40 | Low
 RZ | CTL-CPM-A, CTL-CPM-B | PROC-CRG-ZREG | Read Z1-16 to WL1-16 | 41 | Low
 SBWG | CTL-CPM-C | MEM-EFM, MEM-MBF-MBL | Write G register to memory shifted. | n/a | Low
-SNI | CTL-SEQ | CTL-CPM-C, CTL-TPG | Set up for next instruction.   | n/a | High
-STBY | CTL-TPG | Various | Put AGC in standby by; disable display,  | n/a | High
+SNI | CTL-SEQ | CTL-CPM-C, CTL-TPG | Set up for next instruction.   | n/a | Low
+STBY | CTL-TPG | Various | Put AGC in standby by; disable display,  | n/a | Low
 ST1 | CTL-CPM-A | CTL-SEQ  | Set Stage 1 flip flop to 1 at next TP12. | 42 | Low
 ST2 | CTL-CPM-A, CTL-CPM-B | CTL-SEQ  | Set Stage 2 flip flop to 1 at next TP12. | 43 | Low
 STAGE | CTL-CPM-A | CTL-SEQ, CTL-CPM-C, CTL-SEQ | Execute next sub-instruction as defined by stage counter. | 44 | Low
-STG1 | CTL-SEQ | CTL-CPM-A | Stage bit 1 state | n/a | High
-STG2 | CTL-SEQ | CTL-CPM-A | Stage bit 2 state | n/a | High
-STG3 | CTL-SEQ | CTL-CPM-A | Stage bit 3 state | n/a | High
-SQ0 | CTL-SEQ | CTL-CPM-A | Sequence bit 0 state | n/a | High
-SQ1 | CTL-SEQ | CTL-CPM-A | Sequence bit 1 state | n/a | High
-SQ2 | CTL-SEQ | CTL-CPM-A | Sequence bit 2 state | n/a | High
-SQ3 | CTL-SEQ | CTL-CPM-A | Sequence bit 3 state | n/a | High
-SQ4 | CTL-SEQ | CTL-CPM-A | Sequence bit 4 state | n/a | High
-SQ5 | CTL-SEQ | CTL-CPM-A | Sequence bit 5 state | n/a | High
+STG1 | CTL-SEQ | CTL-CPM-A | Stage bit 1 state | n/a | Bit
+STG2 | CTL-SEQ | CTL-CPM-A | Stage bit 2 state | n/a | Bit
+STG3 | CTL-SEQ | CTL-CPM-A | Stage bit 3 state | n/a | Bit
+SQ0 | CTL-SEQ | CTL-CPM-A | Sequence bit 0 state | n/a | Bit
+SQ1 | CTL-SEQ | CTL-CPM-A | Sequence bit 1 state | n/a | Bit
+SQ2 | CTL-SEQ | CTL-CPM-A | Sequence bit 2 state | n/a | Bit
+SQ3 | CTL-SEQ | CTL-CPM-A | Sequence bit 3 state | n/a | Bit
+SQ4 | CTL-SEQ | CTL-CPM-A | Sequence bit 4 state | n/a | Bit
+SQ5 | CTL-SEQ | CTL-CPM-A | Sequence bit 5 state | n/a | Bit
 TL15 | CTL-CPM-A | CTL-SEQ  | Copy L15 into BR1. | 45 | Low
 TM3RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 3 asserted | n/a | Low
 TM4RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 4 asserted | n/a | Low
@@ -144,15 +148,15 @@ WEB | CTL-CPM-B | MEM-ADR-BNK | Write to Erasable Bank | n/a | Low
 WFB | CTL-CPM-B | MEM-ADR-BNK | Write to Fixed Bank | n/a | Low
 WG | CTL-CPM-A | MEM-MBF-SFT, CTL-CPM-B | Clear and write WL1-16 into G1-16 except for addresses 020-023 which causes editing. | 58 | Low
 WL | CTL-CPM-A | PROC-CRG-LREG | Clear and write WL1-16 into L1-16. | 59 | Low
-WLC | CTL-CPM-B | PROC-CRG-LREG | Write L register to channel bus | n/a | High
+WLC | CTL-CPM-B | PROC-CRG-LREG | Write L register to channel bus | n/a | Low
 WOVR | CTL-CPM-A | MEM-CTR-CTL | Test WL15,16 for positive overflow. If S contains 0025, increment counter 024.  If S contains 026, 027 or 030 then execute RUPT. | 60 | Low
-WPCTR | CTL-CPM-C | MEM-CTR-CNT | Increment counter | n/a | High
+WPCTR | CTL-CPM-C | MEM-CTR-CNT | Increment counter | n/a | Low
 WQ | CTL-CPM-A | PROC-CRG-QREG | Clear and write WL1-16 into Q1-16. | 61 | Low
-WQC | CTL-CPM-B | PROC-CRG-QREG  | Write to Q register to channel bus | n/a | High
+WQC | CTL-CPM-B | PROC-CRG-QREG  | Write to Q register to channel bus | n/a | Low
 WS | CTL-CPM-A | MEM-ADR-S, CTL-CPM-C | Clear and write WL1-12 into preS1-12. | 62 | Low
-WSB | CTL-CPM-B | MEM-ADR-BNK | Write to Channel 7 | n/a | High
+WSB | CTL-CPM-B | MEM-ADR-BNK | Write to Channel 7 | n/a | Low
 WSC | CTL-CPM-A | CTL-CPM-B | Clear and write into  central register specified by S register  | 63 | Low
-WST | CTL-CPM-C | MEM-ADR-S | Move preS data to S reg  | n/a | High
+WST | CTL-CPM-C | MEM-ADR-S | Move preS data to S reg  | n/a | Low
 WSQ | CTL-CPM-A, CTL-CPM-C | CTL-SEQ | Clear and write WL10-14,16 into SQ10-14,16 and copy extend flop flop into SQ15. | 64 | Low
 WY | CTL-CPM-A | PROC-ALU | Clear X, Y & CI. Write WL1-16 into Y1-16. | 65 | Low
 WY12 | CTL-CPM-A | PROC-ALU | Clear X, Y & CI. Write WL1-12 into Y1-12. | 66 | Low
