@@ -29,5 +29,5 @@ F17 | 1.28 | 0.78125
 
 System time is generated using a pair of counters fed by the 10 milli-second clock pulse.  The pair of counters that make up system time are named Time1 and Time2, the same as in Block I.  The Time1 counter is fed by the 10 mSec clock pulse.  This counter counts up to 163.84 seconds and the overflow feeds the Time2 counter which counts up to 30 days.  Thirty days was more than enough time for an Apollo mission to the moon. 
 
-There was also a more accurate timer introduced in Block II that consists of a pair of channel registers.  The more accurate timer consists of Channel 4 which is fed by the F5 3.2KHz clock pulse that counts up to 5.12 seconds.  The overflow of Channel 4 feeds Channel 3 which counts up to 23 hours.  
+There is also a more accurate timer introduced in Block II that consists of a pair of channel registers.  The more accurate timer consists of Channel 4 which is fed by the F5 3.2KHz clock pulse that counts up to 5.12 seconds.  The overflow of Channel 4 feeds Channel 3 which counts up to 23 hours.  
  
