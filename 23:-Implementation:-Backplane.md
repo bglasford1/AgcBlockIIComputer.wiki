@@ -37,7 +37,7 @@ Pin # | Purpose
 76 | MEM-INT: RUPT4 Switch (1)
 77 | MEM-INT: RUPT5 Switch (1)
 78 | MEM-PAR: PR_1-15 (1)
-79 | Spare (1)
+79 | CTL-MON: SA (1)
 80-81 | Unusable
 82-97 | MEM-MBF: G Monitor Bus (1-16)
 98-106 | MEM-ADR: Memory Switches (1-9)
