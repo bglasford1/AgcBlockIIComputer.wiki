@@ -130,7 +130,7 @@ DE # | A Digit | B Digit
 
 The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board and middle boards are solder boards.  The back board is a wire wrap board. The following are pictures of the front and back of the front board.
 
-![DSKY Front](DisplayFront5.jpg)
+![DSKY Front](DisplayFront4.jpg)
 
 ![DSKY Back](DisplayBack4.jpg)
 
@@ -142,9 +142,9 @@ This is the middle board.
 
 This is the DSKY chip board.
 
-![DSKY Chip Front](DskyChipFront3.jpg)
+![DSKY Chip Front](DskyChipFront4.jpg)
 
-![DSKY Chip Back](DskyChipBack3.jpg)
+![DSKY Chip Back](DskyChipBack4.jpg)
 
 The DSKY was initially tested using hand manipulated wires.  Then a more sophisticated way to test was developed using a Raspberry Pi.  This requires a simple board to convert the CMOS voltage level (3.3 volts) of the Raspberry Pi to the 5 volts required by the TTL chips.  The schematic for this board is in the DSKY schematics and the code is located under DSKY Test.  And here is the DSKY under test.
 
