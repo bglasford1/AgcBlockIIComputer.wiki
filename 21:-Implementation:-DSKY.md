@@ -136,7 +136,7 @@ The DSKY sub-system consists of three boards; the front board that is user facin
 
 This is the middle board.
 
-![DSKY Middle Front](DSKYMiddleFront1.jpg)
+![DSKY Middle Front](DskyMiddleFront1.jpg)
 
 ![DSKY Middle Back](DskyMiddleBack1.jpg)
 
