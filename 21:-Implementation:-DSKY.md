@@ -130,9 +130,9 @@ DE # | A Digit | B Digit
 
 The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board and middle boards are solder boards.  The back board is a wire wrap board. The following are pictures of the front and back of the front board.
 
-![DSKY Front](DisplayFront4.jpg)
+![DSKY Front](DskyFront4.jpg)
 
-![DSKY Back](DisplayBack4.jpg)
+![DSKY Back](DskyBack4.jpg)
 
 This is the middle board.
 
