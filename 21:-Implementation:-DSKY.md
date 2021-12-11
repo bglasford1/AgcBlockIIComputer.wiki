@@ -128,13 +128,13 @@ DE # | A Digit | B Digit
 5 | R1D2/R1D3 | R3D4/R3D5
 6 | R1D4/R1D5	
 
-The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board and middle boards are solder boards.  The back board is a wire wrap board. The following are pictures of the front and back of the front board.
+The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board is a solder board, the middle board is a mixture of solder and wire wrap and the back board is a wire wrap board. The following are pictures of the front and back of the front board.
 
 ![DSKY Front](DSKYFront4.jpg)
 
 ![DSKY Back](DskyBack4.jpg)
 
-This is the middle board.
+This is the middle transistor board.
 
 ![DSKY Transistor Front](DskyTransFront1.jpg)
 
