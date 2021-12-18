@@ -239,10 +239,10 @@ The boards are numbered to ease the decoding.  Board #1 is the front board with 
 Connector | From | To | Pins | Spares | Pin Range | Purpose
 -----|----|----|-----|-----|-----|-----
 J300 | Board #1 | Board #3 | 40 | 2 | 0-40 | Keyboard/Indicators/Sign Drivers
-J301 | Board #1 | Board #2 | 40 | 0 | 41-80 | LED Bank Digits/LED Digit Activate
-J302 | Board #1 | Board #2 | 10 | 1 | 81-90 | LED Digit Activate
-J303 | Board #2 | Board #3 | 16 | 0 | 100-115 | Transistor Drivers 
-J304 | Board #2 | Board #3 | 10 | 3 | 116-125 | Digit Enables
+J301 | Board #1 | Board #2 | 40 | 0 | 41-80 | LED Bank Digits/LED Digit Enable
+J302 | Board #1 | Board #2 | 10 | 1 | 81-90 | LED Digit Enable
+J303 | Board #2 | Board #3 | 16 | 0 | 100-115 | Data, Activates, Control 
+J304 | Board #2 | Board #3 | 10 | 5 | 116-125 | Activates
 
 
 Pin | Group | Signal
@@ -274,90 +274,88 @@ Pin | Group | Signal
 25 | Indicators | STBY
 26 | Indicators | Uplink Activity
 27 | Indicators | TEMP 
-28 | Indicators | VEL
-29 | Indicators | NO ATT
-30 | Indicators | ALT
-31 | Indicators | Gimbal Lock
-32 | Indicators | Tracker
-33 | Indicators | Prog
-34 | Spare
+28 | Spare
+29 | Indicators | VEL
+30 | Indicators | NO ATT
+31 | Indicators | ALT
+32 | Indicators | Gimbal Lock
+33 | Indicators | Tracker
+34 | Indicators | Prog
 35 | Sign Signals | +R3S
 36 | Sign Signals | -R3S
 37 | Sign Signals | +R2S
 38 | Sign Signals | -R2S
 39 | Sign Signals | +R1S
 40 | Sign Signals | -R1S
-41 | LED Bank Digits | BAH1
-42 | LED Bank Digits | BAH2
-43 | LED Bank Digits | BAH3
-44 | LED Bank Digits | BAH4
-45 | LED Bank Digits | BAH5
-46 | LED Bank Digits | BAH6
-47 | LED Bank Digits | BAH7
-48 | LED Bank Digits | BAL1
-49 | LED Bank Digits | BAL2
-50 | LED Bank Digits | BAL3
-51 | LED Bank Digits | BAL4
-52 | LED Bank Digits | BAL5
-53 | LED Bank Digits | BAL6
-54 | LED Bank Digits | BAL7
-55 | LED Bank Digits | BBH1
-56 | LED Bank Digits | BBH2
-57 | LED Bank Digits | BBH3
-58 | LED Bank Digits | BBH4
-59 | LED Bank Digits | BBH5
-60 | LED Bank Digits | BBH6
-61 | LED Bank Digits | BBH7
-62 | LED Bank Digits | BBL1
-63 | LED Bank Digits | BBL2
-64 | LED Bank Digits | BBL3
-65 | LED Bank Digits | BBL4
-66 | LED Bank Digits | BBL5
-67 | LED Bank Digits | BBL6
-68 | LED Bank Digits | BBL7
-69 | LED Digit Activate | DDA1
-70 | LED Digit Activate | DDA11
-71 | LED Digit Activate | DDA2
-72 | LED Digit Activate | DDA12
-73 | LED Digit Activate | DDA3
-74 | LED Digit Activate | DDA13
-75 | LED Digit Activate | DDA14
-76 | LED Digit Activate | DDA5
-77 | LED Digit Activate | DDA15
-78 | LED Digit Activate | DDA6
-79 | LED Digit Activate | DDA16
-80 | LED Digit Activate | DDB1
-81 | LED Digit Activate | DDB11
-82 | LED Digit Activate | DDB2
-83 | LED Digit Activate | DDB12
-84 | LED Digit Activate | DDB3
-85 | LED Digit Activate | DDB13
-86 | LED Digit Activate | DDB4
-87 | LED Digit Activate | DDB14
-88 | LED Digit Activate | DDB5
-89 | LED Digit Activate | DDB15
+41 | LED Bank Digits | S46
+42 | LED Bank Digits | S47
+43 | LED Bank Digits | S41
+44 | LED Bank Digits | S42
+45 | LED Bank Digits | S45
+46 | LED Bank Digits | S44
+47 | LED Bank Digits | S43
+48 | LED Bank Digits | S32
+49 | LED Bank Digits | S31
+50 | LED Bank Digits | S36
+51 | LED Bank Digits | S33
+52 | LED Bank Digits | S37
+53 | LED Bank Digits | S34
+54 | LED Bank Digits | S35
+55 | LED Bank Digits | S26
+56 | LED Bank Digits | S27
+57 | LED Bank Digits | S21
+58 | LED Bank Digits | S22
+59 | LED Bank Digits | S25
+60 | LED Bank Digits | S24
+61 | LED Bank Digits | S23
+62 | LED Bank Digits | S12
+63 | LED Bank Digits | S11
+64 | LED Bank Digits | S16
+65 | LED Bank Digits | S13
+66 | LED Bank Digits | S17
+67 | LED Bank Digits | S14
+68 | LED Bank Digits | S15
+69 | LED Digit Enable | EN45
+70 | LED Digit Enable | EN35
+71 | LED Digit Enable | EN46
+72 | LED Digit Enable | EN36
+73 | LED Digit Enable | EN47
+74 | LED Digit Enable | EN37
+75 | LED Digit Enable | EN48
+76 | LED Digit Enable | EN11
+77 | LED Digit Enable | EN21
+78 | LED Digit Enable | EN12
+79 | LED Digit Enable | EN22
+80 | LED Digit Enable | EN13
+81 | LED Digit Enable | EN23
+82 | LED Digit Enable | EN14
+83 | LED Digit Enable | EN24
+84 | LED Digit Enable | EN15
+85 | LED Digit Enable | EN25
+86 | LED Digit Enable | ENN16
+87 | LED Digit Enable | EN26
+88 | LED Digit Enable | EN17
+89 | LED Digit Enable | EN27
 90 | Spare
-100 | Transistor Driver | OUTA1
-101 | Transistor Driver | OUTA2
-102 | Transistor Driver | OUTA3
-103 | Transistor Driver | OUTA4
-104 | Transistor Driver | OUTA5
-105 | Transistor Driver | OUTA6
-106 | Transistor Driver | OUTA7
-107 | Transistor Driver | OUTA8
-108 | Transistor Driver | OUTB1
-109 | Transistor Driver | OUTB2
-110 | Transistor Driver | OUTB3
-111 | Transistor Driver | OUTB4
-112 | Transistor Driver | OUTB5
-113 | Transistor Driver | OUTB6
-114 | Transistor Driver | OUTB7
-115 | Transistor Driver | OUTB8
-116 | Digital Enable | DE1
-117 | Digital Enable | DE2
-118 | Digital Enable | DE3
-119 | Digital Enable | DE4
-120 | Digital Enable | DE5
-121 | Digital Enable | DE6
-122 | Digital Enable | FLASH
-123-125 | Spare
+100 | Driver Data | OUT0
+101 | Driver Data | OUT1
+102 | Driver Data | OUT2
+103 | Driver Data | OUT3
+104 | Driver Data | OUT4
+105 | Driver Data | OUT5
+106 | Driver Data | OUT6
+107 | Driver Data | OUT7
+108 | Driver Control | STBY
+109 | Driver Control | OUTDAT
+110 | Activate | DE1
+111 | Activate | DE2
+112 | Activate | DE3
+113 | Activate | DE4
+114 | Activate | DE5
+115 | Activate | DE6
+116 | Activate | DE7
+117 | Activate | DE8
+118 | Activate | DE9
+119 | Activate | DE10
+120 | Activate | DE11
+121-125 | Spare
