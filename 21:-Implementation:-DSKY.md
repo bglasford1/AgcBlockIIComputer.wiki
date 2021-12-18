@@ -117,16 +117,44 @@ Num | AGC | 138 Chip# | 138 Output | Bus# | 148 Chip# | 148 Input | Hex
 5 | 11110 | 3 | Y6 | L5 | 0 | I5 | 0101
 9 | 11111 | 3 | Y7 | L9 | 1 | I1 | 1001
 
-Now that the data is decoded, each value pairs are stored in an 8-bit register.  There are 11 registers to store the 21 values.  To display the values, a timing pulse is generated that loops through the registers two at a time decoding the high and low value to 7-segment LED values that are presented to the actual LEDs on buses via transistors.  The address value of each register is used to power the common anode of the appropriate LEDs.  The digit enable numbers and their register activation are shown in the table below.
+Now that the data is decoded, each of the value pairs are stored in an 8-bit register.  There are 11 registers to store the 21 values.  To display the values, a timing pulse is generated that loops through the registers one at a time, feeding the values into 4 LED driver chips.  I originally tried to squeeze the logic into three random access ICM7228 chips.  The logic proved too complex.  Upon reflection, I decided it would be much easier to use the natural address values of the relay words which would require a fourth chip.  During the pandemic these chips fell into the category of  “out of stock and no estimate of availability”.  The only chips that were available were older, obsolete serial access ICM7218 chips.  The downside of these serial chips is that the display digit values need to be stored external to the chip.  This is because each time a value changes, all the values need to be re-written serially.  
 
-DE # | A Digit | B Digit 
------|-----|-----
-1 | MD1/MD2 | R2D1/R2D2
-2 | VD1/VD2 | R2D3/R2D4
-3 | ND1/ND2 | R2D5/R3D1
-4 | R1D1 | R3D2/R3D3
-5 | R1D2/R1D3 | R3D4/R3D5
-6 | R1D4/R1D5	
+The digit enable numbers and their chip assignments are shown in the table below.  Note that some addresses are not used, but are required given the serial nature of the chips.
+
+RLYWD | Digit | Chip # | Enable #
+-----|-----|:-:|:-:
+0 | n/a | 2 | 28
+0 | n/a | 1 | 18
+1 | R3D5 | 2 | 27
+1 | R3D4 | 1 | 17
+2 | R3D3 | 2 | 26
+2 | R3D2 | 1 | 16
+3 | R3D1 | 2 | 25
+3 | R2D5 | 1 | 15
+4 | R2D4 | 2 | 24
+4 | R2D3 | 1 | 14
+5 | R2D2 | 2 | 23
+5 | R2D1 | 1 | 13
+6 | R1D5 | 2 | 22
+6 | R1D4 | 1 | 12
+7 | R1D3 | 2 | 21
+7 | R1D2 | 1 | 11
+8 | R1D1 | 4 | 48
+8 | n/a | 3 | 38
+9 | Noun2 | 4 | 47
+9 | Noun1 | 3 | 37
+10 | Verb2 | 4 | 46
+10 | Verb1 | 3 | 36
+11 | Prog2 | 4 | 45
+11 | Prog1 | 3 | 35
+12 | n/a | 4 | 44
+12 | n/a | 3 | 34
+13 | n/a | 4 | 43
+13 | n/a | 3 | 33
+14 | n/a | 4 | 42
+14 | n/a | 3 | 32
+15 | n/a | 4 | 41
+15 | n/a | 3 | 31	
 
 The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board is a solder board, the middle board is a mixture of solder and wire wrap and the back board is a wire wrap board. The following are pictures of the front and back of the front board.
 
