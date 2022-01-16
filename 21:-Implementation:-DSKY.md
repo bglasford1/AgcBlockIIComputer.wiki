@@ -176,6 +176,6 @@ This is the DSKY chip board.
 
 The DSKY was initially tested using hand manipulated wires.  Then a more sophisticated way to test was developed using a Raspberry Pi.  This requires a simple board to convert the CMOS voltage level (3.3 volts) of the Raspberry Pi to the 5 volts required by the TTL chips.  The schematic for this board is in the DSKY schematics and the code is located under DSKY Test.
 
-![DSKY Test Setup](DskyTestSetup.jpg)
+![DSKY Test Setup](DskyTestSetup2.jpg)
 
 ![DSKY Test](DSKYUnderTest.jpg)
