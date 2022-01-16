@@ -164,9 +164,9 @@ The DSKY sub-system consists of three boards; the front board that is user facin
 
 This is the middle transistor board.
 
-![DSKY Transistor Front](DskyTransFront1.jpg)
+![DSKY Middle Front](DskyMiddleFront2.jpg)
 
-![DSKY Transistor Back](DskyTransBack1.jpg)
+![DSKY Middle Back](DskyMiddleBack2.jpg)
 
 This is the DSKY chip board.
 
