@@ -171,17 +171,19 @@ State | Digit
 
 The OUTDAT pulse is as fast as 1 MHz which is much faster than the 2 Khz cycle timer to update the display and they are out of sync.  To get them in sync one flip flop is used to capture the pulse.  A second flip flop is then used to sync the signal.  This is then used to start the counter and avoid a spurious write pulse.  There are also two flip flops to represent the 5th bit of the counter.  The first one captures the TC signal from the counter chip.  The TC is set when all four bits are one.  The next flip flop is set up as a toggle and toggles the next cycle, thereby changing to a one state when the counter goes to all zeros.  
 
+The DSKY consists of three boards.  The front board is a solder board containing the astronaut facing keyboard, display and indicator lights.  The middle board and back board are wire wrap boards.  The middle board contains the four LED driver chips and the logic to drive the required data pulses.  The back board is the majority of the logic.
+
 ![DSKY Front](DSKYFront4.jpg)
 
 ![DSKY Back](DskyBack4.jpg)
 
-This is the middle transistor board.
+This is the middle board.
 
 ![DSKY Middle Front](DskyMiddleFront2.jpg)
 
 ![DSKY Middle Back](DskyMiddleBack2.jpg)
 
-This is the DSKY chip board.
+This is the back board.
 
 ![DSKY Chip Front](DskyChipFront4.jpg)
 
