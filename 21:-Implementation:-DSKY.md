@@ -158,6 +158,19 @@ RLYWD | Digit | Chip # | Enable #
 
 The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board is a solder board, the middle board is a mixture of solder and wire wrap and the back board is a wire wrap board. The following are pictures of the front and back of the front board.
 
+These LED driver chips require 17 pulses to load them.  The first write pulse sets the mode.  Since this is the same value for each chip, one pulse will be applied to all four chips.  The next 8 pulses set the first two chips data values and the following 8 pulses set the second two chips data values.  This logic requires a 5-bit counter.  Since there are many 4-bit counters, I chose to add a flip flop to be the fifth counter bit.  Since not all the states are required and to take advantage of a single 4 to 16 bit decoder chip, I use the following states.
+
+State | Digit
+-----|-----
+11110 | Start State	
+11111 | Sent Mode
+00000 | First Data Value
+... | ...
+01111 | Last Data Value	
+10000 | Stop Counting
+
+The OUTDAT pulse is as fast as 1 MHz which is much faster than the 2 Khz cycle timer to update the display and they are out of sync.  To get them in sync one flip flop is used to capture the pulse.  A second flip flop is then used to sync the signal.  This is then used to start the counter and avoid a spurious write pulse.  There are also two flip flops to represent the 5th bit of the counter.  The first one captures the TC signal from the counter chip.  The TC is set when all four bits are one.  The next flip flop is set up as a toggle and toggles the next cycle, thereby changing to a one state when the counter goes to all zeros.  
+
 ![DSKY Front](DSKYFront4.jpg)
 
 ![DSKY Back](DskyBack4.jpg)
