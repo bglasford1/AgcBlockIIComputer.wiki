@@ -242,7 +242,7 @@ J300 | Board #1 | Board #3 | 40 | 2 | 0-40 | Keyboard/Indicators/Sign Drivers
 J301 | Board #1 | Board #2 | 40 | 0 | 41-80 | LED Bank Digits/LED Digit Enable
 J302 | Board #1 | Board #2 | 10 | 1 | 81-90 | LED Digit Enable
 J303 | Board #2 | Board #3 | 16 | 0 | 100-115 | Data, Activates, Control 
-J304 | Board #2 | Board #3 | 10 | 5 | 116-125 | Activates
+J304 | Board #2 | Board #3 | 10 | 4 | 116-125 | Activates
 
 
 Pin | Group | Signal
@@ -358,4 +358,5 @@ Pin | Group | Signal
 118 | Activate | DE9
 119 | Activate | DE10
 120 | Activate | DE11
-121-125 | Spare
+121 | Activate | IND6
+122-125 | Spare
