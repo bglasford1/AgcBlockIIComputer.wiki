@@ -10,8 +10,8 @@ Back Board: This is the most complicated board.
 
 Combined Test:  There are three sections to test: keyboard input, indicator output and display output.  All three are tested using the Raspberry Pi as this configuration has a 26 pin configuration.  One program is used to execute all the various tests.
 
-Keyboard Input:  Set program to read input and press buttons.  Verify program code.
+* Keyboard Input:  Set program to read input and press buttons.  Verify program code.
 
-Indicator Output: Run program to test indicators.  Verify each indicator lights.
+* Indicator Output: Run program to test indicators.  Verify each indicator lights.
 
-Display Output: Run display test and then operational test.  Verify display patterns.
+* Display Output: Run display test and then operational test.  Verify display patterns.
