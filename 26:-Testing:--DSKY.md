@@ -15,3 +15,11 @@ Combined Test:  There are three sections to test: keyboard input, indicator outp
 * Indicator Output: Run program to test indicators.  Verify each indicator lights.
 
 * Display Output: Run display test and then operational test.  Verify display patterns.
+
+The DSKY was initially tested using hand manipulated wires.  Then a more sophisticated way to test was developed using both a Raspberry Pi and Arduino.  The Raspberry Pi requires a simple board to convert the CMOS voltage level (3.3 volts) of the Raspberry Pi to the 5 volts required by the TTL chips.  The schematic for this board is in the DSKY schematics and the code is located under DSKY Test.
+
+![DSKY Test Setup 1](DskyTestSetup.jpg)
+
+![DSKY Test Setup 2](DskyTestSetup2.jpg)
+
+![DSKY Test](DSKYUnderTest.jpg)
