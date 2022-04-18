@@ -6,15 +6,13 @@ There are a number of state changes that are numbered and listed below.  Note th
 
 From State | To State | Number | Equation
 ----|----|----|----
-STBY | PWRON | TPG_0 | RESET * (FCLK + F17)
-PWRON | TP1 | TPG_1 | FCLK + F13
-TP12 | TP1 | TPG_2 | RUN + (SNI * INST)
-TP12 | STBY | TPG_3 | SNI + PROG 
-TP12 | SRLSE | TPG_4 | BPEN * ISBP
-TP12 | SRLSE | TPG_5 | CBPEN * PINC
-TP12 | SRLSE | TPG_6 | IBPEN * ISRUPT
-SRLSE | WAIT | TPG_7 | !STEP
-WAIT | TP1 | TPG_8 | STEP + RUN
+STBY | PWRON | TPG_0 | !RESET * (!FCLK + F17)
+PWRON | TP1 | TPG_1 | !FCLK + F13
+TP12 | TP1 | TPG_2 | (RUN * !BPHIT) + (!SNI * INST)
+TP12 | STBY | TPG_3 | SNI + SA 
+TP12 | SRLSE | TPG_4 | BPHIT = (BPEN * ISBP) + (IBPEN * ISRUPT) + (CBPEN * PINC)
+SRLSE | WAIT | TPG_5 | !STEP
+WAIT | TP1 | TPG_6 | STEP + RUN
 
 The logic driving this implementation depends heavily on the 74LS161 counter chip.  There are two inputs that drive the logic.  The first one is the PE or NPE pin.  When set low, data is loaded from D0-D3.  This data sets the next state to TP1.  When NPE is set high, the logic is controlled by the CET pin.  The CET pin, when set low operations are put on hold.  When high, the chip counts once per clock pulse.  The following table shows each state and what these pins need to be to move to the next state.
 	
