@@ -66,13 +66,13 @@ Address Range | ID | 12 | 11 | 10 | 9 | Decode
 
 These address ranges activate bus drivers, therefore the output signal should be low to activate.  The following equations are used to determine which bus driver to activate.  
 
-> A = (12 + 11) + (9 + 10)
+> A = (!12 + !11) + !(9 + 10)
 
-> B = (12 + 11) + 10 + 9
+> B = (!12 + !11) + 10 + 9
 
-> C = 12 + 11 
+> C = !12 + 11 
 
-> D = 12 + 11
+> D = 12 + !11
 
 > E = 12 + 11
 
