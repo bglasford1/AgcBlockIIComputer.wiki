@@ -100,6 +100,12 @@ Control Switches:
 
 > Step Instruction - A momentary switch that steps one sub-sequence or instruction.
 
+> Breakpoint Enabled – A momentary switch that enables the breakpoint identified by the data input switches.
+
+> Counter Breakpoint Enabled – A momentary switch that enables the counter breakpoint, stopping the running system at a PINC instruction.
+
+> Interrupt Breakpoint Enabled – A momentary switch that enables the interrupt breakpoint, stopping the running system when an interrupt fires.
+
 Processing Switches:
 
 > RUPT3 – A momentary switch that simulates TIME3 overflow.
