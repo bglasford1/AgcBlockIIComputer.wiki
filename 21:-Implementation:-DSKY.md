@@ -60,8 +60,8 @@ According to Ron's website, it is unclear how to blank the sign LEDs.  There is 
 
 The relay words and the digits each one drives is listed below.  
   
-RLYWD | DSPC | DSPH | DSPL
------|-----|-----|-----
+RLYWD | # | DSPC | DSPH | DSPL
+-----|-----|-----|-----|----
 1011 | 11 | n/a | Prog1 | Prog2
 1010 | 10 | Flash | Verb1 | Verb2
 1001 | 9 | n/a | Noun1 | Noun2
