@@ -1,4 +1,4 @@
-The DSKY is tested one board at a time and then a combination of boards.  
+**DSKY** The DSKY is tested one board at a time and then a combination of boards.  
 
 Front Board:  This test involves applying appropriate voltage to pins to light each LED segment and indicator.  The keyboard is tested using a voltage meter.
 
