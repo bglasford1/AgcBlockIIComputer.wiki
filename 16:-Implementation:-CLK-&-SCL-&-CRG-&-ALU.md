@@ -100,9 +100,9 @@ Equation 0 is implemented separately due to the fact that the A value is contain
 
 Equation | S3 | S2 | S1 | S0 | Function
 -----|:-:|:-:|:-:|:-:|----- 
-1 | 0 | 1 | 0 | 1 | B = C
+1 | 0 | 1 | 0 | 1 | !B = C
 2 | 1 | 0 | 1 | 0 | B
-3 | 0 | 0 | 1 | 0 | B + U
+3 | 0 | 0 | 1 | 0 | !B + U
 4 | 0 | 0 | 0 | 1 | B + U
 5 | 1 | 1 | 1 | 1 | U
 
