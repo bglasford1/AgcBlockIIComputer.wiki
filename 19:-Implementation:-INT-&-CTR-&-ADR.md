@@ -88,4 +88,5 @@ C (16) | 0 | FB5 | FB4 | FB3 | FB2 | FB1
 C (16) | 1 | 0 | 0 | FB3 | FB2 | FB1
 
 The bit equations for D & E are the same for all bits except bit 11.  Bit 11 should be set to E.  If D is set then E is 0.  
+
 The bit equations for C are complicated depending if the super-bit is set.  If the super-bit is set then bits 14 and 15 are zeroed.  Bits 11-13 are always the F-Bank bits 1-3.  Bit 16 is simply the super-bit value.  Bits 14 and 15 have the same logic.  If super-bit = 0 then use FB4/5 else use 0.  
