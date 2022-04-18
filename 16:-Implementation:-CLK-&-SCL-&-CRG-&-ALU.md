@@ -4,10 +4,10 @@ At the heart of the Clock module is a 4 MHz crystal that is divided into four no
 The two clock signals are generated using two J-K flip-flops.  The following table shows the states of the two flip-flops and their meaning.  The first flip-flop (FFA) has its J & K inputs tied high, putting that flip-flop into a toggle mode.  The Q output of the first flip-flop feeds the J/K input of the second flip-flop (FFB). This puts the second flip-flop into a hold/toggle mode.  The Q and !Q outputs of both flip-flops are ANDed together as follows.
 
 FFA Q | FFA !Q | FFB Q | FFB !Q | Signal
-----|-----|-----|-----|-----
-  | X |   | X | CLK1	
+--|---|---|---|-----
+. | X |   | X | CLK1	
 X |   |   | X | CLK2	
-  | X | X |   | CLK3	
+. | X | X |   | CLK3	
 X |   | X |   | CLK4	
   
 ------
