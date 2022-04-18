@@ -119,7 +119,7 @@ Pin | Signal | Full Name
 5 | KBD1 | Read from Channel 15 (Keyboard)
 6 | DISP | Write to Channel 10 (Display)
 7 | INDC | Write to Channel 11 (Indicators)
-8 | PROG | Standby Allowed (PRO Key)
+8 | Spare | 
 9 | RPRO | Read PRO Key
 10 | CLK3 | Clock 3 Pulse
 11-16 | Spare
