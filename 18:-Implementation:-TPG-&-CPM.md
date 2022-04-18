@@ -114,6 +114,7 @@ TP11 | assert WTS, WPCTR.  If sub-sequence = RSM3 then assert CLRP
 TP12 | (see TP12 below)
 
 TP12:
+
 	if SNI register bit is 1 then 
 
 		if IRQ asserted then assert INTR, RPT, INHINT
