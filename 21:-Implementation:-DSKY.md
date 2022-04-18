@@ -121,44 +121,42 @@ Num | AGC | 138 Chip# | 138 Output | Bus# | 148 Chip# | 148 Input | Hex
 
 Now that the data is decoded, each of the value pairs are stored in an 8-bit register.  There are 11 registers to store the 21 values.  To display the values, a timing pulse is generated that loops through the registers one at a time, feeding the values into 4 LED driver chips.  I originally tried to squeeze the logic into three random access ICM7228 chips.  The logic proved too complex.  Upon reflection, I decided it would be much easier to use the natural address values of the relay words which would require a fourth chip.  During the pandemic these chips fell into the category of  “out of stock and no estimate of availability”.  The only chips that were available were older, obsolete serial access ICM7218 chips.  The downside of these serial chips is that the display digit values need to be stored external to the chip.  This is because each time a value changes, all the values need to be re-written serially.  
 
-The digit enable numbers and their chip assignments are shown in the table below.  Note that some addresses are not used, but are required given the serial nature of the chips.
+The digit enable numbers and their chip assignments are shown in the table below.  Note that some addresses are not used, but are required given the serial nature of the chips.  Also note that the values need to go into the chip in reverse.  The DE column shows the reverse numbering, i.e. the numbering from the Display Control 154 chip.
 
-RLYWD | Digit | Chip # | Enable #
------|-----|:-:|:-:
-0 | n/a | 2 | 28
-0 | n/a | 1 | 18
-1 | R3D5 | 2 | 27
-1 | R3D4 | 1 | 17
-2 | R3D3 | 2 | 26
-2 | R3D2 | 1 | 16
-3 | R3D1 | 2 | 25
-3 | R2D5 | 1 | 15
-4 | R2D4 | 2 | 24
-4 | R2D3 | 1 | 14
-5 | R2D2 | 2 | 23
-5 | R2D1 | 1 | 13
-6 | R1D5 | 2 | 22
-6 | R1D4 | 1 | 12
-7 | R1D3 | 2 | 21
-7 | R1D2 | 1 | 11
-8 | R1D1 | 4 | 48
-8 | n/a | 3 | 38
-9 | Noun2 | 4 | 47
-9 | Noun1 | 3 | 37
-10 | Verb2 | 4 | 46
-10 | Verb1 | 3 | 36
-11 | Prog2 | 4 | 45
-11 | Prog1 | 3 | 35
-12 | n/a | 4 | 44
-12 | n/a | 3 | 34
-13 | n/a | 4 | 43
-13 | n/a | 3 | 33
-14 | n/a | 4 | 42
-14 | n/a | 3 | 32
-15 | n/a | 4 | 41
-15 | n/a | 3 | 31	
-
-The DSKY sub-system consists of three boards; the front board that is user facing and contains the keyboard, display and indicators, the middle board that contains the transistors that drive the display and the back board that contains most of the chips.  The front board is a solder board, the middle board is a mixture of solder and wire wrap and the back board is a wire wrap board. The following are pictures of the front and back of the front board.
+RLYWD | Digit | Chip # | Enable # | DE
+-----|-----|:-:|:-:|----
+0 | n/a | 2 | 28 | 7
+0 | n/a | 1 | 18 | 7
+1 | R3D5 | 2 | 27 | 6
+1 | R3D4 | 1 | 17 | 6
+2 | R3D3 | 2 | 26 | 5
+2 | R3D2 | 1 | 16 | 5
+3 | R3D1 | 2 | 25 | 4
+3 | R2D5 | 1 | 15 | 4
+4 | R2D4 | 2 | 24 | 3
+4 | R2D3 | 1 | 14 | 3
+5 | R2D2 | 2 | 23 | 2
+5 | R2D1 | 1 | 13 | 2
+6 | R1D5 | 2 | 22 | 1
+6 | R1D4 | 1 | 12 | 1
+7 | R1D3 | 2 | 21 | 0
+7 | R1D2 | 1 | 11 | 0
+8 | R1D1 | 4 | 48 | 15
+8 | n/a | 3 | 38 | 15
+9 | Noun2 | 4 | 47 | 14
+9 | Noun1 | 3 | 37 | 14
+10 | Verb2 | 4 | 46 | 13
+10 | Verb1 | 3 | 36 | 13
+11 | Prog2 | 4 | 45 | 12
+11 | Prog1 | 3 | 35 | 12
+12 | n/a | 4 | 44 | 11
+12 | n/a | 3 | 34 | 11
+13 | n/a | 4 | 43 | 10
+13 | n/a | 3 | 33 | 10
+14 | n/a | 4 | 42 | 9
+14 | n/a | 3 | 32 | 9
+15 | n/a | 4 | 41 | 8
+15 | n/a | 3 | 31 | 8	
 
 These LED driver chips require 17 pulses to load them.  The first write pulse sets the mode.  Since this is the same value for each chip, one pulse will be applied to all four chips.  The next 8 pulses set the first two chips data values and the following 8 pulses set the second two chips data values.  This logic requires a 5-bit counter.  Since there are many 4-bit counters, I chose to add a flip flop to be the fifth counter bit.  Since not all the states are required and to take advantage of a single 4 to 16 bit decoder chip, I use the following states.
 
