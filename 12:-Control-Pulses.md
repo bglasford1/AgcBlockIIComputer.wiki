@@ -8,8 +8,8 @@ A2X | CTL-CPM-A | PROC-CRG-AREG, PROC-ALU | Copy A1-16 into X1-16 by private lin
 B15X | CTL-CPM-A | PROC-ALU  | Set bit 15 of X to 1 | 2 | Low
 BR1 | CTL-SEQ | CTL-CPM-A | BR1 state  | n/a | Low
 BR2 | CTL-SEQ | CTL-CPM-A | BR2 state  | n/a | Low
-CLXC | CTL-CPM-A | PROC-ALU  | Clear X register if BR1=0. Used in Divide. | 4 | Low
 CI | CTL-CPM-A  | PROC-ALU  | Set carry in bit into CI register. Adds 1 to adder value. | 3 | Low
+CLXC | CTL-CPM-A | PROC-ALU  | Clear X register if BR1=0. Used in Divide. | 4 | Low
 CLISQ | CTL-CPM-C | CTL-SEQ | Clear the SNI bit | n/a | Low
 CLK1 | CTL-CLK | All | 1 MHz Clock  | n/a | Pulse
 CLK2 | CTL-CLK | All | 1 MHz Clock | n/a | Pulse
@@ -89,9 +89,9 @@ RELINT | CTL-CPM-B | MEM-INT | Execute RELINT command. | n/a | Low
 RFB | CTL-CPM-B | MEM-ADR-BNK | Read fixed bank reg | n/a | Low
 RG | CTL-CPM-A, CTL-CPM-B | MEM-MBF | Read G1-16 onto WL1-16. | 30 | Low
 RL | CTL-CPM-A | PROC-CRG-LREG | Read L1-14 to WL1-14 and L16 to WL15,16 | 31 | Low
-RLC | CTL-CPM-B | PROC-CRG-LREG | Read channel bus into L register  | n/a | High
+RLC | CTL-CPM-B | PROC-CRG-LREG | Read channel bus into L register  | n/a | Low
 RL10BB | CTL-CPM-A | PROC-ALU  | Read B1-10 to WL1-10. Replaces c(S) by a 10 bit address. | 32 | Low
-RPRO | CTL-CPM-A | DSKY-KBD  | Read the PRO key from DSKY. | n/a | Low
+RPRO | CTL-CPM-A | DSKY-KBD  | Read the PRO key from DSKY. | n/a | High
 RPT | CTL-CPM-C | MEM-INT | Latch Interrupt Vector | n/a | Low
 RQ | CTL-CPM-A | PROC-CRG-QREG | Read Q1-16 to WL1-16 | 33 | Low
 RQC | CTL-CPM-B | PROC-CRG-QREG | Read Channel bus into Q register  | n/a | Low
