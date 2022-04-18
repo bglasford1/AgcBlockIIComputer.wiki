@@ -4,9 +4,9 @@ The determination of the four specific G register values results are straight fo
 
 Bit | W20 | W21 | Equation
 ---|:-:|:-:|---
-14 | B15 | B16 | (W21 * B16) + (W20 * B15)
+14 | B15 | B16 | (!W21 * B16) + (!W20 * B15)
 15 | 1 | 0 | W21
-16 | 0 | B16 | (W21 * B16)
+16 | 0 | B16 | (!W21 * B16)
 
 -----
 
