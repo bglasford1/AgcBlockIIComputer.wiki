@@ -44,10 +44,10 @@ Pin # | Purpose
 107-108 | Unusable
 109-115 | MEM-ADR: Memory Switches (10-16)
 116 | CTL-MON: BPEN (1)
-117 | CTL-CLK: Clock Control: 1 MHz
-118 | CTL-CLK: Clock Control: Slow
+117 | CTL-CLK: Clock Control: 1 MHz / Slow (1)
+118 | CTL-TPG: IBPEN (1)
 119 | CTL-CLK: CLK1 (1)
-120 | CTL-SCL: CLK2 (1)
+120 | CTL-TPG: CBPEN (1)
 121 | CTL-MON: RUN – Exec. Mode (Run/Step) (1)
 122 | CTL-MON: INST – Exec. Control (Instruction/Sequence) (1)
 123 | CTL-MON: FLCK – Clock Mode (Run/Step) (1)
