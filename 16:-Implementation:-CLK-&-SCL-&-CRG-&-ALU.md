@@ -86,7 +86,7 @@ The U and B registers feed four 4-bit ALU chips that can perform a number of com
 
 		else WB = B				: 1
 
-    if RB then WB = B			: 2
+    if RB then WB = B				: 2
 
     if RU then
 
