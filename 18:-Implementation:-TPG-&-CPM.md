@@ -46,9 +46,9 @@ WAIT | 1 1 1 1 | 0 0 1 0 | xxxxxxxx1 | 0 | x | Goto TP1
 
 The equations that need to be implemented to drive the NPE and CET pins is as follows.  Note that the equations derive the negative because the zeros are the simplest to implement.
 
-> NPE = (WAIT * TPG_8) + (TP12 * TPG_3) + (TP12 * TPG_2 * (TPG_4 + TPG_5 + TPG_6))
+> NPE = (WAIT * TPG_6) + (TP12 * TPG_3) + (TP12 * TPG_2 * (!TPG_3 + !TPG_4))
 
-> CET = (STBY * TPG_0) + (PWON * TPG_1) + (SRLSE * TPG_7) + (WAIT * TPG_8)
+> CET = (STBY * !TPG_0) + (PWON * !TPG_1) + (SRLSE * !TPG_5) + (WAIT * !TPG_6)
 
 ------
 
