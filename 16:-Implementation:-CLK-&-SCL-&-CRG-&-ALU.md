@@ -38,19 +38,19 @@ RAND     | H | H | L | H
 ROR      | L | H | H | H
 RXOR     | L | H | H | L
 
-WS0 = WAND 
+WS0 = !WAND 
 
-WS2 = WOR 
+WS2 = !WOR 
 
 WS1 = WS3 = High 
 
-RS0 = RAND
+RS0 = !RAND
 
 RS1 = High 
 
-RS2 = ROR + RXOR
+RS2 = !ROR + !RXOR
 
-RS3 = READ + RAND + ROR
+RS3 = !READ + !RAND + !ROR
 
 ------
 
