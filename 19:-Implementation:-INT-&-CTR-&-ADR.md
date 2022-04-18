@@ -25,6 +25,7 @@ A counter address is generated when asked for by the RSCT control pulse.  This i
 -----
 
 **Memory Address:** This module contains the S register, the bank registers, Channel 7, address decoding logic and a bank of address switches.  The design defines three bank registers; the erasable bank, the fixed bank and a both banks register that combines both.  I chose to implement only the both banks register.  If a portion of the computer requires one of the other registers, they can be derived from the single register. 
+
 This module contains the bank of manual data entry switches along with the Examine and Memory Authority switches.  This is for debugging purposes.  There are four 4-bit up/down counters used when you want to simply increment the switch addresses to the next value without having to manipulate switches.  
 
 To load data into the ram, first the address is set into the memory switches and the Examine button is pressed to load the address into the up/down counters.  The memory address is then latched onto the address bus by moving the Memory Authority switch from AGC to Manual.  The memory switches are then set to the data to be loaded.  With the direction switch set to Write (this latches the data onto the Memory bus), the Load button is then pressed which loads the data into the RAM.  The switch control details are described in the Switch-Overview data flow diagram.
