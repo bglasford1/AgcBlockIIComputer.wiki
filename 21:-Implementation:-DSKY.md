@@ -62,9 +62,9 @@ The relay words and the digits each one drives is listed below.
   
 RLYWD | # | DSPC | DSPH | DSPL
 -----|-----|-----|-----|----
-1011 | 11 | n/a | Prog1 | Prog2
-1010 | 10 | Flash | Verb1 | Verb2
-1001 | 9 | n/a | Noun1 | Noun2
+1011 | 11 | n/a | MD1 | MD2
+1010 | 10 | Flash | VD1 | VD2
+1001 | 9 | n/a | ND1 | ND2
 1000 | 8 | UPACT | n/a | R1D1
 0111 | 7 | +R1S | R1D2 | R1D3
 0110 | 6 | -R1S | R1D4 | R1D5
