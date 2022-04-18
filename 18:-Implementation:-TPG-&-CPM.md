@@ -1,5 +1,7 @@
 **Timing Pulse Generator:** This module is a state machine used to sequence through the timing pulses that make up a memory cycle.  There are 12 timing pulses plus two additional pulses to perform startup and two pulses to perform debugging.  These 16 timing pulses are cycled via a 4-bit counter.  Most state changes occur via the clock 1 pulse unless the system is being debugged.  In this case there are state change equations that drive the state machine.
 
+The timing pulse generator is driven by CLK1 which is delayed so the write bus can be written to before the TPG changes state. 
+
 There are a number of state changes that are numbered and listed below.  Note that moving from TP1 through TP12 is performed via the counter which free runs if the CET input is 1.  
 
 From State | To State | Number | Equation
