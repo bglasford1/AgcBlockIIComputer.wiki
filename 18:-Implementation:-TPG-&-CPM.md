@@ -85,6 +85,64 @@ Bits | EPROM Name
 
 It should be noted that the DINC sub-instruction is not implemented.  The MOUT, POUT and ZOUT control pulses are only used by DINC, therefore these have been removed from the list and the control pulses have been re-numbered.  This gets the count down to 72, which takes the EPROM chip count down by one.  
 
-CPM-B takes a few of the control pulses and asserts other, mostly internal control pulses based on the instruction address.  These include RSC, WSC, WG, RCH, WCH and RAD.
+CPM-B takes a few of the control pulses and asserts other, mostly internal control pulses based on the instruction address.  These include RSC, WSC, WG, RCH, WCH, RAD and ZIP.  The ZIP processing generates WY, RB, RC, WYD, CI and MCRO as follows.
 
-CPM-C asserts control pulses based on the timing pulse of the memory cycle.  This drives such things as reading and writing memory values.  
+L15 | L2 | L1 | Addr | READ | WRITE | CARRY | REMAINDER
+----|----|----|------|------|-------|-------|------
+ 0 | 0 | 0 | 0 | – | WY | – | –
+ 0 | 0 | 1 | 1 | RB | WY | – | –	
+ 0 | 1 | 0 | 2 | RB | WYD | – | –	
+ 0 | 1 | 1 | 3 | RC | WY | CI | MCRO
+ 1 | 0 | 0 | 4 | RB | WY | – | –	
+ 1 | 0 | 1 | 5 | RB | WYD | – | –	
+ 1 | 1 | 0 | 6 | RC | WY | CI | MCRO
+ 1 | 1 | 1 | 7 | – | WY | – | MCRO
+
+CPM-C asserts control pulses based on the timing pulse of the memory cycle.  This drives such things as reading and writing memory values.  The state of the TPG cycle drives what control pulses are asserted.  The following table is a summary of the control pulses that are asserted for each state and any logic required to assert that pulse.  This logic can also be found in the CPM.java code.  Some of the more complicated “if” statements are summarized into their own control pulses defined after the table.
+
+State: Control Pulses Asserted and Logic
+
+STBY:	 assert GENRST
+
+PWRON: assert NISQ, RSTRT, WZ
+
+TP1:	 if DOTP1 then set CLREXT reg bit, if WS then assert WTS
+
+TP3:	 if STAGE is asserted then assert DCDSUB
+
+TP4:	 if DOTP4 then assert SBWG
+
+TP6:	 if DOTP6 then assert SBWG
+
+TP7:	 if DOTP7 then assert WE
+
+TP10:	 if DOTP10 then assert WE
+
+TP11:	 assert WTS, WPCTR.  If sub-sequence = RSM3 then assert CLRP
+
+TP12:	 if SNI register bit is 1 then 
+		if IRQ asserted then assert INTR, RPT, INHINT
+		else assert RB, WSQ
+		assert CLISQ
+	 if DOTP12 then assert RSTSTG, DCDSUB
+	 if (runPINC & PreStage reg = 0 & EXT reg = 0) then assert PINC
+	 if CLREXT register = 1 then clear EXT reg bit & clear CLREXT reg bit
+
+DOTP1 is set if (EXT reg bit = 1 & Stage reg != 2 & 
+			subseq != (NDX0/NDX1/NDXX0/NDXX1/DCA0/DCS0/DV0/DV1/DV3/DV7/MP0/MP1/RUPT0))
+
+DOTP4 is set if (GTR7 is asserted & GTR1777 is not asserted &
+			subseq != (DV3/DV7/DV6/DV4))
+
+DOTP6 is set if (GTR1777 is asserted & subseq != (DV3/DV7/DV6/DV4))
+
+DOTP7 is set if (WG/GTR7 are asserted & GTR177 is not asserted & 
+			WE is not asserted & subseq != TCF0 or subseq == ADS0/TS0/DAS1)
+
+DOTP10 is set if (GTR7 is asserted & GTR1777 is not asserted & Stage reg != 2 &
+		     subseq != TCF0/TC0/BZF0/NDX1/MP1/MP3/RSM3/DV0/DV1/DV3/DV4/DV6/DV7/
+				READ0/WRITE0/RAND0/WAND0/ROR0/WOR0/RXOR0/DXCH0/DXCH1/NDXX1)
+
+DOTP12 is set if (subseq != DV0/DV1/DV3/DV7/DV6)
+
+Notice that some of the signals have a suffix of “a” or “b” or “c”.  This designates that more than one chip is asserting that signal.  These need to to be ORed together so that there is only one source of the signal.   
