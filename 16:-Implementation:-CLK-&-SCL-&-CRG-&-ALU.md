@@ -80,15 +80,15 @@ The only bits with any complexity are bits 1 and 2.  Their equations are as foll
 
 The U and B registers feed four 4-bit ALU chips that can perform a number of combinational logic sequences.  The output of the ALU chips go directly to the Write Bus.  The pulses that drive the ALU logic include the RB, RC and RU.  The following equations are required and numbered for reference. WB is the Write Bus.
 
-If RC then
+    if RC then
 
 	if RA then WB = A + B  (A in WB) 	: 0
 
 	else WB = B				: 1
 
-if RB then WB = B                               : 2
+    if RB then WB = B                           : 2
 
-if RU then
+    if RU then
 
 	if RC then WB = B + U			: 3
 
