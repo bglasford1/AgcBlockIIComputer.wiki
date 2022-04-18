@@ -112,15 +112,6 @@ STBY | CTL-TPG | Various | Put AGC in standby by; disable display,  | n/a | Low
 ST1 | CTL-CPM-A | CTL-SEQ  | Set Stage 1 flip flop to 1 at next TP12. | 42 | Low
 ST2 | CTL-CPM-A, CTL-CPM-B | CTL-SEQ  | Set Stage 2 flip flop to 1 at next TP12. | 43 | Low
 STAGE | CTL-CPM-A | CTL-SEQ, CTL-CPM-C, CTL-SEQ | Execute next sub-instruction as defined by stage counter. | 44 | Low
-STG1 | CTL-SEQ | CTL-CPM-A | Stage bit 1 state | n/a | Bit
-STG2 | CTL-SEQ | CTL-CPM-A | Stage bit 2 state | n/a | Bit
-STG3 | CTL-SEQ | CTL-CPM-A | Stage bit 3 state | n/a | Bit
-SQ0 | CTL-SEQ | CTL-CPM-A | Sequence bit 0 state | n/a | Bit
-SQ1 | CTL-SEQ | CTL-CPM-A | Sequence bit 1 state | n/a | Bit
-SQ2 | CTL-SEQ | CTL-CPM-A | Sequence bit 2 state | n/a | Bit
-SQ3 | CTL-SEQ | CTL-CPM-A | Sequence bit 3 state | n/a | Bit
-SQ4 | CTL-SEQ | CTL-CPM-A | Sequence bit 4 state | n/a | Bit
-SQ5 | CTL-SEQ | CTL-CPM-A | Sequence bit 5 state | n/a | Bit
 TL15 | CTL-CPM-A | CTL-SEQ  | Copy L15 into BR1. | 45 | Low
 TM3RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 3 asserted | n/a | Low
 TM4RUPT | MEM-CTR-CTL | MEM-INT | Interrupt 4 asserted | n/a | Low
