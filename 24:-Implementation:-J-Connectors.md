@@ -9,7 +9,7 @@ Label | Pins | Purpose | Boards | Spare Pins
 J100 | 40 | Control Pulses | CTL, PROC, MEM  | 0
 J101 | 16 | Write Bus | CTL, PROC, MEM, DISP  | 0
 J102 | 20 | Control Pulses | CTL, PROC  | 0
-J103 | 16 | Control Pulses | DSKY, CTL  | 8
+J103 | 16 | Control Pulses | DSKY, CTL  | 7
 J104 | 20 | Channel Bus, Control Pulses | DSKY, PROC, MEM, DISP, CTL  | 2
 J105 | 20 | LG Bus, Control Pulses | PROC, MEM  | 2
 J106 | 40 | Control Pulses | CTL, MEM  | 1
