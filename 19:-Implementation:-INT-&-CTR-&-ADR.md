@@ -54,7 +54,7 @@ GTR7 | a | a | a | a | a | a | a | a | a | a | a | x | x | x
 GTR1777 | a | a | a | a | x | x | x | x | x | x | x | x | x | x
 EQU17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1
 
-The address decoding determines if  the address is a straight up address from the S register or is a combination of either the E-Bank register or F-Bank register and the S register.  The addresses shown are octal.  The decoding is based on values of the S register as defined in the table below.  The address is a 16 bit quantity with the high order bit the extend bit or super-bank bit.  The ID is used to identify the equations required.  Note: y = one or both are 0.  x = don't care.  Note: The ext bit is only used if F bank bits 14 & 15 = 1.
+The address decoding determines if  the address is a straight up address from the S register or is a combination of either the E-Bank register or F-Bank register and the S register.  The addresses shown are octal.  The decoding is based on values of the S register as defined in the table below.  The address is a 16 bit quantity with the high order bit the extend bit or super-bank bit.  The ID is used to identify the equations required.  Note: y = one or both are 0.  x = don't care.  
 
 Address Range | ID | 12 | 11 | 10 | 9 | Decode 
 ----------|:-:|:-:|:-:|:-:|:-:|-------
