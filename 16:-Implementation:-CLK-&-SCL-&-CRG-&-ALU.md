@@ -58,6 +58,7 @@ RS3 = !READ + !RAND + !ROR
 This module is the most complex of the modules requiring the most design effort.  The X, Y, U and B registers are implement in this module.  There is also a pseudo C register which is simply the 1's compliment of the B register.  The X and Y registers have numerous control pulses to load them with various values.  The X and Y registers feed four 4-bit adder chips used to add their values.  The output of the adders is contained in the U register.  
 
 The U register's bit 16 is either the output of the ALUs or the sign bit (bit 15) extended into bit 16 if RUS is asserted.  
+
 The end-around carry bit logic is rather complex as the multiply uses 2's compliment arithmetic where everything else in the computer uses 1's compliment arithmetic.  The sub-sequences can disable the end-around carry.  The end-around carry is  disabled during a multiply using the NEACON and NEACOF.  This value is stored in a 1-bit register.  
 
 The X register has five control pulses that generate six outputs.  These include B15X which generates an octal 060000, PONEX which generates an octal 000001, PTWOX which generates an octal 000002, a combination of PONEX and PTWOX which generates an octal 000003, MONEX which generates an octal 177776 and ZERO which zeros the X register.  A bit table in MSB first format is as follows.
