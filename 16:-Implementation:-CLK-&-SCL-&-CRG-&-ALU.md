@@ -14,6 +14,8 @@ X |   | X |   | CLK4
 
 **Scalar:**
 The Scalar module successively divides the first clock pulse in half using six 4-bit counters.  Three clock pulses are pulled out of the scalar.  The F10 output is a 100 Hz clock pulse used to drive the time counters.  The F13 output is a 12.5 Hz clock pulse used in the TPG module.  The F17 output is a 0.78125 Hz clock pulse used in the TPG module.  These can also be manually generated for debug purposes.  Note that a 2.048 mHz crystal is not available, so a 2.0 mHz crystal will be used.  This means the real time clock will not be exactly accurate, but close enough.  
+
+The first 4-bit counter divides the 1 MHz clock pulse by ten, resulting in a 51.2 kHz clock pulse.  The next five 4-bit counters count down and therefore divide the 51.2 pulse by two.  
   
 ------
 **Central Registers:**
