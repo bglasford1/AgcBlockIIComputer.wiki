@@ -5,9 +5,9 @@ The two clock signals are generated using two J-K flip-flops.  The following tab
 
 FFA Q | FFA !Q | FFB Q | FFB !Q | Signal
 --|---|---|---|-----
-. | X |   | X | CLK1	
+| | X |   | X | CLK1	
 X |   |   | X | CLK2	
-. | X | X |   | CLK3	
+| | X | X |   | CLK3	
 X |   | X |   | CLK4	
   
 ------
