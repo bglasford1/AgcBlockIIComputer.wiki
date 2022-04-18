@@ -129,20 +129,15 @@ TP12:
 
 	 if CLREXT register = 1 then clear EXT reg bit & clear CLREXT reg bit
 
-DOTP1 is set if (EXT reg bit = 1 & Stage reg != 2 & 
-			subseq != (NDX0/NDX1/NDXX0/NDXX1/DCA0/DCS0/DV0/DV1/DV3/DV7/MP0/MP1/RUPT0))
+DOTP1 is set if (EXT reg bit = 1 & Stage reg != 2 & subseq != (NDX0/NDX1/NDXX0/NDXX1/DCA0/DCS0/DV0/DV1/DV3/DV7/MP0/MP1/RUPT0))
 
-DOTP4 is set if (GTR7 is asserted & GTR1777 is not asserted &
-			subseq != (DV3/DV7/DV6/DV4))
+DOTP4 is set if (GTR7 is asserted & GTR1777 is not asserted & subseq != (DV3/DV7/DV6/DV4))
 
 DOTP6 is set if (GTR1777 is asserted & subseq != (DV3/DV7/DV6/DV4))
 
-DOTP7 is set if (WG/GTR7 are asserted & GTR177 is not asserted & 
-			WE is not asserted & subseq != TCF0 or subseq == ADS0/TS0/DAS1)
+DOTP7 is set if (WG/GTR7 are asserted & GTR177 is not asserted & WE is not asserted & subseq != TCF0 or subseq == ADS0/TS0/DAS1)
 
-DOTP10 is set if (GTR7 is asserted & GTR1777 is not asserted & Stage reg != 2 &
-		     subseq != TCF0/TC0/BZF0/NDX1/MP1/MP3/RSM3/DV0/DV1/DV3/DV4/DV6/DV7/
-				READ0/WRITE0/RAND0/WAND0/ROR0/WOR0/RXOR0/DXCH0/DXCH1/NDXX1)
+DOTP10 is set if (GTR7 is asserted & GTR1777 is not asserted & Stage reg != 2 & subseq != TCF0/TC0/BZF0/NDX1/MP1/MP3/RSM3/DV0/DV1/DV3/DV4/DV6/DV7/READ0/WRITE0/RAND0/WAND0/ROR0/WOR0/RXOR0/DXCH0/DXCH1/NDXX1)
 
 DOTP12 is set if (subseq != DV0/DV1/DV3/DV7/DV6)
 
