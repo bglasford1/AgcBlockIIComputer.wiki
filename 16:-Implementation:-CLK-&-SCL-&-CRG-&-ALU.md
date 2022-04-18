@@ -23,6 +23,29 @@ The Central Registers module implement the A, L, Q and Z registers along with im
 
 The Z register has logic to perform the Z15 and Z16 command pulses.  These pulses set the Z register to 040000 and 0100000 respectively.  
   
+The WALS command pulse is not simplistic.  
+
+Part of the central registers is the logic read from and write to the channel bus.  This logic involves ANDing, ORing and XORing the contents of the A register with the bus data.  To simplify the design and the chip count, four 74LS181 ALU chips are used.  These chips have a 4-bit mode select.  The Mode Control is set high to inhibit internal carries.  The A data is set to the contents of the A register while the B data is set to the contents of the channel bus.  The write to the channel bus is either a straight pass through, A anded with the channel data or A ored with the channel data.  The read from the channel bus also can perform an xor of the data.  Note that the instruction indicators are logic low.  The following table defines the operations and the mode control values.
+
+
+Function | S0 | S1 | S2 | S3
+---------|----|----|----|----
+WRITE    | L | H | L | H
+WAND     | H | H | L | H
+WOR      | L | H | H | H
+READ     | L | H | L | H
+RAND     | H | H | L | H
+ROR      | L | H | H | H
+RXOR     | L | H | H | L
+
+WS0 = WAND 
+WS2 = WOR 
+WS1 = WS3 = High 
+RS0 = RAND
+RS1 = High 
+RS2 = ROR + RXOR
+RS3 = READ + RAND + ROR
+
 ------
 
 **Arithmetic Logic Unit:**
