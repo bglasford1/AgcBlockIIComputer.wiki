@@ -86,7 +86,7 @@ If RC then
 
 	else WB = B				: 1
 
-if RB then WB = B				: 2
+if RB then WB = B                               : 2
 
 if RU then
 
