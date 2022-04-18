@@ -82,19 +82,19 @@ The U and B registers feed four 4-bit ALU chips that can perform a number of com
 
     if RC then
 
-	if RA then WB = A + B  (A in WB) 	: 0
+		if RA then WB = A + B  (A in WB) 	: 0
 
-	else WB = B				: 1
+		else WB = B				: 1
 
     if RB then WB = B			: 2
 
     if RU then
 
-	if RC then WB = B + U			: 3
+		if RC then WB = B + U			: 3
 
-	else if RB then WB = B + U		: 4
+		else if RB then WB = B + U		: 4
 
-	else WB = U				: 5
+		else WB = U				: 5
 
 Equation 0 is implemented separately due to the fact that the A value is contained within the Write Bus.  The ALU chip has four control bits.  The following table identifies the control bits required to implement the equations.
 
