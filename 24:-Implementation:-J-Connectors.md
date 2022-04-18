@@ -349,16 +349,16 @@ Pin | Group | Signal
 107 | Driver Data | OUT7
 108 | Driver Control | STBY
 109 | Driver Control | OUTDAT
-110 | Activate | DE1
-111 | Activate | DE2
-112 | Activate | DE3
-113 | Activate | DE4
-114 | Activate | DE5
-115 | Activate | DE6
-116 | Activate | DE7
-117 | Activate | DE8
-118 | Activate | DE9
-119 | Activate | DE10
-120 | Activate | DE11
+110 | Activate | DE0
+111 | Activate | DE1
+112 | Activate | DE2
+113 | Activate | DE3
+114 | Activate | DE4
+115 | Activate | DE5
+116 | Activate | DE6
+117 | Activate | DE12
+118 | Activate | DE13
+119 | Activate | DE14
+120 | Activate | DE15
 121 | Activate | IND6
 122-125 | Spare
