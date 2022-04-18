@@ -1,5 +1,14 @@
 **Clock:**
-At the heart of the Clock module is a 2 MHz crystal.  It was determined that only three clock phases are required; CLK1, CLK2 and CLK3.  The CLK2 signal follows slightly after the CLK1 signal and triggers the register writes.  This allows the read data to be placed on the bus before the write signals latch the data into the registers.  CLK 3 follows slightly after CLK2 and was added for the DSKY.  The clock signal can be replaced by a 555 monostable multi-vibrator chip with a variable resistor to provide a slower, variable clock for debugging purposes.  The output of these sources are used to create the two clock pulses. 
+At the heart of the Clock module is a 4 MHz crystal that is divided into four non-overlapping 1 MHz clock signals; CLK1, CLK2, CLK3 and CLK4.  This allows the read data to be placed on the bus before the write signals latch the data into the registers.  The clock signal can be replaced by a 555 monostable multi-vibrator chip with a variable resistor to provide a slower, variable clock for debugging purposes.  The output of these two sources are used to create the two clock pulses.   
+
+The two clock signals are generated using two J-K flip-flops.  The following table shows the states of the two flip-flops and their meaning.  The first flip-flop (FFA) has its J & K inputs tied high, putting that flip-flop into a toggle mode.  The Q output of the first flip-flop feeds the J/K input of the second flip-flop (FFB). This puts the second flip-flop into a hold/toggle mode.  The Q and !Q outputs of both flip-flops are ANDed together as follows.
+
+FFA Q | FFA !Q | FFB Q | FFB !Q | Signal
+----|-----|-----|-----|-----
+  | X |   | X | CLK1	
+X |   |   | X | CLK2	
+  | X | X |   | CLK3	
+X |   | X |   | CLK4	
   
 ------
 
