@@ -113,12 +113,18 @@ TP10 | if DOTP10 then assert WE
 TP11 | assert WTS, WPCTR.  If sub-sequence = RSM3 then assert CLRP
 TP12 | (see TP12 below)
 
-TP12     if SNI register bit is 1 then 
+TP12:	if SNI register bit is 1 then 
+
 		if IRQ asserted then assert INTR, RPT, INHINT
+
 		else assert RB, WSQ
+
 		assert CLISQ
+
 	 if DOTP12 then assert RSTSTG, DCDSUB
+
 	 if (runPINC & PreStage reg = 0 & EXT reg = 0) then assert PINC
+
 	 if CLREXT register = 1 then clear EXT reg bit & clear CLREXT reg bit
 
 DOTP1 is set if (EXT reg bit = 1 & Stage reg != 2 & 
