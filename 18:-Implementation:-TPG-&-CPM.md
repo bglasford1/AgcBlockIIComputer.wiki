@@ -100,27 +100,18 @@ L15 | L2 | L1 | Addr | READ | WRITE | CARRY | REMAINDER
 
 CPM-C asserts control pulses based on the timing pulse of the memory cycle.  This drives such things as reading and writing memory values.  The state of the TPG cycle drives what control pulses are asserted.  The following table is a summary of the control pulses that are asserted for each state and any logic required to assert that pulse.  This logic can also be found in the CPM.java code.  Some of the more complicated “if” statements are summarized into their own control pulses defined after the table.
 
-State: Control Pulses Asserted and Logic
-
-STBY:	 assert GENRST
-
-PWRON: assert NISQ, RSTRT, WZ
-
-TP1:	 if DOTP1 then set CLREXT reg bit, if WS then assert WTS
-
-TP3:	 if STAGE is asserted then assert DCDSUB
-
-TP4:	 if DOTP4 then assert SBWG
-
-TP6:	 if DOTP6 then assert SBWG
-
-TP7:	 if DOTP7 then assert WE
-
-TP10:	 if DOTP10 then assert WE
-
-TP11:	 assert WTS, WPCTR.  If sub-sequence = RSM3 then assert CLRP
-
-TP12:	 if SNI register bit is 1 then 
+State | Control Pulses Asserted and Logic
+-----|-----
+STBY | assert GENRST
+PWRON | assert NISQ, RSTRT, WZ
+TP1 | if DOTP1 then set CLREXT reg bit, if WS then assert WTS
+TP3 | if STAGE is asserted then assert DCDSUB
+TP4 | if DOTP4 then assert SBWG
+TP6 | if DOTP6 then assert SBWG
+TP7 | if DOTP7 then assert WE
+TP10 | if DOTP10 then assert WE
+TP11 | assert WTS, WPCTR.  If sub-sequence = RSM3 then assert CLRP
+TP12 | if SNI register bit is 1 then 
 		if IRQ asserted then assert INTR, RPT, INHINT
 		else assert RB, WSQ
 		assert CLISQ
