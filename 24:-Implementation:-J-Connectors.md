@@ -1,6 +1,8 @@
-**CPU Connectors:** The J connectors contain the computer connections related to bus data and control pulses.  They are designed in such a way that the three rear sub-system boards are interchangeable.  This is due to the fact that the “board under test” is in the rear and is easily accessible.  This is accomplished by having a connector for each of the slot's ribbon cables on the backplane even though they may not be used by that specific board.  These connectors are located on the top of the boards.  Only two of the ribbon cables extend to the DISP board.  These are located on the side of the boards.  
+**CPU Connectors:** The J connectors contain the computer connections related to bus data and control pulses.  They are designed in such a way that the three rear sub-system boards are interchangeable.  This is due to the fact that the “board under test” is in the rear and is easily accessible.  This is accomplished by having a connector for each of the slot's ribbon cables on the backplane even though they may not be used by that specific logic board.  These connectors are  located on the top of the boards.  Only two of the ribbon cables extend to the DISP board.  These are located on the side of the boards.  
 
-The following table is as summary of the connectors, how many pins, the purpose, the boards requiring the connection and the spares.
+The top connections are positioned to the left of the boards.  The order is J107, J101, J106, J105, J102 and J100.  J107 starts one pin to the right of the edge and there are two unused pins between connectors so the connector cables can fit.  
+
+The following table is as summary of the connectors, how many pins, the purpose, the boards requiring the connection and the spares.  The pin assignments are left to right for top pins and bottom to top for side assignments.
 
 Label | Pins | Purpose | Boards | Spare Pins
 ------|:-:|-----|-----|:-:
